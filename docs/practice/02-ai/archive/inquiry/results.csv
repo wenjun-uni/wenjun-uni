@@ -1,0 +1,37 @@
+﻿批次,题号,类型,英文询盘,数量标准答案,原逻辑结果,加规则后结果,触发候选规则,原逻辑正确,加规则后正确
+1,1,直接询价,Please quote 250 pcs of the walnut dining chair for Sydney.,250,250,250,False,True,True
+1,2,直接询价,"Could you price 1,200 units of the A-18 lantern, FOB Ningbo?",1200,1200,1200,False,True,True
+1,3,直接询价,We need 36 oak desks delivered to Bristol. Please advise lead time.,36,36,36,False,True,True
+1,4,直接询价,"RFQ: 400 sets of brushed steel hinges, 2 hinges per set.",400,400,400,False,True,True
+1,5,直接询价,"Quote 12 cartons of ceramic cups, 24 cups per carton. Price per carton.",12,12,12,False,True,True
+1,6,直接询价,Please send pricing for 80 blue stools. Our target is USD 18 per unit.,80,80,80,False,True,True
+1,7,干扰数字,"Need 600 pcs of BX-200, 18 mm thick. Can you deliver in 25 days?",600,600,600,False,True,True
+1,8,干扰数字,Our current price is $42. Quote us for 95 units of your new desk lamp.,95,95,95,False,True,True
+1,9,干扰数字,We opened 4 stores in 2024. Please quote 320 chairs in total.,320,320,320,False,True,True
+1,10,干扰数字,Your MOQ is 100 units. Would you quote 125 units of the same item?,125,125,125,False,True,True
+1,11,干扰数字,"Correction to my last email: please quote 350 pcs of the white vase, not 500 pcs.",350,350,350,False,True,True
+1,12,干扰数字,"Our annual demand is 8,000 units. Quote only the first batch of 240 units of CL-7.",240,240,240,False,True,True
+1,13,多商品或阶梯价,Quote 100 desks and 200 chairs in one offer.,,100,100,False,False,False
+1,14,多商品或阶梯价,"Please quote the same lamp for 50, 200 and 500 pcs separately.",,50,,True,False,True
+1,15,多商品或阶梯价,Please price 80 units each of the new table and matching stool.,,80,,True,False,True
+1,16,多商品或阶梯价,"We need 2 samples and a separate quote for 1,500 pcs of the same product.",,2,,True,False,True
+1,17,多商品或阶梯价,Can you give two prices for 200 pcs versus 600 pcs of the red helmet?,,200,,True,False,True
+1,18,多商品或阶梯价,Quote the A-7 hook in two possible volumes: 150 or 300 units. Both options please.,,,,True,True,True
+1,19,数量未确定,Do you stock the 24-inch model? Please send your catalog.,,,,False,True,True
+1,20,数量未确定,We have 12 stores in Germany. What is your MOQ for the T60 table?,,12,12,False,False,False
+1,21,数量未确定,We may purchase between 300 and 450 chairs. The volume is not final.,,,,True,True,True
+1,22,数量未确定,Our target price is USD 15 per item. Could you confirm sample lead time?,,,,False,True,True
+1,23,数量未确定,"In 2025 we purchased 3,000 units of this lamp. New order quantity is not confirmed.",,3000,,True,False,True
+1,24,数量未确定,The catalog shows an MOQ of 500 pcs for the green stool. Can this be lowered?,,500,,True,False,True
+2,1,明确,"Please quote 480 stainless steel water bottles, 750 ml each, with our logo printed in one color. We need delivery to Rotterdam by 18 May.",480,,,False,False,False
+2,2,明确,"We're interested in your 24V LED driver, model LD-60. Could you send an FOB price for 1,250 units and confirm your lead time?",1250,1250,1250,False,True,True
+2,3,明确,"Our last order was for 300 canvas totes. This time we'd like a quotation for 850 of the same bag, in navy.",850,850,850,False,True,True
+2,4,明确,Could you price 36 cartons of your unscented hand soap? Please use your standard packing of 24 bottles per carton and quote per carton.,36,36,36,False,True,True
+2,5,明确,"We need the A4 document wallet shown on page 17 of your catalogue. Our order quantity is 2,400 pieces. Does the price include a two-color print?",2400,2400,2400,False,True,True
+2,6,明确,"Please quote the 8 mm braided rope for our upcoming project. We'll need 600 metres in total, delivered in two equal shipments.",600,600,600,False,True,True
+2,7,留空,Can you send a combined quotation for 120 folding chairs and 15 matching tables? Both should be in the walnut finish.,,120,120,False,False,False
+2,8,留空,We're considering your 500 ml amber glass bottle for a new range. Could you share your MOQ and lead time while we finalize the launch volume?,,,,False,True,True
+2,9,留空,"Please send your best unit prices for the same cotton apron at 250, 500 and 1,000 pieces so we can compare the breaks.",,250,250,False,False,False
+2,10,留空,We're budgeting for roughly 80 to 120 wall-mounted dispensers. The final count depends on the site survey next Friday. Can you give us a ballpark price?,,,,False,True,True
+2,11,留空,"Your catalogue lists a minimum of 2,000 pieces for the 12 cm ceramic bowl. Is that negotiable for a trial order? We haven't agreed on a quantity yet.",,2000,2000,False,False,False
+2,12,留空,"Could you quote either 40 cases of the original blend or 25 cases of the decaf, depending on which you can ship before 1 June?",,40,40,False,False,False

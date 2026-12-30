@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>第一条可用的中文回复 · Ollama 上手</title>
+<style>
+:root{--ink:#112f2c;--paper:#fafbf7;--line:#c9d7cf;--green:#006756;--muted:#45605b;--mint:#dbf4e9}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:auto;width:min(1100px,91%)}header,nav,.row,.choice{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:19px 0}header strong{font-size:20px}header a,nav{font-size:15px}a{color:var(--green);text-underline-offset:4px}button{font:inherit;font-size:15px;cursor:pointer;color:var(--ink);background:#fff;border:1px solid #9cb6ac;border-radius:8px;padding:9px 15px;font-weight:600}button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}button:hover{box-shadow:0 1px 0 var(--green)}:focus-visible{outline:3px solid #c87d24;outline-offset:4px}
+main{padding:42px 0}.over,small,.detail,footer{font-size:14px;color:var(--muted)}.over{letter-spacing:.1em;font-weight:690;color:var(--green)}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(34px,5.5vw,60px);line-height:1.18;letter-spacing:-.045em}h2{font-size:25px;letter-spacing:-.035em;line-height:1.35}h3{font-size:19px}.intro{color:var(--muted);font-size:18px;max-width:790px}.choice{margin:20px 0;gap:9px}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}.panel{border-top:3px solid var(--green);padding:22px 0;min-width:0}.note{border-left:4px solid #e7a045;padding:8px 16px;margin:15px 0;background:#fff4e1}.tip{border-radius:9px;padding:15px;background:#eaf3eb}.dark{padding:24px;background:#0a3935;color:white;border-radius:16px;min-width:0}.dark small,.dark .detail{color:#b2dcd2}.dark a{color:#bcf7df}.dark button{color:#e6fff9;background:none;border:1px solid #78a69a;padding:7px 12px}.dark .action{background:#b2efda;color:#08352c;border:1px solid #b2efda}.dark h2{margin-top:6px}.dark p{margin:10px 0}.dark label{display:block;margin:14px 0 6px}pre,code,output{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 ui-monospace,monospace}pre{background:#e6eee9;border-radius:8px;padding:12px 14px;margin:6px 0 10px}textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #b2c9bf;border-radius:6px;min-height:94px;margin:0 0 12px;background:white;color:var(--ink);resize:vertical}.dark output{display:block;margin-top:12px;color:#cefff1}.line{display:grid;grid-template-columns:110px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}.line b{font-size:15px}.good{color:var(--green)}.warn{color:#925116}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:650}details p{margin:12px 0 0}.block{padding:25px 0;border-top:1px solid var(--line);margin-top:20px}video{width:100%;border-radius:12px;aspect-ratio:16/9;background:#123932}footer{padding:15px 0 40px;border-top:1px solid var(--line)}.hide,[hidden]{display:none!important}#alert{min-height:1.6em}.links a{display:inline-block;margin:4px 15px 4px 0}input[type=radio]{accent-color:var(--green)}.options label{display:block;padding:4px 0}kbd{background:#fff;padding:1px 5px;border:1px solid var(--line);border-radius:4px}li{margin:.4em 0}ol{padding-left:22px}
+@media(max-width:790px){.layout{grid-template-columns:1fr;gap:8px}header{gap:6px}header strong{font-size:17px}main{padding:27px 0}.dark{padding:18px}.choice button{padding:8px 10px}.line{grid-template-columns:85px 1fr}.over{letter-spacing:.04em}nav{gap:12px}.intro{font-size:16px}h2{font-size:22px}}
+</style></head>
+<body><header><strong>Ollama 中文上手</strong><nav><a id="back" href="../index.html">实战项目</a><a href="#movie">看录屏</a><a href="#evidence">实测记录</a><a href="https://github.com/wenjun-uni/ollama-first-task-zh">GitHub</a></nav></header>
+<main>
+<p class="over">用户教育　/　MAC 本地模型　·　独立教程</p>
+<h1>第一条可用的中文回复</h1>
+<p class="intro">把一条英文消息改成中文会议提醒。先找到本机模型，再看它有没有写对星期和时间。你可以在 Mac 上实操，也可以先用手机看实测样例。</p>
+<div class="choice" role="group" aria-label="体验方式"><button id="practice" aria-pressed="true">我想先看样例</button><button id="mac" aria-pressed="false">我在 Mac 上实操</button></div>
+<div class="layout"><section class="panel">
+<div id="preview">
+<h2>这句话可以直接发给同事吗？</h2>
+<p>原文只有一句英文，没有写明具体日期。</p>
+<pre lang="en">The demo starts at 3 pm on Friday.</pre>
+<p>要求是把英文转成中文通知，保留星期和时间。下面两条是本机换用不同指令后得到的原始回复。</p>
+<div class="choice"><button id="sampleA">载入第一次回复</button><button id="sampleB">载入改写后的回复</button></div>
+<p class="detail">载入后点「核对这句话」。检查器只看这道题的关键词，仍然需要你自己判断句意。</p>
+</div>
+<div id="real" hidden>
+<h2>打开 Mac 上的终端</h2>
+<p>先打开 <a href="https://ollama.com/download/mac">Ollama</a>，再按 <kbd>⌘</kbd> + 空格，搜索「终端」。每段命令粘贴后按回车。只在自己的设备上使用示例。</p>
+<pre id="listcmd">ollama ls</pre><button data-copy="listcmd">复制查看命令</button>
+<p style="margin-top:14px">找到名称完全相同的 <code>qwen3:4b</code> 了吗？</p>
+<div class="choice"><button id="yes" aria-pressed="false">找到了</button><button id="no" aria-pressed="false">没有或报错</button></div>
+<div class="note" id="missing" hidden>没有该模型时，可先运行 <code>ollama pull qwen3:4b</code>。首次下载约 2.5 GB，需要网络与额外空间。若不想下载可切回样例。若连命令都不识别，请看下方排查。下载后再用 <code>ollama ls</code> 确认。</div>
+<div id="commands" hidden><p>先用第一种说法，再试试更明确的要求。只把最终回答粘贴到核对框。</p>
+<pre id="cmdA"></pre><button data-copy="cmdA">复制第一条指令</button>
+<pre id="cmdB"></pre><button data-copy="cmdB">复制改写指令</button></div>
+</div>
+<p role="status" id="alert" class="detail"></p></section>
+<section class="dark"><small id="status">演练模式 · 使用保存的实测样例</small><h2>核对回复</h2>
+<label for="ans">只填写这道虚构题的回复</label><textarea maxlength="350" id="ans" placeholder="在这里粘贴回复，或先载入样例"></textarea>
+<div class="row"><button id="grade" class="action">核对这句话</button><button id="clear">清空</button></div>
+<output id="verdict" aria-live="polite"></output>
+<p class="detail">先读一遍。有没有写成周四、凌晨，或凭空增加日期？核对框只在当前页面运行，不接入模型，不收集或存储文本。</p>
+<details><summary>看一条参考写法</summary><p>提醒一下，演示在周五下午 3 点开始。</p></details></section></div>
+<section class="block layout" id="movie"><div><h2>从报错到能用的一句话</h2><video controls preload="metadata" playsinline aria-label="Ollama 实操录屏，内嵌中文字幕" src="first-task.mp4"></video><small>本机请求录屏 · 无声，带中文字幕。<a href="first-task.mp4" download>下载视频</a></small></div>
+<div><h2>卡住了怎么办？</h2>
+<details open><summary>找不到模型 · model not found</summary><p>先查看 <code>ollama ls</code> 中的完整名称，包括冒号后的版本。确认请求和这个列表来自同一台机器、同一服务。只有确实缺少目标模型时才考虑下载。</p></details>
+<details><summary>命令找不到 · command not found</summary><p>确认已经安装并打开 Mac 应用，按应用提示完成命令行配置，再开一个终端窗口。<a href="https://docs.ollama.com/macos">查看官方 Mac 说明</a></p></details>
+<details><summary>无法连接 · connection refused</summary><p>打开 Ollama，等它启动后再试。如果改过服务地址，先确认正在使用哪台机器，不要把本地服务开放给外网。</p></details>
+<details><summary>命令执行了，回复却仍是英文</summary><p>把英文原文放在前面，最后明确要求「只输出一条中文通知」。再检查时间、语言和原意。单次成功不能保证下一次也正确。</p></details>
+<details><summary>不支持 --think 选项</summary><p>本次使用的版本是 0.40.26。可先用 <code>ollama run --help</code> 看本机选项。旧版本可移除 <code>--think=false</code> 后再试，只检查最终回复。</p></details></div></section>
+<section id="evidence" class="block"><h2>同一台 Mac 上的三次请求</h2><p>使用 Qwen3 4B 本地模型，保持参数一致。第一条刻意填入不存在的名称，第二条仅修正名称，第三条改变指令。原文均为虚构。</p>
+<div class="line"><b class="warn">404 · 对照</b><span>qwen3:4b-demo-missing 未安装，请求失败。此处主动构造了一次错误。</span></div>
+<div class="line"><b class="warn">200 · 待改</b><span>改为 qwen3:4b 后得到英文原句。模型有回复，中文任务仍未完成。</span></div>
+<div class="line"><b class="good">200 · 可用</b><span>明确要求只输出中文后，回复为「演示于周五下午3点开始。」</span></div>
+<p class="detail" style="margin-top:14px">2026-12-31 · Apple 芯片 Mac · Ollama 0.40.26 · 单个例子。录屏展示本机接口；上方终端命令另行实测。没有在新电脑上重装，也没有收集真人完成率。</p>
+<p class="links"><a href="observed.json">三条原始记录</a><a href="check.py" download>下载复测脚本</a><a href="upstream.md">英文文档建议稿</a></p>
+</section>
+<section class="block"><h2>你在哪一步停下了？</h2><p>如果愿意参与改进，选一个最符合你情况的选项。生成的文字仅包含所选状态，复制后由你自行决定是否发给邀请人。</p>
+<div class="options" id="feedback"></div><button id="report">生成反馈文字</button><p class="tip" id="reply" hidden></p><button data-copy="reply" hidden id="copyReply">复制反馈</button>
+</section>
+<footer>独立用户教育项目，与 Ollama 无隶属关系。官方资料见 <a href="https://docs.ollama.com/quickstart">快速开始</a>、<a href="https://docs.ollama.com/cli">终端命令</a>、<a href="https://ollama.com/library/qwen3:4b">模型说明</a> 和 <a href="https://docs.ollama.com/api/errors">错误说明</a>。</footer>
+</main><script>
+const $=id=>document.getElementById(id)
+if(!location.pathname.includes('/practice/')&&!location.pathname.includes('/04-local/'))$('back').href='https://wenjun-uni-projects.wenjunzeng.chatgpt.site/practice/'
+const a='The demo starts at 3 pm on Friday.',b='演示于周五下午3点开始。'
+const cmd="ollama run qwen3:4b --think=false '"
+$('cmdA').textContent=cmd+'用中文给同事写一句提醒，保留英文日期中的星期和准确时间，不要添加日期。英文原话是 '+a+"'"
+$('cmdB').textContent=cmd+a+" 请将前面这句英文译成简体中文。只输出一条中文通知，不得保留英文，保留星期、上下午和时间，不编造日期。'"
+function btn(id,state){$(id).setAttribute('aria-pressed',state)}
+function setText(x){$('ans').value=x;$('verdict').textContent='';if(innerWidth<790&&x)$('ans').scrollIntoView({block:'center'})}
+function mode(real){btn('practice',!real);btn('mac',real);$('real').hidden=!real;$('preview').hidden=real;$('status').textContent=real?'实操模式 · 粘贴自己的本机结果':'演练模式 · 使用保存的实测样例';setText('');$('alert').textContent=''}
+$('practice').onclick=()=>mode(false);$('mac').onclick=()=>mode(true)
+for(const id of ['yes','no'])$(id).onclick=()=>{const ok=id==='yes';btn('yes',ok);btn('no',!ok);$('missing').hidden=ok;$('commands').hidden=!ok}
+$('sampleA').onclick=()=>setText(a);$('sampleB').onclick=()=>setText(b);$('clear').onclick=()=>setText('');$('ans').oninput=()=>{$('verdict').textContent=''}
+$('grade').onclick=()=>{
+ const s=$('ans').value.normalize('NFKC').replace(/\s/g,'')
+ let msg=[];
+ if(!/[\u4e00-\u9fff]/.test(s)||/[a-z]{3}/i.test(s))msg.push('请用中文告诉同事')
+ if(!/(周|星期|礼拜)五/.test(s))msg.push('星期应为周五')
+ if(!/(下午[3三](?:点|时|:00)|15(?:点|时|:00))/.test(s))msg.push('时间应为下午 3 点')
+ if(!/演示|展示/.test(s))msg.push('说明这是一次演示')
+ if(/(周|星期|礼拜)[一二三四六日天]|上午|凌晨|\d[年月号日]|\d[./-]\d|取消|改期|推迟|延迟|并非|不是|不在|不再|点半|分钟|:(?!00)/.test(s))msg.push('可能有多余或冲突信息，请回看原文')
+ $('verdict').textContent=!s?'请先填入回复。':msg.length?'还要检查\n'+msg.join('。\n')+'。':'关键词齐全。发出前请人工确认原意和时间。'
+}
+for(let s of ['只看了样例','没找到本机模型','命令无法运行','有回复但内容不对','在帮助下完成中文提醒','独立完成中文提醒']){
+ let l=document.createElement('label'),r=document.createElement('input');r.name='feedback';r.type='radio';r.value=s;l.append(r,' '+s);$('feedback').append(l)
+}
+$('feedback').onchange=()=>{$('reply').hidden=$('copyReply').hidden=true}
+$('report').onclick=()=>{let x=document.querySelector('input:checked');$('reply').textContent=x?'Ollama 中文任务 · 我的体验为「'+x.value+'」。':'请先选择一项。';$('reply').hidden=false;$('copyReply').hidden=!x}
+for(const el of document.querySelectorAll('[data-copy]'))el.onclick=async()=>{let v=$(el.dataset.copy);try{await navigator.clipboard.writeText(v.textContent);el.textContent='已复制';setTimeout(()=>el.textContent=el.dataset.label,1700)}catch(e){let r=document.createRange();r.selectNodeContents(v);getSelection().removeAllRanges();getSelection().addRange(r);el.textContent='文字已选中，请手动复制'}}
+for(const el of document.querySelectorAll('[data-copy]'))el.dataset.label=el.textContent
+</script></body></html>

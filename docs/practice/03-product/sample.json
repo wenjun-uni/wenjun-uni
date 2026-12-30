@@ -1,0 +1,20 @@
+[
+  {
+    "source": "虚构任务 01 · 规格表 R2 / 英文封面 R1",
+    "left": "Model: LAB-07\nPower: 800 W\nTotal capacity: 1.9 L\nWorking capacity: 1.25 L\nJug material: Glass\nJug code: JC-001\nIncluded: lid x1 | seal x1 | scoop x1",
+    "right": "Model: LAB-70\nPower: 0.8 kW\nTotal capacity: 1900 mL\nWorking capacity: 1.9 L\nJug material: Plastic\nJug code: JC-010\nIncluded: lid x1 | seal x1",
+    "note": "演练任务，核对换版时的杯型与缺件。"
+  },
+  {
+    "source": "虚构任务 02 · 样品登记 B / 英文清单 C",
+    "left": "Model: LAB-08\nPower: 600 W\nTotal capacity: 2 L\nWorking capacity: 1.25 L\nJug material: Plastic\nJug code: \nIncluded: cap x1 | lid x1",
+    "right": "Model: LAB-08\nPower: 600\nTotal capacity: 2000 mL\nWorking capacity: 1250 mL\nJug material: Plastic\nJug code: JC-002\nIncluded: lid x1 | cap x1",
+    "note": "杯号待核实。不能根据适配列表补写。"
+  },
+  {
+    "source": "虚构任务 03 · 确认表 B / 英文清单 B",
+    "left": "Model: LAB-07\nPower: 800 W\nTotal capacity: 1.9 L\nWorking capacity: 1.25 L\nJug material: Glass\nJug code: JC-001\nIncluded: lid x1 | seal x1 | scoop x1",
+    "right": "Model: lab-07\nPower: 0.8 kW\nTotal capacity: 1900 mL\nWorking capacity: 1250 mL\nJug material: glass\nJug code: JC-001\nIncluded: scoop x1 | lid x1 | seal x1",
+    "note": "对照任务，换算单位并重排配件。"
+  }
+]

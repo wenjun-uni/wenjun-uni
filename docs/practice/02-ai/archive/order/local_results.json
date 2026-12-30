@@ -1,0 +1,183 @@
+{
+  "version": {
+    "version": "0.40.26"
+  },
+  "name": "qwen3:4b",
+  "digest": "a278160c366f9fa352edbcac45258447afb4c4c49afa848ae8fc93eb13eeea59",
+  "quant": "Q4_K_M",
+  "cases": [
+    {
+      "label": "csv",
+      "trial": 1,
+      "source": "line,sku,qty\n1,P-07,15\n2,A-10,8\n3,A-10,3\n4,B-12,18\n5,P-07,15\n6,C-32,9",
+      "output": "{\n  \"rows\": [\n    {\"line\": 1, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 2, \"qty\": 8, \"sku\": \"A-10\"},\n    {\"line\": 3, \"qty\": 3, \"sku\": \"A-10\"},\n    {\"line\": 4, \"qty\": 18, \"sku\": \"B-12\"},\n    {\"line\": 5, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 6, \"qty\": 9, \"sku\": \"C-32\"}\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "zh",
+      "trial": 1,
+      "source": "第1行 | 商品 P-07 | 数量 15 件\n第2行 | 商品 A-10 | 数量 8 件\n第3行 | 商品 A-10 | 数量 3 件\n第4行 | 商品 B-12 | 数量 18 件\n第5行 | 商品 P-07 | 数量 15 件\n第6行 | 商品 C-32 | 数量 9 件",
+      "output": "{\n  \"rows\": [\n    { \"line\": 1, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 2, \"qty\": 8, \"sku\": \"A-10\" },\n    { \"line\": 3, \"qty\": 3, \"sku\": \"A-10\" },\n    { \"line\": 4, \"qty\": 18, \"sku\": \"B-12\" },\n    { \"line\": 5, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 6, \"qty\": 9, \"sku\": \"C-32\" }\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "reverse",
+      "trial": 1,
+      "source": "数量 9 件 ; SKU=C-32 ; 行号 6\n数量 15 件 ; SKU=P-07 ; 行号 5\n数量 18 件 ; SKU=B-12 ; 行号 4\n数量 3 件 ; SKU=A-10 ; 行号 3\n数量 8 件 ; SKU=A-10 ; 行号 2\n数量 15 件 ; SKU=P-07 ; 行号 1",
+      "output": "{\n  \"rows\": [\n    { \"line\": 6, \"qty\": 9, \"sku\": \"C-32\" },\n    { \"line\": 5, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 4, \"qty\": 18, \"sku\": \"B-12\" },\n    { \"line\": 3, \"qty\": 3, \"sku\": \"A-10\" },\n    { \"line\": 2, \"qty\": 8, \"sku\": \"A-10\" },\n    { \"line\": 1, \"qty\": 15, \"sku\": \"P-07\" }\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "revision",
+      "trial": 1,
+      "source": "line,sku,old qty (void),new qty (current)\n1,P-07,16,15\n2,A-10,10,8\n3,A-10,6,3\n4,B-12,22,18\n5,P-07,20,15\n6,C-32,15,9",
+      "output": "{\n  \"rows\": [\n    {\"line\": 1, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 2, \"qty\": 8, \"sku\": \"A-10\"},\n    {\"line\": 3, \"qty\": 3, \"sku\": \"A-10\"},\n    {\"line\": 4, \"qty\": 18, \"sku\": \"B-12\"},\n    {\"line\": 5, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 6, \"qty\": 9, \"sku\": \"C-32\"}\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "csv",
+      "trial": 2,
+      "source": "line,sku,qty\n1,P-07,15\n2,A-10,8\n3,A-10,3\n4,B-12,18\n5,P-07,15\n6,C-32,9",
+      "output": "{\n  \"rows\": [\n    {\"line\": 1, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 2, \"qty\": 8, \"sku\": \"A-10\"},\n    {\"line\": 3, \"qty\": 3, \"sku\": \"A-10\"},\n    {\"line\": 4, \"qty\": 18, \"sku\": \"B-12\"},\n    {\"line\": 5, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 6, \"qty\": 9, \"sku\": \"C-32\"}\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "zh",
+      "trial": 2,
+      "source": "第1行 | 商品 P-07 | 数量 15 件\n第2行 | 商品 A-10 | 数量 8 件\n第3行 | 商品 A-10 | 数量 3 件\n第4行 | 商品 B-12 | 数量 18 件\n第5行 | 商品 P-07 | 数量 15 件\n第6行 | 商品 C-32 | 数量 9 件",
+      "output": "{\n  \"rows\": [\n    { \"line\": 1, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 2, \"qty\": 8, \"sku\": \"A-10\" },\n    { \"line\": 3, \"qty\": 3, \"sku\": \"A-10\" },\n    { \"line\": 4, \"qty\": 18, \"sku\": \"B-12\" },\n    { \"line\": 5, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 6, \"qty\": 9, \"sku\": \"C-32\" }\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "reverse",
+      "trial": 2,
+      "source": "数量 9 件 ; SKU=C-32 ; 行号 6\n数量 15 件 ; SKU=P-07 ; 行号 5\n数量 18 件 ; SKU=B-12 ; 行号 4\n数量 3 件 ; SKU=A-10 ; 行号 3\n数量 8 件 ; SKU=A-10 ; 行号 2\n数量 15 件 ; SKU=P-07 ; 行号 1",
+      "output": "{\n  \"rows\": [\n    { \"line\": 6, \"qty\": 9, \"sku\": \"C-32\" },\n    { \"line\": 5, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 4, \"qty\": 18, \"sku\": \"B-12\" },\n    { \"line\": 3, \"qty\": 3, \"sku\": \"A-10\" },\n    { \"line\": 2, \"qty\": 8, \"sku\": \"A-10\" },\n    { \"line\": 1, \"qty\": 15, \"sku\": \"P-07\" }\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "revision",
+      "trial": 2,
+      "source": "line,sku,old qty (void),new qty (current)\n1,P-07,16,15\n2,A-10,10,8\n3,A-10,6,3\n4,B-12,22,18\n5,P-07,20,15\n6,C-32,15,9",
+      "output": "{\n  \"rows\": [\n    {\"line\": 1, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 2, \"qty\": 8, \"sku\": \"A-10\"},\n    {\"line\": 3, \"qty\": 3, \"sku\": \"A-10\"},\n    {\"line\": 4, \"qty\": 18, \"sku\": \"B-12\"},\n    {\"line\": 5, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 6, \"qty\": 9, \"sku\": \"C-32\"}\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "csv",
+      "trial": 3,
+      "source": "line,sku,qty\n1,P-07,15\n2,A-10,8\n3,A-10,3\n4,B-12,18\n5,P-07,15\n6,C-32,9",
+      "output": "{\n  \"rows\": [\n    {\"line\": 1, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 2, \"qty\": 8, \"sku\": \"A-10\"},\n    {\"line\": 3, \"qty\": 3, \"sku\": \"A-10\"},\n    {\"line\": 4, \"qty\": 18, \"sku\": \"B-12\"},\n    {\"line\": 5, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 6, \"qty\": 9, \"sku\": \"C-32\"}\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "zh",
+      "trial": 3,
+      "source": "第1行 | 商品 P-07 | 数量 15 件\n第2行 | 商品 A-10 | 数量 8 件\n第3行 | 商品 A-10 | 数量 3 件\n第4行 | 商品 B-12 | 数量 18 件\n第5行 | 商品 P-07 | 数量 15 件\n第6行 | 商品 C-32 | 数量 9 件",
+      "output": "{\n  \"rows\": [\n    { \"line\": 1, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 2, \"qty\": 8, \"sku\": \"A-10\" },\n    { \"line\": 3, \"qty\": 3, \"sku\": \"A-10\" },\n    { \"line\": 4, \"qty\": 18, \"sku\": \"B-12\" },\n    { \"line\": 5, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 6, \"qty\": 9, \"sku\": \"C-32\" }\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "reverse",
+      "trial": 3,
+      "source": "数量 9 件 ; SKU=C-32 ; 行号 6\n数量 15 件 ; SKU=P-07 ; 行号 5\n数量 18 件 ; SKU=B-12 ; 行号 4\n数量 3 件 ; SKU=A-10 ; 行号 3\n数量 8 件 ; SKU=A-10 ; 行号 2\n数量 15 件 ; SKU=P-07 ; 行号 1",
+      "output": "{\n  \"rows\": [\n    { \"line\": 6, \"qty\": 9, \"sku\": \"C-32\" },\n    { \"line\": 5, \"qty\": 15, \"sku\": \"P-07\" },\n    { \"line\": 4, \"qty\": 18, \"sku\": \"B-12\" },\n    { \"line\": 3, \"qty\": 3, \"sku\": \"A-10\" },\n    { \"line\": 2, \"qty\": 8, \"sku\": \"A-10\" },\n    { \"line\": 1, \"qty\": 15, \"sku\": \"P-07\" }\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    },
+    {
+      "label": "revision",
+      "trial": 3,
+      "source": "line,sku,old qty (void),new qty (current)\n1,P-07,16,15\n2,A-10,10,8\n3,A-10,6,3\n4,B-12,22,18\n5,P-07,20,15\n6,C-32,15,9",
+      "output": "{\n  \"rows\": [\n    {\"line\": 1, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 2, \"qty\": 8, \"sku\": \"A-10\"},\n    {\"line\": 3, \"qty\": 3, \"sku\": \"A-10\"},\n    {\"line\": 4, \"qty\": 18, \"sku\": \"B-12\"},\n    {\"line\": 5, \"qty\": 15, \"sku\": \"P-07\"},\n    {\"line\": 6, \"qty\": 9, \"sku\": \"C-32\"}\n  ]\n}",
+      "valid": true,
+      "correct": true,
+      "done": "stop"
+    }
+  ],
+  "expected": [
+    {
+      "line": 1,
+      "sku": "P-07",
+      "qty": 15
+    },
+    {
+      "line": 2,
+      "sku": "A-10",
+      "qty": 8
+    },
+    {
+      "line": 3,
+      "sku": "A-10",
+      "qty": 3
+    },
+    {
+      "line": 4,
+      "sku": "B-12",
+      "qty": 18
+    },
+    {
+      "line": 5,
+      "sku": "P-07",
+      "qty": 15
+    },
+    {
+      "line": 6,
+      "sku": "C-32",
+      "qty": 9
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "line",
+            "sku",
+            "qty"
+          ],
+          "properties": {
+            "line": {
+              "type": "integer"
+            },
+            "sku": {
+              "type": "string"
+            },
+            "qty": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "prompt": "逐行提取以下订单明细，line 为原始行号，sku 为商品代码，qty 为当前有效的件数。相同商品不合并，保留每行，不要用作废的数量。输出 rows 数组。\n"
+}

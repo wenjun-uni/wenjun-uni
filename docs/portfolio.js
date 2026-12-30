@@ -22,6 +22,7 @@ function render(){
  captions.forEach(x=>x.textContent=lang?x.dataset.en:x.dataset.zh);
  $('lang').textContent=tr('English','中文');
  $('headline').innerHTML=tr('AI 产品运营<br>与海外商业运营','AI Product &amp;<br>International<br>Operations');
+ for(const id of ['tryall','start'])document.getElementById(id).href='practice/index.html'+(lang?'?lang=en':'');
  const arch='projects.html';
  document.querySelector('.archive').href=arch+(lang?'?lang=en':'');
  document.querySelector('.demo').href=arch+'?show=demo'+(lang?'&lang=en':'');

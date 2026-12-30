@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>SWT 岗位核对卡 · SWT Fieldbook</title><style>:root{--ink:#153d35;--muted:#4b675e;--green:#075743;--paper:#f7f6ef;--line:#d6ddd3;--light:#e4efe4;--warm:#fae9cc;--sun:#e2b564}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}header,main,footer{width:min(100% - 36px,850px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:22px 0 16px;font-weight:700;border-bottom:1px solid var(--line)}
+header span{display:flex;gap:9px;align-items:center;font:700 18px Georgia,serif}a{color:var(--green);text-underline-offset:4px}
+header a,header small{font-size:13px}h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(28px,5vw,41px);letter-spacing:-.04em;line-height:1.28}h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.02em;line-height:1.4}h3{font-size:18px}small,.note,footer{font-size:14px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:20px 0 40px;margin-top:34px}
+.hero{margin-top:24px;padding:30px 30px 26px;border-radius:17px;background:#0d4b3d;color:#fff;position:relative;overflow:hidden;isolation:isolate}.hero p{color:#e6eee7;max-width:80%;margin:0}.hero svg{width:180px;position:absolute;right:-9px;bottom:-7px;z-index:-1}.tag, .code{font:700 12px/1.6 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;display:block;margin:0 0 8px;color:var(--green)}.hero .tag{color:#f1d698}
+nav,.grid,.row,.metrics{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:stretch}nav{margin:18px 0;grid-template-columns:repeat(4,1fr);gap:6px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav button{padding:10px 3px;letter-spacing:0;background:transparent;color:var(--ink);font-weight:600;border:1px solid #BCCBC1;font-size:15px}nav button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}nav button b{display:inline;font-size:12px;margin-right:5px;font-weight:500}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;background:var(--green);color:white;font-weight:600;min-height:44px;padding:10px 16px;border:none;text-decoration:none;display:inline-block}button:hover,.btn:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:not-allowed}.sub{background:var(--light);color:var(--green)}.blank{background:#fff;color:#7f351f;border:1px solid #dfc2a5}button:focus-visible,input:focus,select:focus,textarea:focus,a:focus-visible,summary:focus{outline:3px solid #b98030;outline-offset:3px}section{margin:16px 0}.card,details{background:#fffef9;border-radius:14px;padding:23px;border:1px solid var(--line);margin:14px 0}.grid>.card{margin:0}summary{cursor:pointer;font-weight:650}summary+*{margin-top:14px}.box,.good,.warn{padding:15px 17px;margin:14px 0;background:#eef1e9;border-radius:9px}.good{background:var(--light)}.warn{background:var(--warm);color:#6a3e11}.warn :last-child,.good :last-child,.box :last-child,.card>:last-child{margin-bottom:0}.english{font:18px/1.5 Georgia,serif}.doc{border-left:3px solid var(--sun);padding-left:14px;margin:16px 0}.doc b{color:#80530d;font:700 13px monospace;display:block}.doc p{margin:.24em 0 .67em}
+label{display:block;font-size:15px;font-weight:600}input,select,textarea{display:block;color:var(--ink);background:#fff;border:1px solid #a7bdb2;padding:11px 10px;border-radius:8px;font:400 16px/1.4 inherit;font-family:inherit;font-size:16px;line-height:1.4;width:100%;max-width:100%;margin:4px 0 11px}input,select{min-height:45px}input[type=radio],input[type=checkbox]{display:inline-block;min-height:0;width:18px;height:18px;margin:3px 0;flex:0 0 auto;accent-color:var(--green)}
+.choice{display:flex;align-items:flex-start;font-size:16px;font-weight:400;line-height:1.48;gap:10px;cursor:pointer;padding:10px 11px;margin:6px 0;border:1px solid var(--line);border-radius:9px}.choice:has(:checked){background:#e1efe3;border-color:#367d60}.choice:has(:disabled){cursor:default}fieldset{border:0;margin:0;padding:13px 0;min-width:0}legend{font-size:17px;font-weight:650;padding:0 0 5px;float:left;width:100%}legend+*{clear:both}hr{border:0;border-top:1px solid var(--line);margin:20px 0}textarea{resize:vertical;min-height:105px}code{font:600 clamp(14px,3vw,18px) ui-monospace,monospace}.metric{background:var(--light);border-radius:9px;padding:14px}.metric b{display:block;font:700 27px/1.4 Georgia,serif}.metric span{font-size:14px}.copy{font-size:14px;padding:8px 13px;min-height:40px}.muted{color:var(--muted)}[hidden]{display:none!important}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:94%;width:max-content;z-index:4;border-radius:10px;color:white;background:#152f29;padding:11px 17px;box-shadow:0 4px 12px #193f2730}#msg:empty{display:none}.rule{border-top:1px solid var(--line);padding:15px 0}
+@media(max-width:650px){body{font-size:15px}main,header,footer{width:calc(100% - 28px)}.hero,.card,details{padding:17px}.hero{padding-top:22px;margin-top:17px}.hero p{max-width:88%}.hero svg{width:96px;opacity:.68}header{padding:16px 0 13px}header span{font-size:16px}nav button{font-size:14px;padding:10px 1px}nav button b{display:none}.grid{grid-template-columns:1fr;gap:10px}.choice{font-size:15px}.metrics{gap:8px}.doc{padding-left:11px}.english{font-size:17px}.row{gap:7px}.tag{font-size:11px}.box,.good,.warn{padding:13px}button,.btn{padding:10px 12px}}
+@media print{body{background:white}header,footer,nav,button,.btn,.no-print,.hero svg,#msg{display:none!important}.hero,.hero p,.hero .tag{background:none;color:var(--ink);padding:0}section,details,.card{break-inside:avoid}main{width:100%}}
+</style></head><body>
+<header><span><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#175744"/><path d="M6 21V7h8q8 0 8 5H12v9z" fill="#fbf8e9"/><path d="M15 16h7v5h-7z" fill="#e7be69"/></svg>SWT Fieldbook</span><small>学生版 · 本地使用</small></header>
+<main><div class="hero"><span class="tag">SUMMER WORK TRAVEL　 /　SWT 岗位核对卡</span><h1>首周有 32 小时吗？</h1><p>用虚构岗位练习，再核对自己的工时和住宿。可从任一阶段开始。</p>
+<svg viewBox="0 0 180 123" aria-hidden="true"><circle cx="133" cy="60" r="30" fill="#eec97b"/><path fill="#347762" d="M0 126Q30 99 59 95T113 79T183 51V126"/><path fill="#75a38a" d="M40 124Q85 105 114 104T184 79V125"/><path stroke="#e4eddd" stroke-width="1.4" fill="none" d="M50 65L104 27L88 65L76 47M76 47L104 27M50 65L76 47"/><path stroke="#e4eddd" stroke-dasharray="4 4" fill="none" d="M46 67Q0 82 56 109"/></svg></div>
+<nav id="menu" aria-label="环节"><button aria-pressed="true"><b>01</b>选岗前</button><button aria-pressed="false"><b>02</b>出发前</button><button aria-pressed="false"><b>03</b>到岗后</button><button aria-pressed="false"><b>04</b>回国后</button></nav>
+<div class="row no-print"><button class="sub copy" onclick="$('open').click()">继续上次的核对</button><input id="open" type="file" accept=".json" hidden><button class="sub copy" onclick="download()">保存进度</button><button class="sub copy" onclick="$('receipt').open=true;$('receipt').scrollIntoView()">反馈给发起人</button></div>
+<section>
+ <div class="card">
+ <span class="tag">01　 /　约 2 分钟　 ·　练习</span><h2>读完这三句，你会怎么问？</h2><p class="note">不用上传文件。假设你正在比较一份湖畔商店的暑期岗位。已参加过项目的同学也可以直接去「回国后」。</p>
+ <div class="doc english" lang="en"><b>A　·　Schedule</b><p>We expect an average of 32 paid hours per week over the season. During the first two weeks of training, shifts may total 16–22 hours per week.</p><b>B　·　Housing</b><p>Shared housing is available at $125 per person per week. A refundable deposit is required.</p><b>C　·　Transport</b><p>A weekday shuttle leaves the staff residence at 7 a.m.</p></div>
+ <form id="quiz"><div id="fields"></div>
+ <label>这次怎么作答的？<select id="method" required><option value="">请选择</option><option value="1">自己第一次做，没有看参考或求助</option><option value="2">看过答案、用过 AI 或请别人帮忙</option></select></label>
+ <button id="reveal" type="submit">核对我的选择</button></form>
+ <div id="answer" hidden><div class="good"><h3 id="score"></h3><p id="miss"></p></div>
+ <p><strong>A　先分清平均值与下限。</strong>“expect an average” 是全季预计平均值。“may total” 是培训期预估，不能据此认定每周至少有 16 小时。</p>
+ <p><strong>B　把计价单位和支付时间分开。</strong>“$125 per person per week” 只写了每人周费。还需核实合住人数、首笔支付时间、押金金额和退还条件。C 只有班车信息。</p>
+ <h3>能解决实际疑问的问法</h3><p class="english" id="askSample" lang="en">Is there a minimum number of paid hours during each of the first two weeks? How many people share a bedroom, and when are the deposit and first rent payment due?</p>
+ <div class="row"><button class="sub" onclick="copy($('askSample').textContent)">复制英文</button><button onclick="stage(1)">做自己的核对卡</button></div></div>
+ </div>
+</section>
+<section hidden>
+ <div class="card"><span class="tag">02　 /　个人记录</span><h2>留下出发前的预期</h2>
+ <p>在自己的材料里找出培训排班、住宿周费和押金。只记录数字，不填雇主、地址、姓名或文件。两周分开写，找不到就空着。</p>
+ <label>首两周工时的原文依据<select id="basis"><option value="0">未确定或原文未写</option><option value="1">每周都明确承诺最低计薪小时数</option><option value="2">只有培训预估或范围</option><option value="3">只有全季平均数</option><option value="4">几处条款有冲突</option></select></label>
+ <div id="basisTip" class="box"></div><div id="plan" class="grid"></div>
+ <p class="note">工时填个人预计值，供回看。周费填每人的美元金额。若只写了合计金额、月费或其他计价方式，请先核实。</p>
+ <h3>你还要问哪些事？</h3><div id="checks"></div>
+ <div class="box english" lang="en" id="letter"></div>
+ <div class="row"><button class="sub" id="copyMail" onclick="copy($('letter').innerText)">复制英文追问</button><button onclick="download()">下载个人核对卡</button></div>
+ <p class="note" style="margin-top:12px">个人核对卡为 JSON 文件，含数字，请自己保管。下次用顶部的「继续上次的核对」打开它。回忆填写的往届同学请如实标记来源。</p></div>
+</section>
+<section hidden>
+ <div class="card"><span class="tag">03　 /　建议到岗两周后核对</span><h2>用实际情况对照出发前预期</h2>
+ <p>翻看自己的排班和住宿记录。第二周还没过完就留空，每项可单独比较。预期数值可以在「出发前」填写。</p>
+ <div class="grid" id="actual"></div><div id="compare" aria-live="polite"></div>
+ <p class="note">工时比较实际计薪小时数，住宿比较每人每周金额、每间卧室人数和押金。差额只提示需要核对的地方。</p>
+ <div class="row"><button onclick="stage(1)" class="sub">查看原预期</button><button onclick="stage(3)">整理经验</button></div></div>
+</section>
+<section hidden>
+ <div class="card"><span class="tag">04　 /　给下一届</span><h2>把个人经历变成一个好问题</h2>
+ <p>回国后也能独立使用这一步。想一想当时最希望提前问清的事。选完后会得到一张可以直接复制的提醒卡。</p>
+ <label>这次按什么材料回看？<select id="source"><option value="0">没有可核实的记录</option><option value="1">有当时留下的记录</option><option value="2">主要凭记忆</option></select></label>
+ <label>最想提醒下一届核实的事<select id="tip"></select></label>
+ <div id="advice" class="good"></div>
+ <button onclick="copy($('advice').innerText)">复制这条提醒</button>
+ <hr><p>有意帮助改进工具，可自愿交一份匿名回执。分享时避免涉及他人的照片、原话、单位和具体金额。</p>
+ <button class="sub" onclick="openReceipt()">看看回执里有什么</button>
+ </div>
+</section>
+<details id="receipt"><summary>自愿反馈 · 只传选项，保留自己的数字</summary>
+ <p>回执仅含随机编号、阶段、首答方式与选项、追问状态、关注点和自述差异类别。不会包含核对卡中的任何金额、工时或人数。发起人仅供内部改进使用，公开汇总和回访需另行征求同意。</p>
+ <label>你的实际阶段<select id="role" required><option value="">请选择</option><option value="1">正在选岗</option><option value="2">准备出发</option><option value="3">已经到岗</option><option value="4">已回国</option></select></label>
+ <label>后来看到新材料，有没有真的追问？<select id="act"></select></label>
+ <label>你最关注的问题<select id="topic"></select></label>
+ <label>实际和预期比，有哪些差异？<select id="gap"></select></label>
+ <div class="box"><p id="readout"></p><code id="code"></code></div>
+ <label class="choice"><input type="checkbox" id="agree">我自愿把这串回执交给发起人用于内部试用复盘。</label>
+ <button id="copyCode" disabled>只复制回执码</button>
+ <p class="note" style="margin-top:12px">复制后请私下发送，聊天渠道本身可能显示你的账号。后续反馈请先导入上次保存的个人核对卡，以沿用同一编号。若想撤回记录，可以告诉发起人你的编号。</p>
+</details>
+<div class="row no-print"><button class="sub copy" onclick="download()">保存进度到个人文件</button><button class="blank copy" id="reset">清空并换人</button></div>
+</main><footer>个人学习与记录工具 · 不连接任何机构。所有练习均为虚构。请向相关负责人核实实际条件。<br>本页不联网，也不会自动发消息。浏览器关闭或刷新前，请自行下载需要保留的记录。</footer>
+<div id="msg" role="status" aria-live="polite"></div><script>'use strict'
+const $=id=>document.getElementById(id)
+const $$=s=>Array.from(document.querySelectorAll(s))
+let timer
+function say(s){$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',4700)}
+function copy(s){async function doCopy(){try{await navigator.clipboard.writeText(s);say('已复制。请先核对再自行发送。')}catch(e){window.prompt('请长按下面的文字并复制',s)}}doCopy()}
+function save(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function stage(n){$$('main > section').forEach((e,i)=>e.hidden=i!==n);$$('nav button').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===n)));$('menu').scrollIntoView({block:'start'})}
+$$('nav button').forEach((e,i)=>e.onclick=()=>stage(i))
+const roles=['未标记','正在选岗','准备出发','已经到岗','已回国']
+const methods=['未做练习','自己作答','看过答案或接受帮助']
+const acted=['未说明','还没有新材料','看过材料，未追问','已追问，等回复','已追问并收到回复']
+const topics=['未说明','培训与排班','合住人数与房型','押金和首次缴费','通勤安排','其他']
+const gaps=['未比对','未发现差异','工时有差异','住宿有差异','两项都有差异','资料不足']
+const items=['首两周工时','住宿条款','证据位置','具体追问']
+const key='2312'
+function parse(s){
+ const m=/^SW2-([A-F0-9]{10})-([1-4])([0-2])([0-3]{4})-([0-4])([0-5])([0-5])$/.exec(s)
+ if(!m||((+m[3]===0)!==(m[4]==='0000'))||(+m[3]>0&&m[4].includes('0')))throw Error('请检查回执是否完整，需从 SW2 开头复制到最后一位。')
+ return {id:m[1],role:+m[2],method:+m[3],answers:m[4],act:+m[5],topic:+m[6],gap:+m[7]}
+}
+function desc(r,full=true){return [roles[r.role],methods[r.method],full&&r.method?'首答 '+r.answers.split('').map((a,i)=>'①②③'[a-1]).join(' '):'',acted[r.act],topics[r.topic]==='未说明'?'关注点未填':topics[r.topic],gaps[r.gap]].filter(Boolean).join(' · ')}
+function options(arr,n=0){return arr.map((x,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+x+'</option>').join('')}
+
+const quiz=[
+['刚入职的前两周，下面哪句话最贴近原文？','每周有 32 小时','培训期每周可能有 16–22 小时','培训每周至少保证 16 小时'],
+['关于住宿，已经能确定什么？','第一天要付 125 美元','每间卧室住两人','每人每周 125 美元，需要交押金'],
+['要复核刚才两项判断，你会同时查哪两段？','A 和 B','B 和 C','A 和 C'],
+['现在要确认培训工时和住房，选哪一句？','Will I enjoy living and working here?','Are any hours guaranteed in weeks 1 and 2, and how many people share a bedroom?','Is the shuttle free on weekends?']]
+$('fields').innerHTML=quiz.map(([q,...opts],i)=>'<fieldset><legend>'+(i+1)+'　'+q+'</legend>'+opts.map((choice,j)=>'<label class="choice"><input required type="radio" name="q'+i+'" value="'+(j+1)+'"><span>'+choice+'</span></label>').join('')+'<small hidden id="right'+i+'"></small></fieldset>').join('')
+const nums=['第 1 周计薪工时','第 2 周计薪工时','每人周费（美元）','每间卧室人数（含自己）','个人押金（美元）']
+const units=[' 小时',' 小时',' 美元',' 人',' 美元']
+const qns=[
+ ['首两周的排班与保底','What are the expected paid hours in each of the first two weeks, and is there a guaranteed minimum for either week?','先看前两周的培训排班，单独问预计工时和最低计薪工时。'],
+ ['房型与每间人数','How many people will share my bedroom, and will I have my own bed?','问清每间卧室住几人，以及有没有独立床位。'],
+ ['周费、押金和付款时间','What is the weekly rent per person, what is included, and when are the first rent payment and deposit due? Under what conditions is the deposit returned?','分别问每人周费、包含项目、押金退还条件和第一笔钱什么时候付。'],
+ ['早晚班和周末通勤','How can I get to and from work for early, late or weekend shifts, and what does it cost?','用最早和最晚一班的时间核对班车，周末另问。']]
+$('tip').innerHTML=options(qns.map(q=>q[0]))
+for(const [id,arr] of [['act',acted],['topic',topics],['gap',gaps]])$(id).innerHTML=options(arr)
+const limit=[168,168,99999,100,99999]
+for(const type of ['plan','actual']){
+ $(type).innerHTML=nums.map((n,i)=>'<label>'+n+'<input id="'+type+i+'" type="number" min="'+(i===3?1:0)+'" max="'+limit[i]+'" step="'+(i===3?'1':'0.01')+'" inputmode="'+(i===3?'numeric':'decimal')+'" placeholder="可留空"></label>').join('')
+}
+$('checks').innerHTML=qns.map(([n],i)=>'<label class="choice"><input type="checkbox" id="ask'+i+'" '+(i<2?'checked':'')+'>'+n+'</label>').join('')
+let identity=Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase(), first='0000',method=0
+function showScore(){
+ $('answer').hidden=!method
+ $('reveal').hidden=!!method
+ $$('input[type=radio], #method').forEach(e=>e.disabled=!!method)
+ $('method').value=method||''
+ const miss=[]
+ items.forEach((item,i)=>{
+  let el=$('right'+i);el.hidden=!method
+  if(!method)return
+  const ok=first[i]===key[i]
+  document.querySelector('[name=q'+i+'][value="'+first[i]+'"]').checked=true
+  el.textContent=ok?'与原文相符':'对照原文，再看第 '+key[i]+' 项'
+  if(!ok)miss.push(item)
+ })
+ $('score').textContent='首答 '+(4-miss.length)+' / 4　·　'+methods[method]
+ $('miss').textContent=miss.length?'建议回看'+miss.join('、')+'。':'换一份材料，再看看能否独立找到对应的原句。'
+}
+$('quiz').onsubmit=e=>{
+ e.preventDefault();if(method)return
+ first=items.map((_,i)=>document.querySelector('[name=q'+i+']:checked').value).join('')
+ method=+$('method').value;showScore();render();$('answer').scrollIntoView()
+}
+function checkAll(){return $$('input[type=number]').every(e=>e.checkValidity())}
+function render(){
+ $('basisTip').textContent=['先问两周分别怎样安排。缺数字时可保留空白。','核对保证是否仅适用于完整工作周，培训是否例外。','若按区间内某个数估算，记得它仍是个人预期。','全季平均无法推算某周的下限，可以先问培训排班。','先找出相互冲突的两处文字，暂缓填写下限并要求书面澄清。'][+$('basis').value]
+ let qs=qns.filter((q,i)=>$('ask'+i).checked).map(q=>q[1])
+ if($('basis').value==='4')qs.unshift('The hours appear to differ across the documents. Could you clarify in writing which terms apply to my placement?')
+ $('copyMail').disabled=!qs.length;$('letter').style.whiteSpace='pre-line'
+ $('letter').textContent=qs.length?'Hi, I’m reviewing my Summer Work Travel offer. Could you help me confirm a few details?\n\n'+qs.join('\n\n')+'\n\nThank you!':'先勾选想问的事。'
+ $('compare').innerHTML=nums.map((n,i)=>{
+  let p=$('plan'+i),a=$('actual'+i),diff=Math.round((+a.value- +p.value)*100)/100
+  let txt=!p.validity.valid||!a.validity.valid?'请检查输入范围和小数位':!p.value&&!a.value?'待填':!a.value?'有预期，待填实际值':!p.value?'未留预期，先记录实际值':diff===0?'与预期相同':(diff>0?'比预期多 ':'比预期少 ')+Math.abs(diff)+units[i]
+  return '<div class="rule"><strong>'+n+'</strong> · '+txt+'<br><small>预期 '+(p.value||'—')+'　 /　实际 '+(a.value||'—')+'</small></div>'
+ }).join('')
+ const [,question,tip]=qns[+$('tip').value]
+ $('advice').style.whiteSpace='pre-line'
+ $('advice').textContent=['选岗提醒','按我当时的记录，值得先问这一项','这是我个人的回忆，请以你的书面材料为准'][+$('source').value]+'。'+tip+'\n\n'+question+'\n\n不同人和年份的安排可能不同，请及时向负责人核实。'
+ let s='SW2-'+identity+'-'+$('role').value+method+first+'-'+$('act').value+$('topic').value+$('gap').value
+ $('code').textContent=$('role').value?s:'';$('readout').textContent=$('role').value?desc(parse(s)):'选好你的实际阶段，再核对将要分享的选项。'
+ $('copyCode').disabled=!$('role').value||!$('agree').checked
+}
+function openReceipt(){$('receipt').open=true;$('receipt').scrollIntoView()}
+$('copyCode').onclick=()=>copy($('code').textContent)
+document.addEventListener('input',render)
+document.addEventListener('change',render)
+const saved=$$('select:not(#method), input[type=number], #checks input')
+function download(){
+ if(!checkAll()){say('请检查数字。工时为 0–168，房间人数为 1–100 的整数，金额为 0–99999，至多两位小数。');return}
+ const data=Object.fromEntries(saved.map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]))
+ save('SWT-自己保留-'+identity+'.json',JSON.stringify({type:'SWT-personal-2',identity,first,method,data},null,2))
+ say('这是个人进度文件，请勿作为回执发送。未提交的练习不保存。')
+}
+$('open').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+  if(f.size>6000)throw Error()
+  const a=JSON.parse(await f.text())
+  if(a.type!=='SWT-personal-2'||typeof a.identity!=='string'||typeof a.first!=='string'||a.identity.length!==10||a.first.length!==4||![0,1,2].includes(a.method))throw Error()
+  parse('SW2-'+a.identity+'-1'+a.method+a.first+'-000')
+  for(const el of saved){
+   const val=a.data[el.id],test=el.cloneNode(true)
+   if(el.type==='checkbox'){if(typeof val!=='boolean')throw Error();continue}
+   test.value=val;if(typeof val!=='string'||test.value!==val||!test.checkValidity()&&el.id!=='role'||el.id==='role'&&val!==''&&!test.checkValidity())throw Error()
+  }
+  if(!confirm('用这个个人文件替换当前页面的进度？'))return
+  for(const el of saved){el[el.type==='checkbox'?'checked':'value']=a.data[el.id]}
+  identity=a.identity;first=a.first;method=a.method;$('quiz').reset();$('agree').checked=false;showScore();render();say('已恢复同一编号的个人进度。')
+ }catch{say('无法读取。请选择此页导出的个人 JSON 文件。')}
+ finally{e.target.value=''}
+}
+$('reset').onclick=()=>{if(confirm('清空本页状态并换一个随机编号？已下载的文件不受影响。')){$('quiz').reset();$('agree').checked=false;$('receipt').open=false
+for(const e of saved){
+ if(e.type==='checkbox')e.checked=e.defaultChecked
+ else if(e.tagName==='SELECT')e.selectedIndex=0
+ else e.value=''
+}
+identity=Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()
+first='0000';method=0;showScore();render();stage(0);say('已清空。')}}
+render()
+</script></body></html>

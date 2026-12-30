@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Wenjun · 运营实战</title><meta name="description" content="Four practical tools for interpreting job offers, evaluating AI, checking product specifications and onboarding new users.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f2a;--green:#006756;--muted:#435e58;--line:#c8d7d0;--paper:#fbfcf9}
+body{margin:0 auto;background:var(--paper);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);width:min(1130px,90vw)}
+header,nav,.row,.act{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+a,button{color:var(--green);font:inherit;cursor:pointer;text-underline-offset:5px}
+button,nav a,.primary,.brand,.title{text-decoration:none;font-weight:650}
+button{background:none;padding:0;border:none}a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}button:focus-visible,a:focus-visible{outline:3px solid #e0a54d;outline-offset:4px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}nav{font-size:15px}.brand{font-size:21px;color:var(--ink);letter-spacing:-.04em}.brand svg{vertical-align:middle;margin-right:10px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:48px 0 40px}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.2}h1{font-size:clamp(40px,4.4vw,65px);margin:15px 0 20px;font-weight:650;line-height:1.14}html[lang=en] h1{font:500 clamp(41px,4.3vw,66px)/1.04 Georgia,serif;letter-spacing:-.05em}.lead{color:var(--muted);font-size:18px}.label{color:var(--green);font-weight:680;font-size:14px;letter-spacing:.05em}.task{background:#063f37;padding:27px 30px;border-radius:16px;color:#f5fffb}.task .label{color:#b8ebd8}.task p[lang]{font:normal 22px/1.35 Georgia,serif;margin:14px 0 20px}.task b{font-size:17px;display:block;margin-bottom:10px}.task button{padding:7px 15px;color:white;border:1px solid #68ae9d;font-weight:500;border-radius:7px;margin:0 6px 6px 0}.task button[aria-pressed=true]{background:#c1f1dd;color:#133d35}.task output{display:block;color:#d6f9e4;font-size:15px;margin-top:7px}
+.feat{display:flex;gap:17px;align-items:center;margin-top:24px;flex-wrap:wrap}.primary{display:inline-block;padding:11px 18px;background:#086253;color:white;border-radius:7px}.primary:hover{background:#07493f;text-decoration:none}
+h2{font-size:27px}.section{border-bottom:2px solid var(--ink);padding:14px 0}.section span{color:var(--muted);font-size:14px}
+article{display:grid;grid-template-columns:0.9fr 1.38fr 185px;align-items:start;gap:38px;border-bottom:1px solid var(--line);padding:27px 0}article h3{margin-top:4px;font-size:23px}article h3 a{color:var(--ink)}article b{font-size:18px;line-height:1.4}article p{margin-top:6px;color:var(--muted)}.act{align-items:flex-start;gap:10px;flex-direction:column;font-size:15px}.act a:first-child{font-weight:680}.act a+a{font-size:14px;color:var(--muted)}.private{border:1px solid #bcd3c8;background:#e7f4e9;padding:19px 24px;margin:10px 0 22px;border-radius:10px}.private a{font-weight:600}.private p{margin-top:8px}
+footer{font-size:14px;color:var(--muted);padding:24px 0 42px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:25px;padding:32px 0 18px}.task{padding:22px}article{grid-template-columns:1fr 1.4fr;gap:15px}.act{grid-column:2;flex-direction:row;justify-content:start;gap:17px}.lead{font-size:17px}}
+@media(max-width:610px){article{display:block;padding:20px 0}article h3{margin:4px 0 13px}.act{margin-top:11px}header,.section{gap:8px}nav{font-size:14px;gap:12px}header{padding:15px 0}.brand svg{display:none}.brand{font-size:18px}.hero h1{font-size:38px}.task p[lang]{font-size:20px}h2{font-size:24px}.section{display:block}.section span{display:block;margin-top:5px}}
+</style></head><body>
+<header><a class="brand" href="https://github.com/wenjun-uni"><svg width="31" viewBox="0 0 35 30" aria-hidden="true"><path d="M1 5l8 20L17 6l8 19 8-20" fill="none" stroke="#006756" stroke-width="4"/></svg>Wenjun</a><nav><a href="../index.html" data-en="Portfolio">作品集</a><a href="https://github.com/wenjun-uni/ops-portfolio">GitHub</a><button id="lang">English</button></nav></header>
+<main>
+<div class="hero"><div><p class="label" data-en="PRODUCT &amp; BUSINESS OPERATIONS">AI 产品运营　/　海外商业运营</p>
+<h1 data-en="Decisions you can test">四个可以亲手验证的<br>运营问题</h1>
+<p class="lead" data-en="Read an offer, review a buyer email, compare appliance specifications or try a first AI task. The tools use Chinese interfaces and include English source examples.">读一份英文岗位，判断一封询盘该不该报价，核对两个容量数字，或者教新用户拿到第一条可用的 AI 回复。</p>
+<div class="feat"><a class="primary" href="01-swt/try.html" data-en="Try the SWT worksheet">试用 SWT 岗位核对卡</a><a href="02-ai/index.html#log" data-en="Log a task">记录一次 AI 使用</a></div></div>
+<aside class="task"><div class="label" data-en="TRY A SYNTHETIC INQUIRY">先做个判断　/　虚构询盘</div>
+<p lang="en">On 3 March we received 240 kettles. Please send the current price list before we confirm a reorder.</p>
+<b data-en="What quantity belongs on the new quote?">新报价单的数量栏该填什么？</b>
+<button id="fill" aria-pressed="false" data-en="240 units">240 台</button>
+<button id="ask" aria-pressed="false" data-en="Leave blank and ask">留空，先追问</button>
+<output aria-live="polite" id="why"></output></aside></div>
+
+<div class="row section"><h2 data-en="Choose a task">选择要做的事</h2><span data-en="The exercises do not submit your entries.">网页不会自动提交你的填写内容</span></div>
+<article><div><div class="label" data-en="Student experience">用户研究 · 学生版</div><h3><a class="title" href="01-swt/try.html">SWT Fieldbook</a></h3></div><div><b data-en="What can a student expect in the first two weeks?">首两周到底能排到多少小时？</b><p data-en="Read a fictional offer, prepare a follow-up question and keep your own pre-arrival and on-site notes. Feedback is voluntary.">先用虚构岗位练习，再生成英文追问。学生自行保存出发前的预期，到岗后可以回看差异。回传选项完全自愿。</p></div><div class="act"><a href="01-swt/try.html" data-en="Open worksheet">打开学生核对卡</a><a href="https://github.com/wenjun-uni/swt-fieldbook/tree/main/operations" data-en="Methods on GitHub">GitHub 方法说明</a></div></article>
+<article><div><div class="label" data-en="Evaluation and rework">AI 评测 · 返工记录</div><h3><a class="title" href="02-ai/index.html">AI Task Review</a></h3></div><div><b data-en="Do more detailed prompts prevent false fills?">给模型多写几条规则，误填会减少吗？</b><p data-en="Two prompts returned 14 and 13 exact answers on 16 synthetic inquiries. Inspect the mistakes or record time spent checking a task of your own.">16 封模拟询盘，两版提示分别答对 14 封和 13 封。逐封核对错误，或用空白日志记录自己的耗时、成本和返工。</p></div><div class="act"><a href="02-ai/index.html" data-en="Compare answers">逐封核对</a><a href="https://github.com/wenjun-uni/ai-task-review" data-en="Data and scripts">GitHub 数据与复算</a></div></article>
+<article><div><div class="label" data-en="International product operations">海外业务 · 英文资料</div><h3><a class="title" href="03-product/index.html">Product Copy Audit</a></h3></div><div><b data-en="Can we promise a 2 L jug?">英文资料里可以承诺 2 L 总容量吗？</b><p data-en="A UK product page lists two values. Compare three models, draft a clarification and review a separate synthetic copy sample.">对照三款英国市场搅拌机的总容量、有效容量和配件。处理同页数据冲突，起草英文询证邮件，再核对一批虚构稿件。</p></div><div class="act"><a href="03-product/index.html" data-en="Compare products">核对选型</a><a href="https://github.com/wenjun-uni/product-copy-audit" data-en="Sources on GitHub">GitHub 来源与测试</a></div></article>
+<article><div><div class="label" data-en="Chinese onboarding">海外开源产品 · 中文上手</div><h3><a class="title" href="04-local/index.html">Ollama First Task</a></h3></div><div><b data-en="What counts as a successful first reply?">有回复了，用户的任务就完成了吗？</b><p data-en="Follow a local Mac recording from an intentional error to a usable Chinese reminder. A proposed English docs change is available for review.">看 33 秒本机录屏，排查模型名称错误，验证英文消息能否变成可用的中文提醒。附英文文档建议稿，未向上游提交。</p></div><div class="act"><a href="04-local/index.html" data-en="Try the tutorial">体验教程</a><a href="https://github.com/wenjun-uni/ollama-first-task-zh" data-en="Notes on GitHub">GitHub 复核记录</a></div></article>
+</main><footer data-en="Independent projects made with AI assistance. Local model runs, public product information and synthetic examples are labeled separately. No customer or participant outcomes are claimed.">个人项目，使用 AI 辅助开发与核对。模型实测、公开产品资料与虚构练习分别标注。没有收集或展示真实客户订单或参与者成绩。</footer>
+<script>
+let en=new URLSearchParams(location.search).get('lang')==='en',answer=null
+const $=s=>document.getElementById(s),texts=Array.from(document.querySelectorAll('[data-en]'))
+texts.forEach(e=>e.dataset.zh=e.innerHTML)
+function draw(){
+ document.documentElement.lang=en?'en':'zh-Hans';$('lang').textContent=en?'中文':'English'
+ texts.forEach(e=>e.innerHTML=en?e.dataset.en:e.dataset.zh)
+ $('fill').setAttribute('aria-pressed',answer===true);$('ask').setAttribute('aria-pressed',answer===false);
+ $('why').textContent=answer===null?'':(en?(answer?'Check the tense. ':'Correct. ')+'240 refers to a delivery in March. The next order is still open.':(answer?'再看一下 received 的时态。':'判断正确。')+'240 台是 3 月已收货的数量，这封邮件还没确定下一单要多少。')
+}
+$('fill').onclick=()=>{answer=true;draw()};$('ask').onclick=()=>{answer=false;draw()}
+$('lang').onclick=()=>{en=!en;draw();let u=new URL(location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');try{history.replaceState(null,'',u)}catch{}}
+draw()
+</script></body></html>

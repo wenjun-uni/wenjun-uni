@@ -1,0 +1,79 @@
+{
+  "when": "2026-12-30T18:03:34+00:00",
+  "system": "Darwin",
+  "arch": "arm64",
+  "ollama": "0.40.26",
+  "model": "qwen3:4b",
+  "model_id": "a278160c366f",
+  "runs": [
+    {
+      "request": {
+        "model": "qwen3:4b-demo-missing",
+        "stream": false,
+        "think": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "用中文给同事写一句提醒，保留英文日期中的星期和准确时间，不要添加日期。英文原话是 The demo starts at 3 pm on Friday."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 31,
+          "num_predict": 96
+        }
+      },
+      "status": 404,
+      "reply": "",
+      "error": "model 'qwen3:4b-demo-missing' not found",
+      "done": null,
+      "output_tokens": null
+    },
+    {
+      "request": {
+        "model": "qwen3:4b",
+        "stream": false,
+        "think": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "用中文给同事写一句提醒，保留英文日期中的星期和准确时间，不要添加日期。英文原话是 The demo starts at 3 pm on Friday."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 31,
+          "num_predict": 96
+        }
+      },
+      "status": 200,
+      "reply": "The demo starts at 3 pm on Friday.",
+      "error": null,
+      "done": true,
+      "output_tokens": 11
+    },
+    {
+      "request": {
+        "model": "qwen3:4b",
+        "stream": false,
+        "think": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "The demo starts at 3 pm on Friday. 请将前面这句英文译成简体中文。只输出一条中文通知，不得保留英文，保留星期、上下午和时间，不编造日期。"
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 31,
+          "num_predict": 96
+        }
+      },
+      "status": 200,
+      "reply": "演示于周五下午3点开始。",
+      "error": null,
+      "done": true,
+      "output_tokens": 9
+    }
+  ]
+}

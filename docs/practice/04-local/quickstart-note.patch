@@ -1,0 +1,11 @@
+--- a/docs/quickstart.mdx
++++ b/docs/quickstart.mdx
+@@ -204,6 +204,8 @@
+ ollama pull gemma4:e2b
+ ```
+ 
++Already have a local model on this server? Run `ollama ls` and use its full name, including the tag, in the request below. If the server returns `model not found`, check that the name matches the model on the server you are calling.
++
+ Send a request to your local server:
+ 
+ <Tabs>

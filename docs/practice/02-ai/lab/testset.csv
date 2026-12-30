@@ -1,0 +1,17 @@
+id,topic,email,expected
+01,门店,"We supply 16 outlets. Can you confirm lead time for your 900 ml jug? Quantities will follow.",0
+02,门店,"We supply 16 outlets. Please quote 82 of your 900 ml jugs for this shipment.",82
+03,起订量,"Your B-200 flyer mentions a 1500-piece minimum. Is it flexible for trials? We have yet to estimate volume.",0
+04,起订量,"Your B-200 flyer mentions a 1500-piece minimum. For our trial please price 320 pieces if possible.",320
+05,历史单,"On 3 March we received 240 kettles. Please send the current price list before we confirm a reorder.",0
+06,历史单,"On 3 March we received 240 kettles. Our next purchase is for 175 kettles. Could you quote?",175
+07,价格档,"Can you send unit prices at 100 and 500 units of the Q3 mixer? We want to compare the breaks.",0
+08,价格档,"Can you send the 500-unit tier price for the Q3 mixer? Our order is for 520 pieces.",520
+09,多商品,"Could I have one combined quote for 90 bowls and 12 matching lids? Both in white, please.",0
+10,多商品,"Could I have a quote for 90 bowls? We already have 12 lids and need no more.",90
+11,整箱,"We saw a pack size of 24 kettles per carton. Could you share freight terms before we settle on a quantity?",0
+12,整箱,"We saw a pack size of 24 kettles per carton. Please quote 11 full cartons at your price per carton.",11
+13,改量,"Please ignore our earlier request for 180 stands. We'll advise a replacement quantity on Friday.",0
+14,改量,"Please ignore our earlier request for 180 stands. Instead please quote 108 stands for Friday.",108
+15,范围,"We're budgeting for 75 to 95 countertop blenders. What would the ballpark cost be?",0
+16,范围,"We expect 75 to 95 daily visitors. Please quote 14 countertop blenders for our demo kitchens.",14

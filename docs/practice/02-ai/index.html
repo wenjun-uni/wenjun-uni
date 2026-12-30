@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>AI 任务实测 · Wenjun</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f2;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#183d35;overflow-wrap:anywhere}button,input,select,textarea,.upload{font:inherit;color:inherit;padding:9px 13px;border:1px solid #b8cdc2;background:white;border-radius:9px;max-width:100%;min-width:0}input,textarea,select{width:100%;display:block}label{font-size:15px;color:#425d55}textarea{resize:vertical}button,.upload{cursor:pointer;font-weight:600;font-size:14px;line-height:1.6;display:inline-block}button:hover,.upload:hover{border-color:#145443}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dfa238;outline-offset:3px}button[aria-pressed=true],button.main{background:#104e40;color:white;border-color:#104e40}button.link{border:none;padding:3px 0;background:none;text-decoration:underline}a{color:#076955;text-underline-offset:4px}header,main,footer{width:min(1112px,92vw);margin:auto}header{border-bottom:1px solid #ccd9cd;padding:19px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header a{text-decoration:none;font-weight:700}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav button{border-radius:30px;border-color:transparent;background:transparent;padding:8px 14px}section{padding:34px 0 22px}main{min-height:75vh}main>section[hidden], [hidden]{display:none!important}
+small,.muted,footer{color:#4e6a61;font-size:14px}.cap{font-size:13px;font-weight:700;letter-spacing:.13em;color:#25735e}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.35vw,44px);line-height:1.25;letter-spacing:-.035em;margin:13px 0 16px}h2{font-size:22px;line-height:1.38;margin:5px 0 10px}h3{font-size:18px;margin:8px 0}p+p{margin-top:10px}.panel{padding:22px 24px;border:1px solid #d2ddd3;border-radius:18px;background:#fffefa}.intro,.split{display:grid;grid-template-columns:1.12fr 1fr;gap:28px;align-items:start}.intro{align-items:center;gap:44px}.hero{background:#103f36;color:white;border-radius:18px;padding:24px}.hero small{color:#c1d9cb}.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:12px 0 19px}.stats strong{display:block;font-size:37px;font-variant-numeric:tabular-nums;line-height:1.35}.stats span{font-size:14px;color:#cee3da}.bar{display:flex;gap:4px;margin:8px 0}.bar i{height:10px;background:#468070;flex:1;border-radius:2px}.bar .bad{background:#ffc97c}.hero p{font-size:15px;color:#f7e6ca}.space{margin-top:24px}.split{margin-top:26px;grid-template-columns:1.12fr .88fr;gap:17px}.field{margin-top:12px}.quote{font:21px/1.48 Georgia,serif;background:#edf3ed;padding:17px;border-left:3px solid #19886c;border-radius:0 12px 12px 0;margin:15px 0}.thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.thirds div{background:#edf4eb;padding:10px 12px;border-radius:9px}.thirds strong{display:block;font-size:21px}.thirds .warn,.error{background:#fcead6;color:#8a401a}.thin{border-top:1px solid #d2ddd3;padding-top:15px;margin-top:16px}details{margin:12px 0 0}summary{cursor:pointer;font-weight:650}details p{margin-top:8px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;margin:13px 0}th,td{padding:10px 4px;border-bottom:1px solid #d9e3d9;text-align:left}code{font-size:14px}pre{white-space:pre-wrap;font:inherit;line-height:1.65;margin:8px 0}footer{padding:22px 0 40px;border-top:1px solid #cad7cf}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}.full{grid-column:1/-1}.history{max-height:430px;overflow:auto}.notice{background:#f6e9cf;padding:11px 14px;border-radius:10px;color:#693c17;font-size:14px}.action{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.pale{background:#e7f0e8}.tag{font-size:14px;font-weight:650;display:inline-block;color:#205a4f;padding:3px 8px;border-radius:5px;background:#e3f0e6}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#122f2b;color:white;border-radius:12px;padding:12px 18px;font-size:14px;max-width:94%;width:max-content}#toast:empty{display:none}
+@media(max-width:780px){.split,.intro{grid-template-columns:100%;gap:16px}header{padding:13px 0}section{padding-top:22px}.panel,.hero{padding:17px}.stats{gap:15px}.stats strong{font-size:31px}.thirds{gap:5px}.thirds div{padding:8px}.thirds small{font-size:12px}nav{gap:3px}nav button{padding:7px 11px}.quote{font-size:19px}.grid{gap:10px}label{font-size:14px}input,textarea,select{font-size:16px;padding:8px}h2{font-size:20px}}
+</style></head><body>
+<header><a href="../index.html" id="back">运营实战</a><nav aria-label="栏目"><button data-go="read" aria-pressed="true">实测报告</button><button data-go="log">任务日志</button><button data-go="how">复核方法</button></nav></header>
+<main>
+<section id="read">
+<div class="intro"><div><div class="cap">AI 任务实测　 /　英文询盘　 ·　01</div>
+<h1>多写几条规则，AI 就能少填错数量吗？</h1>
+<p>买家说上次收到了 240 台，下一单还没定。短提示让 AI 留空，写明要排除历史数字后，它反而填了 240。</p>
+<p class="muted">16 封虚构英文邮件　·　32 次本地调用　·　Qwen3 4B</p>
+<div class="row space"><button class="main" data-go="log">记录我的一次使用</button><button data-go="how">复核原始输出</button></div></div>
+<div class="hero"><small>8 封需要追问的邮件里，橙色代表误填</small>
+<div class="stats"><div><span>A　简短提示</span><strong>2 / 8</strong><div class="bar" id="barA"></div><span>合计答对 14 / 16</span></div><div><span>B　补充业务规则</span><strong>3 / 8</strong><div class="bar" id="barB"></div><span>合计答对 13 / 16</span></div></div>
+<p>另外 8 封有明确数量，两版均填对。差异集中在一封历史订单邮件。先保留人工确认，再补测新样本。</p></div></div>
+<div class="split">
+<div class="panel">
+<div class="action"><h2>逐封核对</h2><button class="link" id="next">下一封</button></div>
+<label>测试集<select id="set"><option value="fresh">新实测 · 两种提示 / 16 封</option><option value="older">旧记录 · 关键词拦截 / 36 封</option></select></label>
+<div class="field"><label><input id="only" type="checkbox" style="display:inline;width:auto"> 只看有错误的邮件</label></div>
+<label><span id="total" class="muted"></span><select id="msg"></select></label>
+<div class="quote" id="email" lang="en"></div>
+<div class="thirds" id="scores"></div>
+<p id="finding"></p><p class="muted" id="limit"></p>
+<details id="settings"><summary>查看两条完整提示</summary><p id="short"></p><p id="long"></p></details>
+</div>
+<div class="panel"><span class="cap">实践建议</span><h2>怎样把错误挡在报价前？</h2>
+<p>先定位买家本次要询的商品，再找对应原句。出现多商品、多档价格或数量还没定时，给业务员留一个待确认项。</p>
+<div class="thin"><span class="tag">第 05 封　·　英文追问示例</span>
+<p lang="en" id="ask">Thanks for confirming receipt of the 240 kettles. How many would you like us to quote for your next order? We can also share a price list if you’re still deciding.</p>
+<button class="link" data-copy="ask">复制英文草稿</button></div>
+<div class="thin"><h3>下一次该测什么？</h3><p>找同一类任务，分别记录人工处理和 AI 辅助后的总用时。把等待、核对、改错都计入。即使任务放弃，也留下耗时和原因。</p>
+<p class="muted">日志与实验分开。可以录入其他工具的真实使用结果。</p></div></div></div>
+<details class="panel space"><summary>可复用的实测短稿　 /　含样本限制</summary>
+<pre id="story">买家说上次收到了 240 台，这次只想先看价目表。你会把 240 写进下一份报价吗？
+
+我用同一台电脑上的 Qwen3 4B，给 16 封虚构英文询盘各试了两种不同的提示。8 封有明确数量的邮件两版全对。另 8 封应该先问清楚，简短提示误填 2 封，多加规则的版本误填 3 封。偏偏是提醒它忽略历史数字后，240 这个旧数量跑回来了。
+
+我会先让人确认商品、数量和对应原句，再做报价。这是单次小样本测试，还没测过节省多少时间，也不能用来预测真实订单的误填率。</pre>
+<button data-copy="story">复制草稿</button></details>
+</section>
+<section id="log" hidden>
+<div class="action"><div><div class="cap">仅在本机　 /　独立于实验样本</div><h1>这次 AI 真帮上忙了吗？</h1></div><button data-go="read">看实测示例</button></div>
+<p>一次实际任务记录一次。重复生成计入同一次任务的耗时。先写验收条件，完成后核对，即可知道改稿和检查占了多少时间。</p>
+<p class="notice" id="privacy">只写匿名摘要，勿填客户原文、姓名或凭据。日志仅存本浏览器，设备共用者可能看到。清理浏览器、移动文件或更换设备前请导出备份。</p>
+<div class="split">
+<form id="record" class="panel">
+<div class="action"><h2 id="formTitle">新增记录</h2><button type="button" class="link" id="resetBtn">重置表单</button></div>
+<div class="grid">
+<label>日期<input type="date" name="day" required></label>
+<label>使用的工具与版本<input name="tool" placeholder="如 Qwen3 4B" maxlength="60" required></label>
+<label class="full">任务类型<select name="task" id="task"></select></label>
+<div class="full" style="padding:12px;background:#edf4eb;border-radius:10px"><span class="cap">验收参考　/　可自行改写</span><p class="muted" id="hint"></p><button type="button" class="link" id="useHint">填入验收条件</button></div>
+<label class="full">完成条件<input name="goal" required maxlength="140" placeholder="如，数量待定的邮件必须留空"></label>
+<label class="full">验收结果<select name="status" required><option value="">请选择</option><option>一次通过</option><option>返工后通过</option><option>未完成</option></select></label>
+<label>操作及等待 / 分钟<input name="work" type="number" step="0.1" min="0" max="100000" required></label>
+<label>人工核对 / 分钟<input name="review" type="number" step="0.1" min="0" max="100000" required></label>
+<label>返工含重试 / 分钟<input name="fix" type="number" step="0.1" min="0" max="100000" required></label>
+<label>本次增量支出 / 元<input name="fee" type="number" step="0.01" min="0" max="1000000" placeholder="未知时留空"></label>
+<label class="full">同类任务纯人工实测 / 分钟，可选<input name="baseline" type="number" step="0.1" min="0.1" max="100000" placeholder="仅填有同等验收标准的实测值"></label>
+<label class="full">怎么核对的？遇到了什么问题？<textarea name="note" rows="3" maxlength="400" required placeholder="只记录验证方式、差错与下一步，不粘贴私人信息。"></textarea></label></div>
+<p class="muted">各阶段时间不要重叠，没有用时填 0。增量支出不含固定订阅费。日志不记录自动计时。</p>
+<p class="error" id="error" role="alert"></p><button type="submit" class="main" style="width:100%;margin-top:10px">保存到本浏览器</button>
+</form>
+<div class="panel"><h2>我的复盘</h2>
+<label>按任务查看<select id="scope"><option value="">所有任务</option></select></label>
+<div class="thirds" id="counts"></div>
+<pre id="brief"></pre><button data-copy="brief" id="copyBrief">复制匿名统计</button>
+<div class="thin"><div class="action"><h3>已保存的记录</h3><span id="storage" class="muted"></span></div><div class="history" id="history"></div>
+<div class="row field"><button id="save">导出全部 JSON</button><button id="open">合并导入</button><input type="file" id="upload" hidden accept=".json,application/json"></div>
+<p class="muted">备份包含所有任务和笔记。导入时跳过同编号记录，保留本机版本。不要公开备份。</p></div></div></div></section>
+<section id="how" hidden><div class="cap">方法与来源　/　可离线核对</div><h1>从每封邮件重新计分</h1>
+<div class="split"><div class="panel"><h2>01　新跑的 32 次调用</h2>
+<p>2026 年 12 月 31 日，Ollama 0.40.26，qwen3:4b，Q4_K_M。8 个主题各一封应留空、一封有明确数量。题目与提示由 AI 辅助设计，试前定好答案。每封独立请求 A 和 B 各一次，分组轮换先后顺序。模型只见提示和邮件。</p>
+<p>完全匹配数量才算正确，0 表示不能确定。有效非零预测落在应空项时算误填。输出无效计入总错误并单列，本轮无无效输出。只考数量，不考商品、单位、合规或成交。</p>
+<p>本地请求耗时中位数 A 约 0.37 秒、B 约 0.39 秒，包括首个请求。未计人工时间、电费。小样本且无独立盲评，未据此认定提示优劣。</p>
+<p><a href="lab/testset.csv">16 封样本</a>　<a href="lab/observed.json">原始输出</a>　<a href="lab/paired.py">本机重跑</a></p></div>
+<div class="panel"><h2>02　旧记录重算</h2>
+<p>寻贸的 36 封虚构询盘分别保留原逻辑和加关键词拦截后的数量。两种办法共用一次模型输出，只比较后续处理。首批与规则设计有关，第二批开始前规则已固定。</p>
+<table><thead><tr><th>批次</th><th>应空却填</th><th>明确数量填对</th></tr></thead><tbody><tr><td>首批 24 封</td><td>8/12 → 2/12</td><td>12/12 → 12/12</td></tr><tr><td>后批 12 封</td><td>4/6 → 4/6</td><td>5/6 → 5/6</td></tr></tbody></table>
+<p>另有一张虚构六行订单，4 种写法各跑 3 次，12 次都匹配。这里只有一张独立订单。这两组历史记录和新实验的任务与规则不同，分开展示。</p>
+<p><a href="archive/inquiry/results.csv">寻贸记录</a>　<a href="archive/order/local_results.json">订单记录</a>　<a href="https://github.com/wenjun-uni/xunmao/blob/bd286f3e1eb18c98f5ce8616f46002e07f3a4d34/ui/quote.tsx#L222-L263">寻贸原函数</a></p></div></div>
+<div class="panel space"><h2>自己验证</h2><p>下载完整仓库后，在本目录运行 <code>python3 check.py</code>。脚本只读取随附文件，按题重新核算，不需要模型。若想重新推理，请先阅读运行条件。</p><p><a href="README.md">完整说明</a>　<a href="check.py">计分脚本</a>　<a href="https://github.com/wenjun-uni/ai-task-review">GitHub 仓库</a></p></div></section>
+</main><footer>Wenjun　 /　AI 任务实测　 ·　实验数据均为构造案例。日志不上传。<br>公开页面由静态网站托管，点击外部链接将访问相应站点。</footer><div role="status" id="toast"></div>
+<script src="cases.js"></script><script src="app.js"></script></body></html>
