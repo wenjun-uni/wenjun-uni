@@ -4,7 +4,7 @@ I build local tools for people who sell products across borders, and 3D models t
 
 我做过从商品目录到英文报价的外贸工具，也喜欢把任务调度、电池制造和全球数据做成可以动手探索的界面。
 
-[**项目索引 · Project index**](https://wenjun-uni.github.io/wenjun-uni/)　 /　 [**打开在线演示 · Live demos**](https://wenjun-uni.github.io/wenjun-uni/?show=demo)
+[**项目索引 · Project index**](https://wenjun-uni.github.io/wenjun-uni/)　 /　 [**在线演示 · Live demos**](https://wenjun-uni.github.io/wenjun-uni/?show=demo)　 /　 [**本地版 · Offline**](https://github.com/wenjun-uni/wenjun-uni/releases/tag/v2026.12.31)
 
 | Selected work | Try it · 可以体验什么 |
 |:--|:--|
