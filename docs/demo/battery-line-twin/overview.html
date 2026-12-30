@@ -1,0 +1,1967 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>储能电池智能制造 · 3D 数字产线</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #050d18;
+      color: #e9f5ff;
+      font:
+        14px system-ui,
+        "PingFang SC",
+        sans-serif;
+      --a: #43e5d2;
+      --p: clamp(206px, 17vw, 274px);
+      overflow: hidden;
+    }
+    canvas,
+    #labels {
+      position: absolute;
+      inset: 0;
+    }
+    #labels {
+      pointer-events: none;
+      overflow: hidden;
+    }
+    header,
+    footer,
+    .row,
+    button,
+    .tag {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    footer,
+    aside,
+    #tools,
+    #switch,
+    #hint,
+    #steps {
+      position: absolute;
+      z-index: 2;
+    }
+    header {
+      top: 0;
+      width: 100%;
+      height: 72px;
+      padding: 0 2%;
+      gap: 2%;
+      background: #091523fa;
+      border-bottom: 1px solid #27394d;
+    }
+    b {
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    small,
+    .muted {
+      color: #91a8be;
+      font-size: 12px;
+    }
+    small {
+      letter-spacing: 1.6px;
+      font: 11px monospace;
+      letter-spacing: 1.7px;
+    }
+    svg {
+      flex: none;
+    }
+    header .row {
+      gap: 12px;
+    }
+    header section {
+      flex: 1;
+      display: flex;
+      justify-content: space-around;
+    }
+    header section b {
+      display: block;
+      font: 600 17px monospace;
+      margin-top: 4px;
+    }
+    em {
+      font: 12px system-ui;
+      color: #a7bdd1;
+    }
+    i {
+      color: var(--a);
+      font-style: normal;
+    }
+    aside,
+    footer,
+    #tools,
+    #switch,
+    #steps {
+      background: #0c1929f5;
+      border: 1px solid #2a4055;
+      border-radius: 12px;
+      box-shadow: 0 10px 32px #0004;
+    }
+    aside {
+      top: 94px;
+      bottom: 110px;
+      width: var(--p);
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #34485b transparent;
+      padding: 18px;
+    }
+    #left {
+      left: 20px;
+    }
+    #right {
+      right: 20px;
+      width: calc(var(--p) + 26px);
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    h2:before {
+      content: "";
+      height: 16px;
+      width: 3px;
+      background: var(--a);
+    }
+    h3 {
+      font-size: 19px;
+      margin: 10px 0;
+    }
+    p {
+      color: #aec1d3;
+      line-height: 1.75;
+      font-size: 13px;
+    }
+    button {
+      background: none;
+      color: #c4d5e6;
+      cursor: pointer;
+      border: 1px solid transparent;
+      gap: 7px;
+      border-radius: 6px;
+      padding: 9px;
+      font: inherit;
+      justify-content: center;
+    }
+    button:hover {
+      background: #20354a;
+      color: white;
+    }
+    button.on {
+      color: var(--a);
+      background: color-mix(in srgb, var(--a) 12%, transparent);
+      border-color: color-mix(in srgb, var(--a) 46%, transparent);
+    }
+    .group {
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid #233547;
+      font-weight: 600;
+    }
+    .group i,
+    .tag i {
+      font: 600 12px monospace;
+      margin-right: 9px;
+    }
+    .item {
+      width: 100%;
+      justify-content: flex-start;
+      font-size: 13px;
+      padding: 6px 8px;
+      margin-top: 2px;
+    }
+    .item:before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border: 1px solid #7391ab;
+      border-radius: 1px;
+      margin: 0 6px;
+    }
+    .item:after {
+      content: "›";
+      margin-left: auto;
+      color: #68859f;
+    }
+    .on.item:before {
+      background: var(--a);
+    }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #213245;
+      padding: 11px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .kv span {
+      color: #95adc3;
+      flex: none;
+    }
+    .kv b {
+      text-align: right;
+    }
+    .tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: #091a2bee;
+      border: 1px solid #48738b;
+      border-radius: 5px;
+      padding: 7px 11px;
+      white-space: nowrap;
+      font-size: 13px;
+      pointer-events: auto;
+      box-shadow: 0 3px 15px #0005;
+    }
+    .tag:after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      height: 20px;
+      border-left: 1px solid var(--a);
+    }
+    #switch {
+      top: 95px;
+      left: calc(var(--p) + 40px);
+      padding: 4px;
+      display: flex;
+    }
+    #tools {
+      right: calc(var(--p) + 66px);
+      top: 95px;
+      display: flex;
+      padding: 4px;
+    }
+    #hint,
+    #steps,
+    footer {
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    #hint {
+      bottom: 108px;
+      color: #9bb1c8;
+      font-size: 12px;
+    }
+    footer {
+      bottom: 20px;
+      padding: 9px;
+      gap: 5px;
+    }
+    footer button {
+      padding: 12px 16px;
+    }
+    footer button:first-child {
+      background: var(--a);
+      color: #061921;
+      font-weight: 650;
+    }
+    kbd {
+      font: 11px monospace;
+      border: 1px solid currentColor;
+      opacity: 0.65;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    #steps {
+      top: 153px;
+      padding: 4px;
+      display: flex;
+    }
+    #steps:empty {
+      display: none;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 15px;
+      border: 1px solid #36646e;
+      color: var(--a);
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 9px;
+    }
+    .legend span:before {
+      content: "";
+      display: inline-block;
+      width: 17px;
+      height: 2px;
+      background: var(--c);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .mobile {
+      display: none;
+    }
+    #error {
+      position: absolute;
+      top: 45%;
+      left: 35%;
+      z-index: 4;
+      color: white;
+    }
+    @media (max-width: 1150px) {
+      footer button {
+        padding: 10px 7px;
+      }
+      aside {
+        padding: 12px;
+      }
+      header section b {
+        font-size: 14px;
+      }
+      kbd,
+      header small {
+        display: none;
+      }
+      #steps button {
+        font-size: 12px;
+        padding: 6px;
+      }
+    }
+    @media (max-width: 940px) {
+      body {
+        --p: 0px;
+      }
+      .mobile {
+        display: flex;
+      }
+      aside {
+        display: none;
+        width: 255px !important;
+        top: 150px;
+        bottom: 133px;
+        z-index: 5;
+      }
+      aside.open {
+        display: block;
+      }
+      #switch {
+        left: 8px;
+        top: 79px;
+      }
+      #tools {
+        right: 8px;
+        top: 79px;
+      }
+      header section {
+        display: none;
+      }
+      header {
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: 16px;
+      }
+      footer {
+        width: 98%;
+        flex-wrap: wrap;
+        justify-content: center;
+        bottom: 5px;
+        padding: 4px;
+        gap: 0;
+      }
+      footer button {
+        font-size: 12px;
+        flex-direction: column;
+        padding: 5px;
+        min-width: 24%;
+      }
+      #hint {
+        bottom: 132px;
+        font-size: 10px;
+      }
+      #steps {
+        top: 132px;
+        max-width: 98%;
+        overflow: auto;
+      }
+      .tag {
+        font-size: 10px;
+        padding: 4px;
+      }
+      .legend {
+        gap: 5px;
+      }
+      #tools button,
+      #switch button {
+        padding: 6px;
+      }
+    }
+    @media (max-width: 940px) {
+      #tools button {
+        font-size: 0;
+        gap: 0;
+        padding: 5px;
+      }
+      #switch button {
+        font-size: 12px;
+        padding: 5px;
+      }
+      footer button {
+        min-width: 31%;
+      }
+    }
+    @media (max-width: 355px) {
+      #tools {
+        top: 124px;
+      }
+      #steps {
+        top: 172px;
+      }
+    }
+  </style>
+  <header><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+    <div class="row">
+      <svg
+        width="40"
+        height="44"
+        viewBox="0 0 40 44"
+        fill="none"
+        stroke="var(--a)"
+        stroke-width="3"
+      >
+        <path d="M20 3 37 12 20 21 3 12Z M3 20l17 9 17-9M3 28l17 10 17-10" />
+      </svg>
+      <div>
+        <h1>储能电池智能制造</h1>
+        <small>ENERGY STORAGE / DIGITAL TWIN</small>
+      </div>
+    </div>
+    <section id="metrics"></section>
+    <div><i id="status">● 系统就绪</i><br /><em id="stage">全线总览</em></div>
+  </header>
+  <aside id="left"></aside>
+  <aside id="right"></aside>
+  <div id="labels"></div>
+  <div id="switch"></div>
+  <div id="tools"></div>
+  <div id="steps"></div>
+  <div id="hint"></div>
+  <footer></footer>
+  <div id="error">正在加载 3D 场景…</div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three160/build/three.module.js",
+        "three/": "../../vendor/three160/examples/jsm/"
+      }
+    }
+  </script>
+  <script>
+    window.addEventListener(
+      "error",
+      (e) =>
+        (document.querySelector("#error").textContent =
+          e.message || "加载失败，请检查网络及 WebGL 支持"),
+    );
+    setTimeout(() => {
+      let e = document.querySelector("#error");
+      if (e.textContent.includes("正在加载"))
+        e.textContent = "加载较慢，请检查 CDN 网络连接及 WebGL 支持";
+    }, 18000);
+  </script>
+  <script type="module">
+    import * as T from "three";
+    import { OrbitControls } from "three/controls/OrbitControls.js";
+    import { EffectComposer } from "three/postprocessing/EffectComposer.js";
+    import { RenderPass } from "three/postprocessing/RenderPass.js";
+    import { ShaderPass } from "three/postprocessing/ShaderPass.js";
+    import { OutputPass } from "three/postprocessing/OutputPass.js";
+    import { UnrealBloomPass } from "three/postprocessing/UnrealBloomPass.js";
+    import { mergeGeometries } from "three/utils/BufferGeometryUtils.js";
+    import { RoundedBoxGeometry } from "three/geometries/RoundedBoxGeometry.js";
+    import { RoomEnvironment } from "three/environments/RoomEnvironment.js";
+    const $ = (s) => document.querySelector(s),
+      V = (...a) => new T.Vector3(...a),
+      pi = Math.PI,
+      stages = ["电极制造", "电芯装配", "化成分容", "系统集成 PACK"],
+      names =
+        "双行星真空匀浆机 挤压涂布机 对辊轧机 高速分切机 全自动卷绕机 极耳焊接机 入壳机 顶盖激光封焊机 真空注液机 化成柜 分容分选机 模组装配 BMS管理系统 液冷机组 消防系统 20ft液冷储能集装箱".split(
+          " ",
+        ),
+      desc =
+        "正负极分别真空混合，双行星搅拌使活性物质均匀分散。|将正极浆料涂于铝箔，负极浆料涂于铜箔，干燥成连续极带。|双辊压实涂层，控制厚度与孔隙率。|将宽幅极片分切为所需宽度并收卷。|正极片、隔膜、负极片、隔膜连续卷绕成扁平卷芯。叠片是另一种装配工艺。|连接极耳与转接片，形成导电路径。|将绝缘包覆后的卷芯装入方形铝壳。|沿顶盖周边激光封焊。|在干燥环境中真空注液，使电解液浸润孔隙。|首次受控充放电，在负极界面形成 SEI 膜。|测量容量与内阻，对电芯分档配组。|电芯排列、固定并连接汇流排。|监测电压、温度及荷电状态，协调均衡与保护。|冷却液循环带走电池热量。|监测异常并联动消防装置。|集成电池簇、管理、冷却与消防系统。".split(
+          "|",
+        ),
+      spec = [
+        "双罐分线 · 真空",
+        "20～80 m/min",
+        "双辊压实",
+        "连续分切",
+        "1.5～2.5 s/pcs",
+        "极耳 / 转接片",
+        "方形铝壳",
+        "激光密封",
+        "露点 ≤ −40 ℃",
+        "512+ 通道 · ±1 ℃",
+        "容量 / 内阻",
+        "串并联成组",
+        "电压 / 温度 / SOC",
+        "循环液冷",
+        "监测与联动",
+        "20 ft · 液冷",
+      ],
+      phase = (i) => (i < 4 ? 0 : i < 9 ? 1 : i < 11 ? 2 : 3),
+      levels = [
+        "集装箱",
+        "电池簇",
+        "模组",
+        "方形电芯",
+        "顶盖组件",
+        "卷芯",
+        "极片微观",
+      ];
+    let ncm = false,
+      mode = false,
+      id = -1,
+      level = 0,
+      run = "",
+      time = 0,
+      elapsed = 0,
+      rot = false,
+      active = true,
+      explode = false,
+      focus = null,
+      selected = null;
+    const scene = new T.Scene(),
+      cam = new T.PerspectiveCamera(36, 1, 0.06, 240),
+      r = new T.WebGLRenderer({ antialias: true, alpha: true });
+    document.body.prepend(r.domElement);
+    r.toneMapping = T.ACESFilmicToneMapping;
+    r.toneMappingExposure = 1.14;
+    const ctrl = new OrbitControls(cam, r.domElement);
+    ctrl.enableDamping = true;
+    ctrl.maxPolarAngle = 1.47;
+    ctrl.minDistance = 3;
+    ctrl.maxDistance = 95;
+    ctrl.autoRotateSpeed = 1.1;
+    scene.environment = new T.PMREMGenerator(r).fromScene(
+      new RoomEnvironment(),
+      0.04,
+    ).texture;
+    scene.add(new T.HemisphereLight(0xcfeaff, 0x233447, 0.55));
+    for (let [x, y, z, c, s] of [
+      [5, 14, 8, 0xe5f5ff, 2],
+      [-9, 6, -7, 0x338aff, 3],
+    ]) {
+      let l = new T.DirectionalLight(c, s);
+      l.position.set(x, y, z);
+      scene.add(l);
+    }
+    const group = (p, x = 0, y = 0, z = 0) => {
+        let g = new T.Group();
+        p.add(g);
+        g.position.set(x, y, z);
+        return g;
+      },
+      line = group(scene),
+      cell = group(scene),
+      mat = (color, metalness = 0.5, roughness = 0.32) =>
+        new T.MeshStandardMaterial({ color, metalness, roughness }),
+      lit = (c) => new T.MeshBasicMaterial({ color: c }),
+      steel = mat(0xb8c9db, 0.85, 0.24),
+      white = mat(0xd4e1ec, 0.48),
+      dark = mat(0x213448),
+      black = mat(0x0a1522),
+      blue = mat(0x146297),
+      cu = mat(0xd87938, 0.89, 0.2),
+      al = mat(0xe1ebf6, 0.94, 0.17),
+      pos = mat(0x00bea6, 0.32),
+      neg = mat(0x384151, 0.15, 0.74),
+      sep = mat(0xfff2cf, 0.03, 0.82),
+      liq = mat(0x41bedb, 0.02, 0.13),
+      cyan = lit(0x25e5ff),
+      mint = lit(0x40ffd0),
+      ice = lit(0x529dff),
+      red = mat(0xe05239),
+      gold = mat(0xffb947),
+      glows = new Set([cyan, mint, ice]),
+      parts = [],
+      flows = [],
+      machines = [],
+      views = [],
+      tags = [];
+    function mesh(p, g, m, x = 0, y = 0, z = 0) {
+      let a = new T.Mesh(g, m);
+      a.position.set(x, y, z);
+      p.add(a);
+      return a;
+    }
+    const B = (p, m, x, y, z, w, h, d, f = 0) =>
+        mesh(
+          p,
+          f
+            ? new RoundedBoxGeometry(w, h, d, 1, f)
+            : new T.BoxGeometry(w, h, d),
+          m,
+          x,
+          y,
+          z,
+        ),
+      C = (p, m, x, y, z, a, h, axis = "y") => {
+        let o = mesh(p, new T.CylinderGeometry(a, a, h, 32), m, x, y, z);
+        if (axis == "z") o.rotation.x = pi / 2;
+        if (axis == "x") o.rotation.z = pi / 2;
+        return o;
+      },
+      pipe = (p, m, pts, a = 0.025) =>
+        mesh(
+          p,
+          new T.TubeGeometry(
+            new T.CatmullRomCurve3(pts.map((v) => V(...v))),
+            40,
+            a,
+            8,
+          ),
+          m,
+        );
+    function part(p, x, y, z, dx, dy, dz, label) {
+      let g = group(p, x, y, z);
+      g.home = g.position.clone();
+      g.delta = V(dx, dy, dz);
+      g.caption = label;
+      parts.push(g);
+      return g;
+    }
+    function batch(p) {
+      let map = new Map();
+      for (let o of [...p.children])
+        if (o.isMesh) {
+          o.updateMatrix();
+          let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+          g.deleteAttribute("uv");
+          g.applyMatrix4(o.matrix);
+          if (!map.has(o.material)) map.set(o.material, []);
+          map.get(o.material).push(g);
+          p.remove(o);
+        } else if (o.isGroup) batch(o);
+      for (let [m, gs] of map) mesh(p, mergeGeometries(gs), m);
+    }
+    function flow(p, pts, m, s, count, tail = false, kind = "") {
+      let path = new T.CatmullRomCurve3(pts.map((v) => V(...v))),
+        obj = new T.InstancedMesh(
+          new T.SphereGeometry(0.045, 6, 5),
+          m,
+          count * (tail ? 6 : 1),
+        );
+      obj.frustumCulled = false;
+      p.add(obj);
+      flows.push({ p, path, obj, s, count, tail, kind });
+    }
+    const grid = new T.GridHelper(160, 160, 0x17344d, 0x112639);
+    grid.position.y = -0.14;
+    scene.add(grid);
+    let stars = new T.BufferGeometry();
+    stars.setAttribute(
+      "position",
+      new T.Float32BufferAttribute(
+        Array.from({ length: 4500 }, () => Math.random() * 130 - 65),
+        3,
+      ),
+    );
+    scene.add(
+      new T.Points(
+        stars,
+        new T.PointsMaterial({ size: 0.035, color: 0x69a8d3 }),
+      ),
+    );
+    function platform(p, w, d) {
+      B(p, dark, 0, 0, 0, w, 0.23, d, 0.1);
+      B(p, black, 0, 0.13, 0, w - 0.16, 0.05, d - 0.16);
+      for (let k of [-1, 1]) {
+        B(p, ice, 0, 0.1, k * (d / 2 - 0.05), w - 0.24, 0.025, 0.027);
+        B(p, ice, k * (w / 2 - 0.05), 0.1, 0, 0.027, 0.025, d - 0.24);
+        for (let j = 0; j < 8; j++)
+          B(
+            p,
+            steel,
+            k * (w / 2 - 0.32),
+            0.17,
+            j * 0.12 - 0.42,
+            0.25,
+            0.01,
+            0.045,
+          );
+      }
+    }
+    function screen(p, x, y, z) {
+      B(p, black, x, y, z, 0.43, 0.37, 0.09);
+      B(p, blue, x, y, z + 0.05, 0.35, 0.27, 0.01);
+      for (let j = 0; j < 3; j++)
+        B(
+          p,
+          cyan,
+          x - 0.04,
+          y + 0.07 - j * 0.065,
+          z + 0.06,
+          0.23 - j * 0.04,
+          0.012,
+          0.01,
+        );
+    }
+    function battery(p, x, y, z, s = 1) {
+      let g = group(p, x, y, z);
+      g.scale.setScalar(s);
+      B(g, steel, 0, 0, 0, 2.86, 2.05, 0.735, 0.06);
+      B(g, dark, 0, 1.03, 0, 2.85, 0.07, 0.73);
+      for (let k of [-1, 1])
+        B(g, k < 0 ? pos : cu, k, 1.09, 0, 0.39, 0.09, 0.39);
+      C(g, al, 0, 1.08, 0, 0.13, 0.03);
+      return g;
+    }
+    function rack(p) {
+      B(p, dark, 0, 1.65, 0, 1.45, 3.3, 1.25);
+      for (let j = 0; j < 7; j++) {
+        B(p, steel, 0, 0.29 + j * 0.44, 0.6, 1.32, 0.36, 0.22);
+        B(p, black, 0, 0.29 + j * 0.44, 0.73, 1.13, 0.27, 0.05);
+        B(p, mint, -0.4, 0.29 + j * 0.44, 0.77, 0.13, 0.04, 0.02);
+        for (let k = 0; k < 5; k++)
+          B(p, dark, k * 0.1, 0.29 + j * 0.44, 0.77, 0.04, 0.18, 0.02);
+      }
+    }
+    function container(p) {
+      B(p, steel, 0, 0.1, 0, 7, 0.2, 2.6);
+      let roof = part(p, 0, 3.62, 0, 0, 1.3, 0, "箱体顶板");
+      B(roof, white, 0, 0, 0, 7, 0.18, 2.6);
+      for (let j = 0; j < 29; j++)
+        B(roof, steel, j * 0.23 - 3.22, 0.1, 0, 0.06, 0.04, 2.45);
+      B(p, white, 0, 1.85, -1.24, 7, 3.45, 0.1);
+      for (let k of [-1, 1]) B(p, white, k * 3.43, 1.85, 0, 0.14, 3.45, 2.55);
+      for (let j = 0; j < 4; j++) {
+        let g = part(
+          p,
+          -2.56 + j * 1.55,
+          0.21,
+          0.24,
+          0,
+          0,
+          j == 1 ? 2.7 : 0.55,
+          j == 1 ? "电池簇" : null,
+        );
+        rack(g);
+        g.battery = true;
+      }
+      B(p, white, 2.89, 1.86, 0.92, 0.91, 3.38, 0.6);
+      screen(p, 2.89, 2.6, 1.24);
+      for (let j = 0; j < 13; j++)
+        B(p, dark, 2.89, 0.55 + j * 0.1, 1.24, 0.67, 0.04, 0.04);
+      for (let k of [-1, 1])
+        pipe(
+          p,
+          ice,
+          [
+            [-3, 0.22, k],
+            [2, 0.22, k],
+            [3, 0.3, k],
+            [3, 2, k],
+          ],
+          0.035,
+        );
+      flow(
+        p,
+        [
+          [-3, 0.4, 1.16],
+          [1, 0.4, 1.16],
+          [2.7, 1, 1.32],
+          [2.7, 3, 1.32],
+        ],
+        mint,
+        1,
+        16,
+        true,
+        "power",
+      );
+    }
+    const islands = [
+      [-6, -4],
+      [6, -4],
+      [6, 4],
+      [-6, 4],
+    ].map(([x, z], i) => {
+      let g = group(line, x, 0, z);
+      platform(g, 11.45, 6.35);
+      for (let k of [-1, 1]) {
+        B(g, steel, k * 5, 0.99, -2.55, 0.09, 1.7, 0.09);
+        B(g, steel, k * 5, 2.62, -2.55, 0.09, 2, 0.09);
+      }
+      B(g, dark, 0, 3.6, -2.55, 10.2, 0.12, 0.19);
+      for (let j = -4; j <= 4; j += 2)
+        B(g, cyan, j, 3.55, -2.44, 1.55, 0.045, 0.045);
+      for (let j = 0; j < 3; j++)
+        pipe(
+          g,
+          j == 1 ? cu : steel,
+          [
+            [-5, 0.35 + j * 0.14, -1.95],
+            [0, 0.35 + j * 0.14, -1.95],
+            [5, 0.35 + j * 0.14, -1.95],
+          ],
+          0.05,
+        );
+      for (let k of [-1, 1]) {
+        B(g, cyan, 0, 0.18, k * 3.04, 10.5, 0.018, 0.045);
+        for (let j = 0; j < 11; j++)
+          B(g, ice, j - 5, 0.19, k * 2.93, 0.27, 0.012, 0.035);
+      }
+      B(g, dark, 0, 0.57, 1.88, 10.5, 0.32, 0.82);
+      for (let j = 0; j < 64; j++)
+        C(g, steel, j * 0.16 - 5, 0.75, 1.88, 0.057, 0.78, "z");
+      for (let k of [-1, 1])
+        B(g, steel, 0, 0.82, 1.88 + k * 0.44, 10.5, 0.05, 0.04);
+      let dir = i < 2 ? 1 : -1;
+      flow(
+        g,
+        [
+          [-5 * dir, 0.9, 1.88],
+          [5 * dir, 0.9, 1.88],
+        ],
+        i < 2 ? cyan : ice,
+        i == 0 ? 0.12 : i == 1 ? 0.27 : 0.74,
+        14,
+        i >= 2,
+      );
+      return g;
+    });
+    for (let i = 0; i < 16; i++) {
+      let a = phase(i),
+        x = [
+          -4, -1.3, 1.4, 4, -4.3, -2.15, 0, 2.15, 4.3, 1.8, -3, 4.45, 2.9, 1.45,
+          0.1, -3,
+        ][i],
+        g = group(islands[a], x, 0.17, -0.25);
+      machines.push(g);
+      g.index = i;
+      if (i == 15) {
+        let h = group(g);
+        h.scale.setScalar(0.67);
+        container(h);
+        continue;
+      }
+      let w = i == 9 ? 6 : i == 10 ? 3.6 : i >= 11 ? 1.25 : i < 4 ? 2.3 : 1.86;
+      B(g, dark, 0, 0.18, 0, w, 0.36, 2.3);
+      B(g, white, 0, 0.56, 0, w - 0.05, 0.54, 2.22, 0.04);
+      let top = part(g, 0, 0, 0, 0, 1.35, 0),
+        mid = part(g, 0, 0, 0, 0, 0.38, 1.15);
+      for (let k of [-1, 1]) {
+        B(g, steel, k * (w / 2 - 0.07), 1.61, -1, 0.1, 2.3, 0.1);
+        B(g, black, k * w * 0.24, 0.55, 1.12, 0.06, 0.23, 0.04);
+      }
+      B(top, white, 0, 2.74, -0.38, w, 0.19, 1.46);
+      B(top, steel, 0, 2.74, 1.04, w, 0.16, 0.15);
+      for (let k of [-1, 1])
+        B(top, steel, k * (w / 2 - 0.06), 2.74, 0.65, 0.12, 0.16, 0.8);
+      for (let k = 0; k < Math.ceil(w / 1.6); k++) {
+        let x = -w / 2 + 0.48 + k * 1.5;
+        if (x > w / 2 - 0.35) break;
+        B(top, dark, x, 2.85, -0.55, 0.62, 0.035, 0.72);
+        for (let j = 0; j < 8; j++)
+          B(top, steel, x, 2.88, -0.82 + j * 0.078, 0.54, 0.018, 0.026);
+      }
+      B(top, cyan, 0, 2.64, 1.135, w * 0.58, 0.025, 0.02);
+      B(top, blue, 0, 2.65, 1.1, w, 0.12, 0.04);
+      B(top, mint, w * 0.32, 2.66, 1.14, 0.23, 0.035, 0.02);
+      if (!i) {
+        for (let k of [-1, 1]) {
+          C(mid, steel, k * 0.56, 1.42, 0, 0.49, 1.13);
+          C(mid, dark, k * 0.56, 1.94, 0, 0.51, 0.09);
+          C(top, al, k * 0.56, 2.1, 0, 0.51, 0.18);
+          C(top, blue, k * 0.56, 3, 0, 0.29, 0.42);
+          for (let h of [-1, 1])
+            C(top, steel, k * 0.56 + h * 0.14, 1.8, 0, 0.05, 0.66);
+          let pts = [
+            [k * 0.56, 2.18, 0],
+            [k * 0.56, 2.4, -1],
+            [k * 0.56, 0.5, -1.5],
+          ];
+          pipe(g, steel, pts, 0.08);
+          flow(
+            g,
+            pts.map(([x, y, z]) => [x + 0.09, y, z]),
+            cyan,
+            0.08,
+            6,
+          );
+        }
+      } else if (i <= 4) {
+        for (let k of [-1, 1]) {
+          B(g, steel, k * (w / 2 - 0.08), 1.73, 0.93, 0.11, 1.85, 0.12);
+          for (let j = 0; j < 2; j++) {
+            let y = 1.29 + j * 0.86;
+            C(
+              mid,
+              i == 4 ? (k < 0 ? pos : sep) : j ? al : cu,
+              k * w * 0.22,
+              y,
+              0,
+              0.31,
+              1.65,
+              "z",
+            );
+            C(mid, dark, k * w * 0.22, y, 0.85, 0.12, 0.14, "z");
+            C(mid, steel, k * w * 0.22, y, 0.95, 0.065, 0.09, "z");
+            if (i == 3)
+              for (let l = 0; l < 7; l++)
+                C(
+                  mid,
+                  black,
+                  k * w * 0.22,
+                  y,
+                  l * 0.2 - 0.6,
+                  0.318,
+                  0.025,
+                  "z",
+                );
+          }
+        }
+        B(mid, i == 4 ? pos : al, 0, 1.72, 0, w * 0.8, 0.045, 1.4);
+      } else if (i == 9) {
+        for (let j = 0; j < 8; j++) {
+          B(mid, white, j * 0.735 - 2.57, 1.72, 0, 0.71, 1.8, 2);
+          for (let l = 0; l < 8; l++) {
+            B(
+              mid,
+              black,
+              j * 0.735 - 2.57,
+              1 + l * 0.2,
+              1.02,
+              0.61,
+              0.16,
+              0.08,
+            );
+            B(
+              mid,
+              mint,
+              j * 0.735 - 2.75,
+              1 + l * 0.2,
+              1.07,
+              0.13,
+              0.025,
+              0.01,
+            );
+          }
+        }
+      } else if (i >= 12) {
+        B(mid, white, 0, 1.7, 0, w - 0.1, 1.8, 2);
+        if (i == 14) {
+          for (let k of [-1, 1]) C(mid, red, k * 0.26, 1.63, 1, 0.19, 1.32);
+        } else if (i == 13) {
+          for (let y of [1.28, 2.12]) {
+            C(mid, dark, 0, y, 1, 0.39, 0.13, "z");
+            for (let j = 0; j < 9; j++)
+              B(mid, steel, 0, y, 1.08, 0.67, 0.027, 0.03).rotation.z =
+                (j * pi) / 9;
+          }
+          pipe(
+            g,
+            ice,
+            [
+              [-0.54, 2.4, 1.13],
+              [-0.56, 0.55, 1.13],
+              [0.5, 0.45, 1.13],
+            ],
+            0.038,
+          );
+        } else
+          for (let j = 0; j < 6; j++) {
+            B(mid, dark, 0, 1 + j * 0.23, 1, 0.98, 0.17, 0.1);
+            B(mid, mint, -0.32, 1 + j * 0.23, 1.07, 0.12, 0.04, 0.02);
+          }
+      } else {
+        for (let k of [-1, 1])
+          B(g, steel, k * (w / 2 - 0.08), 1.72, 1, 0.1, 1.85, 0.1);
+        B(top, blue, 0, 2.34, 0, w * 0.65, 0.45, 0.87);
+        for (let j = -1; j <= 1; j++) {
+          C(top, steel, j * 0.32, 1.97, 0, 0.06, 0.48);
+          if (i == 8)
+            flow(
+              g,
+              [
+                [j * 0.32, 1.75, 0],
+                [j * 0.32, 1.36, 0],
+              ],
+              mint,
+              0.55,
+              4,
+              false,
+              "liquid",
+            );
+        }
+        for (let j = 0; j < (i == 10 ? 4 : 2); j++) {
+          let h = battery(mid, 0, 1.13, j * 0.32 - 0.38, 0.29);
+          h.battery = true;
+        }
+        pipe(
+          top,
+          black,
+          [
+            [0, 2.5, 0],
+            [0.4, 2.48, -0.7],
+            [0.5, 1, -0.9],
+          ],
+          0.055,
+        );
+      }
+      screen(g, -w * 0.27, 0.55, 1.16);
+      if (i < 9) {
+        C(top, dark, w * 0.38, 3, 0, 0.04, 0.4);
+        C(top, mint, w * 0.38, 3.22, 0, 0.065, 0.15);
+      }
+    }
+    for (let [x, z, dx, dz] of [
+      [0, -2.12, 1, 0],
+      [11, 1.88, 0, 1],
+      [0, 5.88, -1, 0],
+    ]) {
+      let d = dz ? 8 : 1.5;
+      B(line, dark, x, 0.65, z, dx ? d : 0.65, 0.19, dz ? d : 0.65);
+      flow(
+        line,
+        [
+          [x - (dx * d) / 2, 0.91, z - (dz * d) / 2],
+          [x + (dx * d) / 2, 0.91, z + (dz * d) / 2],
+        ],
+        cyan,
+        0.4,
+        8,
+        true,
+      );
+    }
+    for (let j = 0; j < 7; j++) {
+      let g = group(cell);
+      views.push(g);
+      g.visible = false;
+    }
+    container(views[0]);
+    for (let j = 0; j < 7; j++) {
+      let p = part(
+        views[1],
+        0,
+        0.3 + j * 0.46,
+        0,
+        0,
+        j * 0.12,
+        j == 3 ? 2 : 0,
+        j == 3 ? "抽屉式模组" : null,
+      );
+      B(p, steel, 0, 0, 0, 2, 0.41, 1.55);
+      B(p, dark, 0, 0, 0.79, 1.86, 0.32, 0.05);
+      screen(p, 0, 0, 0.83);
+    }
+    for (let k of [-1, 1]) B(views[1], dark, k * 1.08, 1.7, 0, 0.15, 3.4, 1.7);
+    for (let j = 0; j < 10; j++) {
+      let p = part(
+        views[2],
+        0,
+        1.2,
+        (j - 4.5) * 0.44,
+        0,
+        j == 9 ? 1.1 : 0,
+        (j - 4.5) * 0.19,
+        j == 9 ? "方形铝壳电芯" : null,
+      );
+      battery(p, 0, 0, 0, 0.58);
+    }
+    for (let k of [-1, 1])
+      B(
+        part(
+          views[2],
+          k * 0.91,
+          1.2,
+          0,
+          k * 0.8,
+          0,
+          0,
+          k < 0 ? "模组侧板" : null,
+        ),
+        dark,
+        0,
+        0,
+        0,
+        0.14,
+        1.42,
+        4.6,
+      );
+    function lid(g, y, detail) {
+      let p = part(g, 0, y, 0, 0, detail ? 0 : 2.65, 0, "铝制顶盖");
+      B(p, al, 0, 0, 0, 4, 0.13, 1, 0.05);
+      for (let k of [-1, 1]) {
+        let h = detail
+          ? part(
+              g,
+              k * 1.35,
+              y + 0.16,
+              0,
+              k * 0.45,
+              1,
+              0,
+              k < 0 ? "正极柱" : "负极柱",
+            )
+          : group(p, k * 1.35, 0.16, 0);
+        B(h, black, 0, -0.06, 0, 0.68, 0.09, 0.68, 0.03);
+        B(h, k < 0 ? pos : cu, 0, 0.04, 0, 0.52, 0.18, 0.52, 0.04);
+        if (detail)
+          B(
+            part(
+              g,
+              k * 1.35,
+              y - 0.15,
+              0,
+              k * 0.26,
+              -1,
+              0,
+              k < 0 ? "铝转接片" : "铜转接片",
+            ),
+            k < 0 ? al : cu,
+            0,
+            0,
+            0,
+            0.8,
+            0.1,
+            0.6,
+          );
+      }
+      for (let [x, r, l] of [
+        [0, 0.22, "防爆阀"],
+        [0.68, 0.085, "注液孔密封件"],
+      ]) {
+        C(p, black, x, 0.07, 0, r + 0.035, 0.025);
+        C(
+          detail
+            ? part(g, x, y + 0.09, 0, 0, x ? 0.64 : 1.42, 0, l)
+            : group(p, x, 0.09, 0),
+          steel,
+          0,
+          0,
+          0,
+          r,
+          0.055,
+        );
+      }
+    }
+    let shell = part(views[3], 0, 1.45, 0, 0, -1.45, 0, "方形铝壳");
+    for (let k of [-1, 1]) {
+      B(shell, steel, 0, 0, k * 0.49, 4, 2.88, 0.045);
+      B(shell, steel, k * 1.98, 0, 0, 0.04, 2.88, 1);
+    }
+    B(shell, steel, 0, -1.42, 0, 4, 0.05, 1);
+    lid(views[3], 2.94, false);
+    lid(views[4], 1.6, true);
+    function winding(g, detail) {
+      let materials = [pos, sep, neg, sep],
+        labels = ["正极片", "陶瓷隔膜 A", "负极片", "陶瓷隔膜 B"];
+      for (let j = 0; j < 4; j++) {
+        let p = detail
+            ? part(
+                g,
+                0,
+                1.7,
+                0,
+                0,
+                (1.5 - j) * 1.02,
+                (j - 1.5) * 0.55,
+                labels[j],
+              )
+            : g,
+          pts = [],
+          idx = [];
+        for (let k = 0; k <= 960; k++) {
+          let t = k / 96,
+            u = t % 1,
+            a = 0.055 + (t + j / 4) * 0.035,
+            x,
+            z;
+          if (u < 0.375) {
+            x = -1.36 + (2.72 * u) / 0.375;
+            z = a;
+          } else if (u < 0.5) {
+            let q = (u - 0.375) * 8 * pi;
+            x = 1.36 + a * Math.sin(q);
+            z = a * Math.cos(q);
+          } else if (u < 0.875) {
+            x = 1.36 - (2.72 * (u - 0.5)) / 0.375;
+            z = -a;
+          } else {
+            let q = (u - 0.875) * 8 * pi;
+            x = -1.36 - a * Math.sin(q);
+            z = -a * Math.cos(q);
+          }
+          let h = detail ? 0.42 : 1.22;
+          pts.push(x, -h, z, x, h, z);
+          let b = k * 2;
+          if (k) idx.push(b - 2, b - 1, b, b, b - 1, b + 1);
+        }
+        let geo = new T.BufferGeometry();
+        geo.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
+        geo.setIndex(idx);
+        geo.computeVertexNormals();
+        materials[j].side = T.DoubleSide;
+        mesh(p, geo, materials[j]);
+        if (detail) B(p, materials[j], -2.15, 0, 0.41, 1.58, 0.84, 0.007);
+      }
+    }
+    let core = part(views[3], 0, 1.51, 0, 0, 1.52, 0, "连续卷芯");
+    winding(core, false);
+    for (let k of [-1, 1])
+      B(core, k < 0 ? al : cu, k * 1.3, 1.31, 0, 0.42, 0.22, 0.09);
+    winding(views[5], true);
+    [
+      [pos, "正极涂层"],
+      [al, "铝箔集流体"],
+      [pos, "正极涂层"],
+      [sep, "陶瓷隔膜 · 12～16 μm"],
+      [liq, "电解液浸润区"],
+      [mint, "SEI 膜"],
+      [neg, "负极涂层"],
+      [cu, "铜箔集流体"],
+      [neg, "负极涂层"],
+      [sep, "陶瓷隔膜"],
+    ].forEach(([m, l], j) => {
+      let p = part(
+        views[6],
+        0,
+        1.7 + 0.15 * (4.5 - j),
+        0,
+        0,
+        (4.5 - j) * 0.31,
+        (j - 4.5) * 0.13,
+        [2, 8, 9].includes(j) ? null : l,
+      );
+      if (m == liq) {
+        for (let k = 0; k < 96; k++)
+          mesh(
+            p,
+            new T.SphereGeometry(0.032, 7, 5),
+            liq,
+            Math.sin(k * 13) * 1.7,
+            0,
+            Math.cos(k * 7) * 0.68,
+          );
+      } else
+        B(p, m, 0, 0, 0, 3.7, [al, cu, mint].includes(m) ? 0.032 : 0.12, 1.6);
+    });
+    const signal = mint.clone(),
+      coolant = ice.clone(),
+      energyIn = mint.clone(),
+      energyOut = ice.clone();
+    for (let m of [signal, coolant, energyIn, energyOut]) glows.add(m);
+    for (let i of [12, 13, 15])
+      machines[i].traverse((o) => {
+        if (o.material === mint) o.material = signal;
+        if (o.material === ice) o.material = coolant;
+      });
+    const carriers = [];
+    islands.forEach((g, i) => {
+      for (let j = 0; j < 4; j++) {
+        let h = group(g, 0, 0.87, 1.88);
+        B(h, dark, 0, 0, 0, 0.77, 0.09, 0.65);
+        if (i === 0) C(h, j % 2 ? cu : al, 0, 0.22, 0, 0.18, 0.51, "z");
+        else {
+          battery(h, 0, 0.28, 0, 0.21).battery = true;
+          if (i === 3)
+            for (let k of [-1, 1])
+              battery(h, 0, 0.28, k * 0.2, 0.21).battery = true;
+        }
+        carriers.push({ h, i, j });
+      }
+    });
+    batch(line);
+    batch(cell);
+    let base = group(cell);
+    for (let a of [3.8, 4, 4.12])
+      mesh(base, new T.TorusGeometry(a, 0.012, 6, 128), ice).rotation.x =
+        pi / 2;
+    const bloom = new EffectComposer(r);
+    bloom.addPass(new RenderPass(scene, cam));
+    bloom.addPass(
+      new UnrealBloomPass(new T.Vector2(512, 512), 0.58, 0.42, 0.28),
+    );
+    bloom.renderToScreen = false;
+    const final = new EffectComposer(r);
+    final.addPass(new RenderPass(scene, cam));
+    final.addPass(
+      new ShaderPass({
+        uniforms: { tDiffuse: { value: null }, glow: { value: null } },
+        vertexShader:
+          "varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+        fragmentShader:
+          "uniform sampler2D tDiffuse,glow;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(tDiffuse,v).rgb+texture2D(glow,v).rgb,1.);}",
+      }),
+    );
+    final.passes[1].uniforms.glow.value = bloom.renderTarget2.texture;
+    final.addPass(new OutputPass());
+    scene.background = new T.Color(0x060f1d);
+    let mask = lit(0),
+      highlight = lit(0x063636),
+      saved = [],
+      outline = new T.Box3Helper(new T.Box3(), 0x53f6ed);
+    scene.add(outline);
+    function render() {
+      let bg = scene.background;
+      scene.background = new T.Color(0);
+      scene.traverseVisible((o) => {
+        if (o.material && !glows.has(o.material) && o !== outline) {
+          saved.push([o, o.material]);
+          o.material = o.material.emissive?.getHex() ? highlight : mask;
+        }
+      });
+      bloom.render();
+      for (let [o, m] of saved) o.material = m;
+      saved.length = 0;
+      scene.background = bg;
+      final.render();
+    }
+    const icons = {
+      play: "M7 4l13 8-13 8Z",
+      expand:
+        "M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10-6-6 6m6 10-6-6M4 20l6-6",
+      join: "M3 3l7 7m0-5v5H5m16-7-7 7m0-5v5h5M3 21l7-7m-5 0h5v5m11 2-7-7m5 0h-5v5",
+      cell: "M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10",
+      power: "M14 2 4 14h7l-1 8 10-13h-7Z",
+      stop: "M5 5h14v14H5Z",
+      home: "M3 10l9-7 9 7v11h-6v-7H9v7H3Z",
+      rotate: "M3 10a9 9 0 1 1 2 8M3 4v6h6",
+      list: "M3 6h18M3 12h18M3 18h18",
+      info: "M12 11v7M12 6v1M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0",
+    };
+    const icon = (k) =>
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+        icons[k] +
+        '"/></svg>',
+      btn = (a, t, on = false, c = "") =>
+        '<button data-a="' +
+        a +
+        '" class="' +
+        c +
+        (on ? " on" : "") +
+        '">' +
+        t +
+        "</button>",
+      kv = (rows) =>
+        rows
+          .map(
+            ([a, b]) =>
+              '<div class="kv"><span>' + a + "</span><b>" + b + "</b></div>",
+          )
+          .join(""),
+      route = () => (ncm ? "NCM" : "LFP"),
+      chem = () => (ncm ? "三元正极" : "磷酸铁锂"),
+      num = (i) => String(i + 1).padStart(2, "0");
+    const art =
+      '<svg viewBox="0 0 240 148" width="100%"><defs><linearGradient id="s"><stop stop-color="#7090ac"/><stop offset=".28" stop-color="#eef8ff"/><stop offset="1" stop-color="#829aae"/></linearGradient></defs><ellipse cx="120" cy="122" rx="99" ry="18" fill="#102b40" stroke="#24516b"/><path d="M46 42l116-17 32 14v78l-116 17-32-16Z" fill="url(#s)"/><path d="M46 42l32 14v78l-32-16Z" fill="#49617a"/><path d="M46 42l116-17 32 14-116 17Z" fill="#dbeafe" stroke="#263a50" stroke-width="2"/><path d="M66 36l23-4 12 5-24 5Z" fill="var(--a)"/><path d="M142 25l22-3 12 5-22 4Z" fill="#e59054"/><ellipse cx="122" cy="40" rx="8" ry="3" fill="#53697d"/><text x="133" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="#31485b" transform="rotate(-8 133 95)">ROUTE</text></svg>';
+    function ui() {
+      document.body.style.setProperty("--a", ncm ? "#ae9aff" : "#43e5d2");
+      pos.color.set(ncm ? 0x8360ff : 0x00bea6);
+      $("#metrics").innerHTML = [
+        ["材料路线", route()],
+        ["单线参考产能", "6 GWh"],
+        ["综合良率", "≥ 96%"],
+        ["整线 OEE", "≥ 75%"],
+        ["能耗", "未接入"],
+      ]
+        .map(([a, b]) => "<div><em>" + a + "</em><b>" + b + "</b></div>")
+        .join("");
+      $("#stage").textContent = mode
+        ? levels[level]
+        : id < 0
+          ? "全线总览"
+          : names[id];
+      $("#status").textContent =
+        "● " +
+        (run == "sim"
+          ? "生产模拟"
+          : run == "power"
+            ? Math.floor(time / 5) % 2
+              ? "放电演示"
+              : "充电演示"
+            : active
+              ? "系统就绪"
+              : "已停止");
+      $("#switch").innerHTML =
+        btn("lfp", "LFP 磷酸铁锂", !ncm) + btn("ncm", "NCM 三元", ncm);
+      $("#tools").innerHTML =
+        btn("left", icon("list"), false, "mobile") +
+        btn("home", icon("home") + "复位") +
+        btn("rotate", icon("rotate") + "旋转", rot) +
+        btn("right", icon("info"), false, "mobile");
+      let left = $("#left"),
+        scroll = left.scrollTop;
+      left.innerHTML =
+        "<h2>产线设备</h2><small>PRODUCTION LINE</small>" +
+        stages
+          .map(
+            (s, j) =>
+              '<div class="group"><i>' +
+              num(j) +
+              "</i>" +
+              ["前段", "中段", "后段", "PACK"][j] +
+              " · " +
+              s.replace(" PACK", "") +
+              "</div>" +
+              names
+                .map((n, i) =>
+                  phase(i) == j
+                    ? btn("m" + i, n, !mode && i == id, "item")
+                    : "",
+                )
+                .join(""),
+          )
+          .join("");
+      left.scrollTop = scroll;
+      for (let [a, t] of Object.entries({
+        left: "设备清单",
+        right: "参数面板",
+        home: "视角复位 R",
+        rotate: "自动旋转",
+      })) {
+        let el = $("[data-a=" + a + "]");
+        el.title = t;
+        el.setAttribute("aria-label", t);
+      }
+      if (run === "sim") $("#stage").textContent += " · " + spec[id];
+      $("#steps").innerHTML = mode
+        ? levels.map((s, j) => btn("v" + j, s, j == level)).join("")
+        : "";
+      let compare =
+        kv([
+          ["正极材料", chem()],
+          ["集流体", "正极铝箔 / 负极铜箔"],
+          ["标称电压", ncm ? "3.6～3.7 V" : "3.2 V"],
+          ["能量密度", ncm ? "200～280 Wh/kg" : "160～190 Wh/kg"],
+          [
+            ncm ? "高镍体系" : "储能循环参考",
+            ncm ? "280～320 Wh/kg" : "8000～11000+ 次",
+          ],
+          ["循环寿命", ncm ? "1000～2500 次" : "≥3000 次"],
+          ["安全性", ncm ? "中等，依赖 BMS 与热管理" : "较高"],
+          ["相对成本", ncm ? "偏高" : "较低"],
+          ["热稳定参考*", ncm ? "约 210 ℃" : "＞800 ℃"],
+          ["应用", ncm ? "高端乘用车、高能量密度场景" : "大型储能、商用车"],
+        ]) +
+        "<p>* 温度沿用需求中的材料对比值，不能作为整芯热失控阈值。循环与热行为随配方、荷电状态及测试条件变化。</p>";
+      let info = [
+        "箱体集成电池簇、BMS、液冷与消防系统。",
+        "电池簇由多层模组组成。",
+        "模组固定并电连接多颗方形电芯。",
+        "铝壳包覆连续卷芯，顶盖连接正负极耳。",
+        "极柱通过转接片连接极耳。顶盖另设防爆阀与注液孔密封件。",
+        "长条带材按正极片、隔膜、负极片、隔膜的顺序连续卷绕。展开间距为示意。",
+        "正负极双面涂覆。陶瓷隔膜厚 12～16 μm。电解液浸润孔隙，SEI 位于负极表面。图中厚度与间距已放大。",
+      ];
+      $("#right").innerHTML =
+        "<h2>" +
+        (mode ? "电池结构" : id < 0 ? "产线概览" : "设备详情") +
+        "</h2><small><i>" +
+        (mode
+          ? "LAYER " + num(level) + " / 07"
+          : id < 0
+            ? "CELL SPECIFICATION"
+            : "STATION " + num(id)) +
+        "</i></small>" +
+        (mode
+          ? "<h3>" +
+            levels[level] +
+            "</h3><p>" +
+            info[level] +
+            "</p>" +
+            btn(
+              "v" + ((level + 1) % 7),
+              level == 6 ? "返回集装箱" : "下一层 · " + levels[level + 1],
+              false,
+              "wide",
+            ) +
+            "<h3>" +
+            route() +
+            " · " +
+            chem() +
+            "</h3>" +
+            compare
+          : id < 0
+            ? "<h3>" +
+              (ncm ? "三元方形铝壳电芯" : "314 Ah 方形铝壳电芯") +
+              "</h3>" +
+              art.replace("ROUTE", route()) +
+              kv([
+                ["正极材料", chem()],
+                ["标称电压", ncm ? "3.6～3.7 V" : "3.2 V"],
+                ["能量密度", ncm ? "200～280 Wh/kg" : "160～190 Wh/kg"],
+                ["主线工艺", "连续卷绕"],
+                ["LFP 基准尺寸", "73.5 × 286 × 216 mm"],
+              ]) +
+              btn("inside", "查看电池内部结构 →", false, "wide") +
+              '<div class="group">关键工艺指标</div>' +
+              kv([
+                ["涂布速度", spec[1]],
+                ["卷绕节拍", spec[4]],
+                ["化成通道", "512+"],
+                ["化成温控", "±1 ℃"],
+                ["注液环境", "露点 ≤ −40 ℃"],
+              ])
+            : "<h3>" +
+              names[id] +
+              "</h3><p>" +
+              desc[id] +
+              "</p>" +
+              kv([
+                ["工艺段", stages[phase(id)]],
+                ["工艺参数", spec[id]],
+                ["正极体系", chem()],
+                ["设备状态", run ? "演示中" : explode ? "已拆解" : "已组装"],
+              ]) +
+              btn("inside", "电池内部结构 →", false, "wide") +
+              "<p>设备结构与运动为工艺示意。产能、良率和 OEE 为参考或目标值。</p>");
+      $("footer").innerHTML = [
+        ["play", "生产模拟", "Space"],
+        ["expand", "一键拆解", "E"],
+        ["join", "重新组装", "Q"],
+        ["cell", mode ? "返回产线" : "电池内部结构"],
+        ["power", "充放电演示"],
+        ["stop", "停止"],
+      ]
+        .map(([k, t, h]) =>
+          btn(
+            k,
+            icon(k) + t + (h ? "<kbd>" + h + "</kbd>" : ""),
+            (k == "play" && run == "sim") ||
+              (k == "power" && run == "power") ||
+              (k == "expand" && explode) ||
+              (k == "cell" && mode),
+          ),
+        )
+        .join("");
+      $("#hint").innerHTML =
+        (mode
+          ? ""
+          : '<div class="legend"><span style="--c:#25e5ff">物料流</span><span style="--c:#529dff">能量流</span><span style="--c:#40ffd0">注液流</span></div>') +
+        "左键旋转　滚轮缩放　右键平移　点击" +
+        (mode ? "标签定位部件" : "设备拆解");
+    }
+    const mobile = () => innerWidth <= 940,
+      belongs = (o, p) => {
+        while (o) {
+          if (o === p) return true;
+          o = o.parent;
+        }
+        return false;
+      },
+      openPart = (p) => explode && belongs(p, selected),
+      targetPos = (p) =>
+        p.home.clone().addScaledVector(p.delta, openPart(p) ? 1 : 0);
+    function frame(instant = false) {
+      let old = parts.map((p) => p.position.clone());
+      parts.forEach((p) => p.position.copy(targetPos(p)));
+      scene.updateMatrixWorld(true);
+      let box = new T.Box3().setFromObject(
+          run == "power" ? islands[3] : selected || line,
+        ),
+        center = box.getCenter(V()),
+        dir = V(mode ? 0.58 : 0.48, mode ? 0.46 : 0.87, 1).normalize(),
+        right = V()
+          .crossVectors(V(0, 1, 0), dir)
+          .normalize(),
+        up = V().crossVectors(dir, right),
+        w = innerWidth,
+        h = innerHeight,
+        pad = mobile()
+          ? 14
+          : parseFloat(getComputedStyle($("#left")).width) + 52,
+        avail = Math.max(140, w - 2 * pad - 20),
+        height = Math.max(120, h - (mode ? 350 : 285)),
+        f = h / (2 * Math.tan((cam.fov * pi) / 360)),
+        dist = 4;
+      for (let x of [box.min.x, box.max.x])
+        for (let y of [box.min.y, box.max.y])
+          for (let z of [box.min.z, box.max.z]) {
+            let a = V(x, y, z).sub(center);
+            dist = Math.max(
+              dist,
+              a.dot(dir) +
+                2 *
+                  f *
+                  Math.max(
+                    Math.abs(a.dot(right)) / avail,
+                    Math.abs(a.dot(up)) / height,
+                  ),
+            );
+          }
+      parts.forEach((p, j) => p.position.copy(old[j]));
+      center.addScaledVector(up, ((mode ? 36 : 4) * dist) / f);
+      center.addScaledVector(right, mobile() ? 0 : (13 * dist) / f);
+      ctrl.maxDistance = Math.max(95, dist * 1.6);
+      focus = {
+        to: center,
+        eye: center.clone().addScaledVector(dir, dist),
+        from: ctrl.target.clone(),
+        start: cam.position.clone(),
+        t: 0,
+      };
+      if (instant) {
+        cam.position.copy(focus.eye);
+        ctrl.target.copy(center);
+        focus = null;
+        ctrl.update();
+      }
+    }
+    ctrl.addEventListener("start", () => (focus = null));
+    function resize() {
+      let w = innerWidth,
+        h = innerHeight;
+      cam.aspect = w / h;
+      cam.updateProjectionMatrix();
+      r.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+      r.setSize(w, h);
+      final.setSize(w * r.getPixelRatio(), h * r.getPixelRatio());
+      bloom.setSize(Math.ceil(w * 0.5), Math.ceil(h * 0.5));
+      frame(true);
+    }
+    function labels() {
+      tags.length = 0;
+      $("#labels").innerHTML = '<svg width="100%" height="100%"></svg>';
+      function add(o, point, title, action, side = 0) {
+        let el = document.createElement("button");
+        el.className = "tag";
+        el.innerHTML = title;
+        el.dataset.a = action;
+        $("#labels").append(el);
+        let path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        path.setAttribute("stroke", "#66d7e9");
+        path.setAttribute("fill", "none");
+        path.setAttribute("opacity", ".8");
+        $("#labels svg").append(path);
+        tags.push({ o, point, el, path, side });
+      }
+      if (mode && explode) {
+        let j = 0;
+        for (let p of parts)
+          if (p.caption && belongs(p, selected))
+            add(
+              p,
+              V(),
+              p.caption.replace("正极", route() + " 正极"),
+              "v" + Math.min(6, level + 1),
+              ++j % 2 ? 1 : -1,
+            );
+      } else if (!mode && id < 0)
+        islands.forEach((g, j) =>
+          add(
+            g,
+            V(0, 3.55, -2),
+            "<i>" + num(j) + "</i>" + stages[j],
+            "m" + [0, 4, 9, 11][j],
+          ),
+        );
+      else if (!mode)
+        add(selected, V(0, explode ? 4.5 : 3.2, 0), names[id], "m" + id);
+    }
+    function project() {
+      let w = innerWidth,
+        h = innerHeight;
+      for (let t of tags) {
+        let v = t.o.localToWorld(t.point.clone()).project(cam);
+        t.x = ((v.x + 1) * w) / 2;
+        t.y = ((1 - v.y) * h) / 2;
+        t.el.hidden = false;
+        t.el.style.display = Math.abs(v.z) > 1 ? "none" : "flex";
+      }
+      for (let side of [-1, 0, 1]) {
+        let list = tags.filter((t) => t.side == side).sort((a, b) => a.y - b.y);
+        list.forEach((t, j) => {
+          let x = side
+              ? w / 2 + side * Math.min(w * (mobile() ? 0.33 : 0.18), 330)
+              : t.x,
+            y = side
+              ? h / 2 +
+                35 +
+                (j - (list.length - 1) / 2) *
+                  Math.min(73, (h - 340) / list.length)
+              : t.y - 20;
+          x = Math.max(
+            t.el.offsetWidth / 2 + 3,
+            Math.min(w - t.el.offsetWidth / 2 - 3, x),
+          );
+          t.el.style.left = x + "px";
+          t.el.style.top = y + "px";
+          t.path.setAttribute(
+            "d",
+            side
+              ? "M" +
+                  t.x +
+                  " " +
+                  t.y +
+                  " L" +
+                  (x - side * 36) +
+                  " " +
+                  (y + 20) +
+                  " H" +
+                  x
+              : "",
+          );
+        });
+      }
+    }
+    let marked = [],
+      picked = null;
+    function sync(instant = false) {
+      picked = null;
+      line.visible = !mode;
+      cell.visible = mode;
+      views.forEach((v, j) => (v.visible = j == level));
+      selected = mode ? views[level] : machines[id] || null;
+      for (let [o, m] of marked) {
+        o.material.dispose();
+        o.material = m;
+      }
+      marked = [];
+      if (selected)
+        selected.traverse((o) => {
+          if (o.material?.isMeshStandardMaterial && o.material !== pos) {
+            marked.push([o, o.material]);
+            o.material = o.material.clone();
+            o.material.emissive.set(ncm ? 0x180b35 : 0x003439);
+          }
+        });
+      if (instant) parts.forEach((p) => p.position.copy(targetPos(p)));
+      ui();
+      labels();
+      frame(instant);
+    }
+    function act(a) {
+      if (["left", "right"].includes(a)) {
+        let panel = $("#" + a),
+          show = !panel.classList.contains("open");
+        document
+          .querySelectorAll("aside")
+          .forEach((o) => o.classList.remove("open"));
+        panel.classList.toggle("open", show);
+        return;
+      }
+      document
+        .querySelectorAll("aside")
+        .forEach((o) => o.classList.remove("open"));
+      if (a == "home") {
+        rot = false;
+        if (!mode && id >= 0 && !run) {
+          id = -1;
+          explode = false;
+          sync();
+        } else {
+          frame();
+          ui();
+        }
+        return;
+      }
+      if (a == "rotate") {
+        rot = !rot;
+        ui();
+        return;
+      }
+      if (a == "lfp" || a == "ncm") {
+        ncm = a == "ncm";
+        sync();
+        return;
+      }
+      run = "";
+      active = true;
+      rot = false;
+      time = elapsed = 0;
+      if (/^m\d/.test(a)) {
+        let j = +a.slice(1);
+        if (!mode && id == j && explode) {
+          id = -1;
+          explode = false;
+        } else {
+          id = j;
+          explode = true;
+        }
+        mode = false;
+      } else if (/^v\d/.test(a) || a == "inside" || a == "cell") {
+        mode = a == "cell" ? !mode : true;
+        level = a[0] == "v" ? +a.slice(1) : 0;
+        id = -1;
+        explode = mode;
+      } else if (a == "expand") {
+        if (!mode && id < 0) id = 0;
+        explode = true;
+      } else if (a == "join") {
+        explode = false;
+        if (!mode) id = -1;
+      } else {
+        mode = false;
+        level = 0;
+        explode = false;
+        id = a == "play" ? 0 : a == "power" ? 15 : -1;
+        run = a == "play" ? "sim" : a == "power" ? "power" : "";
+        active = a != "stop";
+      }
+      sync(!active);
+    }
+    document.addEventListener("click", (e) => {
+      let a = e.target.closest("[data-a]");
+      if (a && mode && a.classList.contains("tag")) {
+        picked = tags.find((t) => t.el === a).o;
+        $("#stage").textContent = a.textContent;
+        return;
+      }
+      if (a) act(a.dataset.a);
+    });
+    addEventListener("keydown", (e) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      let a = {
+        Space: "play",
+        KeyE: "expand",
+        KeyQ: "join",
+        KeyR: "home",
+        Escape: "stop",
+      }[e.code];
+      if (a) {
+        e.preventDefault();
+        act(a);
+      }
+    });
+    let down,
+      ray = new T.Raycaster();
+    r.domElement.onpointerdown = (e) => (down = [e.clientX, e.clientY]);
+    r.domElement.onpointerup = (e) => {
+      if (
+        e.button ||
+        !down ||
+        Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5
+      )
+        return;
+      ray.setFromCamera(
+        new T.Vector2(
+          (e.clientX / innerWidth) * 2 - 1,
+          1 - (e.clientY / innerHeight) * 2,
+        ),
+        cam,
+      );
+      let o = ray
+        .intersectObjects(
+          mode ? [selected] : [...machines, ...carriers.map((c) => c.h)],
+          true,
+        )
+        .find((v) => !v.object.isInstancedMesh)?.object;
+      if (!o) return;
+      if (mode) {
+        let p = o;
+        while (p && !p.caption) p = p.parent;
+        if (p && picked !== p) {
+          picked = p;
+          $("#stage").textContent = p.caption;
+          return;
+        }
+        return act(level < 6 ? "v" + (level + 1) : explode ? "join" : "expand");
+      }
+      while (o) {
+        if (o.battery) return act("inside");
+        if (o.index != null) return act("m" + o.index);
+        o = o.parent;
+      }
+    };
+    let clock = new T.Clock(),
+      dummy = new T.Object3D(),
+      last = -1;
+    function tick() {
+      let dt = Math.min(clock.getDelta(), 0.25);
+      if (active) time += dt;
+      if (run == "sim" && (elapsed += dt) > 3.8) {
+        elapsed = 0;
+        if (++id == 16) {
+          id = -1;
+          run = "";
+        }
+        sync();
+      }
+      let rev = Math.floor(time / 5) % 2;
+      if (run == "power" && last != rev) {
+        last = rev;
+        ui();
+      }
+      for (let { h, i, j } of carriers)
+        h.position.x =
+          (i < 2 ? 1 : -1) *
+          ((((run == "sim" && phase(id) == i ? elapsed * 0.85 : 0) +
+            j * 2.55 +
+            1) %
+            10.2) -
+            5.1);
+      let pulse = run == "power" ? 3 + Math.sin(time * 6) * 2 : 1.7;
+      cyan.color.set(0x25e5ff).multiplyScalar(2.1);
+      signal.color.set(0x40ffd0).multiplyScalar(pulse);
+      coolant.color.set(0x529dff).multiplyScalar(pulse);
+      energyIn.color.set(0x40ffd0).multiplyScalar(4);
+      energyOut.color.set(0x529dff).multiplyScalar(4);
+      mint.color.set(0x40ffd0).multiplyScalar(1.5);
+      ice.color.set(0x529dff).multiplyScalar(1.5);
+      for (let p of parts) p.position.lerp(targetPos(p), 1 - Math.exp(-dt * 6));
+      for (let f of flows) {
+        let power = f.kind == "power",
+          demo = run == "power";
+        f.obj.visible =
+          active && (!demo || power) && (!mode || belongs(f.p, selected));
+        if (!f.obj.visible) continue;
+        let dir = power && demo && rev ? -1 : 1;
+        if (power) f.obj.material = dir < 0 ? energyOut : energyIn;
+        for (let j = 0; j < f.count; j++)
+          for (let k = 0; k < (f.tail ? 6 : 1); k++) {
+            let u =
+              ((time * f.s * (demo ? 1.8 : 1) + j / f.count) * dir -
+                ((dir * k * 0.009) % 1)) %
+              1;
+            dummy.position.copy(f.path.getPointAt((u + 1) % 1));
+            dummy.scale.setScalar((1 - k * 0.14) * (demo ? 2.2 : 1));
+            dummy.updateMatrix();
+            f.obj.setMatrixAt(j * (f.tail ? 6 : 1) + k, dummy.matrix);
+          }
+        f.obj.instanceMatrix.needsUpdate = true;
+      }
+      if (focus) {
+        focus.t = Math.min(1, focus.t + dt / 1.05);
+        let t = focus.t ** 2 * (3 - 2 * focus.t);
+        cam.position.lerpVectors(focus.start, focus.eye, t);
+        ctrl.target.lerpVectors(focus.from, focus.to, t);
+        if (focus.t == 1) focus = null;
+      }
+      ctrl.autoRotate = rot && !focus;
+      ctrl.target.y = Math.max(-0.05, ctrl.target.y);
+      ctrl.update();
+      cam.position.y = Math.max(0.16, cam.position.y);
+      cam.updateMatrixWorld();
+      scene.updateMatrixWorld();
+      outline.visible = !!selected && (!mode || !!picked);
+      if (outline.visible)
+        outline.box.setFromObject(picked || selected).expandByScalar(0.07);
+      base.position.y = level == 3 && explode ? -1.6 : level == 6 ? -1 : 0;
+      project();
+      render();
+    }
+    addEventListener("resize", resize);
+    sync(true);
+    resize();
+    tick();
+    $("#error").textContent = "";
+    r.setAnimationLoop(tick);
+  </script>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>职选 · 本地岗位匹配</title>
+<link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><strong>职选</strong>　岗位匹配与跟进 <small>仅在本机处理</small></header>
+<main>
+<section>
+<h1>这份工作更看重什么？</h1>
+<p>粘贴一条职位说明，或载入一份虚构示例。</p>
+<div id="demos"><button data-demo="A">海外社媒</button><button data-demo="B">AI 产品</button><button data-demo="C">数字营销</button></div>
+<label for="jd">岗位说明</label><textarea rows="7" id="jd" maxlength="30000" placeholder="职位、公司、薪资、职责与要求"></textarea>
+<details><summary>筛选条件</summary><label>目标城市<input id="city" maxlength="30" placeholder="不限"></label><label>目标月薪下限（千元）<input id="min" type="number" min="0" max="500" placeholder="不限"></label>
+<label><input id="sales" type="checkbox"> 排除直接销售及主动开发客户</label></details>
+<button class="go" id="run">比较三个方向</button>
+</section>
+<section id="match" hidden>
+<h2 id="title"></h2><div id="meta"></div><div id="scores"></div>
+<h3>岗位关键词</h3><p id="tags"></p>
+<h3>需要核实</h3><p id="risks"></p>
+<h3>作品准备建议</h3><p id="ideas"></p>
+<label for="draft">开场白草稿</label><textarea rows="4" id="draft" maxlength="1000"></textarea>
+<button class="go" id="save">加入跟进</button><button id="copy">复制草稿</button>
+<p>本地关键词分数用于比较方向。请核对工作要求，编辑后自行发送。</p>
+</section>
+<section id="track"><h2>我的跟进</h2><p>只有主动加入的记录会保存在此浏览器。</p>
+<table><thead><tr><th>岗位</th><th>进度</th><th>操作</th></tr></thead><tbody></tbody></table>
+<button id="export">导出 CSV</button>
+</section>
+</main><output role="status"></output>
+</body></html>

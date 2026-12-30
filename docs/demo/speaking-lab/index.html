@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Day Outside · Speaking Lab | Speaking practice</title>
+<style>
+:root{--navy:#152b48;--ink:#152b48;--teal:#006c65;--mint:#ddf1eb;--paper:#faf8f1;--muted:#536678;--orange:#f29b50;--line:#d4ddd9;--white:#fffefa;font-family:"Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{min-height:100vh;min-height:100svh}
+button{appearance:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;border:0;background:transparent;padding:0;border-radius:9px;transition:background .14s,color .14s,border-color .14s;touch-action:manipulation}
+button:focus-visible{outline:3px solid #cd6123;outline-offset:3px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+header{background:var(--navy);color:white}
+.bar,.wrap{width:min(1150px,92%);margin:auto}
+.bar,.row,.brand,.links,.tools,.stepper,.tiles,.clock,.times{display:flex;align-items:center}
+.bar,.row{justify-content:space-between;gap:14px}
+.bar{min-height:76px}
+.brand{gap:14px;font-weight:650;letter-spacing:-.03em;font-size:clamp(20px,2.2vw,28px)}
+.brand svg{width:46px;flex:none}
+.by{text-align:right;font-size:15px;line-height:1.5;font-weight:600}
+.by small{display:block;color:#bdd1de;letter-spacing:.06em;font-size:12px;font-weight:500}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 clamp(14px,3.2vh,36px);border-bottom:1px solid var(--line)}
+.tabs button{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;padding:19px 5px 17px;color:var(--muted);border-radius:0;font-size:clamp(15px,1.5vw,18px)}
+.tabs button[aria-current]{color:var(--teal);font-weight:700}
+.tabs button[aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:4px;background:var(--teal);border-radius:6px}
+.tabs span{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.05em}
+main{padding:clamp(22px,3.6vw,45px);background:var(--white);border:1px solid #dfe3de;border-radius:22px;box-shadow:0 6px 0 #173b3610}
+.kicker,.slot{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:9px;height:9px;background:var(--orange);transform:rotate(45deg);flex:none}
+.slot{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.035em;color:var(--muted);white-space:nowrap}
+h1{font-family:Georgia,"Times New Roman","PingFang SC",serif;font-size:clamp(34px,4.4vw,59px);line-height:1.14;font-weight:500;letter-spacing:-.025em;max-width:21em;margin:clamp(20px,4.1vh,44px) 0 26px;text-wrap:pretty;overflow-wrap:anywhere}
+h1.compact{font-size:clamp(30px,3.35vw,43px);max-width:none;line-height:1.18;margin:18px 0}
+h1 .line{display:block}
+.tiles{align-items:stretch;gap:14px}
+.tile{display:flex;align-items:center;text-align:left;font-size:clamp(19px,2.05vw,26px);gap:15px;flex:1;line-height:1.3;min-height:84px;border:1.5px solid #bdcbc6;background:#f7faf7;padding:15px 20px;border-radius:14px;overflow-wrap:anywhere;min-width:0}
+.tile b{font-size:17px;border-radius:50%;font-weight:700;line-height:1;background:#e0ebe7;color:var(--teal);width:39px;height:39px;display:grid;place-items:center;flex:none}
+.tile[aria-pressed=true],.tile.right{background:var(--teal);color:white;border-color:var(--teal)}
+.tile[aria-pressed=true] b,.tile.right b{background:white}
+.tile.wrong{border-color:#b95e2c;color:#904017;background:#fff0df}
+.tile.wrong b{background:#f8d1ae;color:#7a3210}
+.tools,.links,.clock,.times{gap:9px;flex-wrap:wrap}
+.tools{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.small,.action{border:1px solid #c9d5d0;background:#fffefa;padding:9px 16px;font-size:16px;line-height:1.35}
+.small[aria-pressed=true],.small[aria-expanded=true]{color:var(--teal);border-color:#84baa9;background:var(--mint)}
+.reveal{border-left:4px solid var(--teal);padding:14px 20px;margin-top:17px;background:#f0f7f3;font-size:clamp(19px,2vw,25px);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;max-height:min(45vh,480px);overflow:auto;overscroll-behavior:contain}
+.reveal p+p{padding-top:13px}
+.reveal .translation{border-top:1px solid #c6d7d1;margin-top:15px;color:#365750;font-size:.84em}
+.stepper{justify-content:space-between;margin:24px 0;gap:9px}
+.action{padding:12px 22px;min-height:48px;border-color:var(--navy);background:var(--navy);color:white}
+.action:disabled,.small:disabled{opacity:.38}
+.marks{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}
+.marks button{font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:35px;height:35px;text-align:center;line-height:1}
+.marks button[aria-current]{background:var(--navy);color:white}
+.stepcount{display:none;font-weight:650;font-variant-numeric:tabular-nums}
+.note{font-size:14px;line-height:1.5;color:var(--muted);padding-bottom:20px;text-align:center}
+.big{font-size:clamp(21px,2.25vw,29px);line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.big strong,.teal{color:var(--teal)}
+.cue{border-left:4px solid var(--orange);padding-left:20px;font-size:clamp(18px,1.9vw,24px);line-height:1.5;white-space:pre-line}
+.clock{margin-top:18px;padding:12px 16px;background:#edf2ef;border-radius:15px;justify-content:space-between}
+.clock output{font-size:clamp(26px,3.1vw,40px);font-weight:650;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock output.done{color:#a13917}
+.clock .action{padding:9px 19px;min-height:0}
+.modes{margin:20px 0 16px}
+.flip{width:100%;min-height:clamp(210px,36vh,360px);padding:25px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border-radius:16px;color:white;background:var(--teal);box-shadow:0 5px 0 #004f48}
+.flip .term{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5.5vw,72px);font-weight:500;line-height:1.1;overflow-wrap:anywhere;max-width:100%}
+.flip .ex{font-weight:500;line-height:1.4;font-size:clamp(18px,2.1vw,27px);max-width:34em}
+.flip .def{font-size:clamp(25px,3vw,40px)}
+.flip .foot{font-size:15px;font-weight:500;color:#d6f3ed}
+.status{font-size:clamp(17px,1.65vw,21px);color:var(--teal);line-height:1.45;margin-top:19px;font-weight:600}
+.score{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.mt{margin-top:17px}
+@media(hover:hover){
+.small:hover:not(:disabled),.marks button:hover:not([aria-current]),.tabs button:hover{background:#e9f1ed;color:var(--teal)}
+.tile:hover:enabled:not([aria-pressed=true]){border-color:var(--teal);background:#ebf7f0}
+.action:hover:enabled{background:var(--teal);border-color:var(--teal)}
+}
+@media(max-height:780px) and (min-width:761px){
+.bar{min-height:60px}.brand svg{width:39px}.tabs{margin-bottom:16px}.tabs button{padding:12px 4px}.stepper{margin:16px 0}main{padding:23px 32px}h1{font-size:clamp(32px,4vw,49px);margin:20px 0 22px}h1.compact{font-size:clamp(28px,2.8vw,37px);margin:12px 0}.tile{min-height:70px}.tools{margin-top:17px;padding-top:14px}.cue{font-size:20px}.clock{margin-top:12px;padding:8px 13px}.clock output{font-size:32px}
+}
+@media(max-width:850px){.tile{padding:13px;gap:10px}.tile b{width:34px;height:34px}.tabs span{display:none}.marks{gap:1px}.marks button{min-width:29px}.choice3{flex-direction:column}.choice3 .tile{min-height:54px}}
+@media(max-width:700px){
+.wrap,.bar{width:94%}.bar{min-height:64px}.brand{gap:6px;font-size:18px}.brand svg{width:31px}.by{font-size:12px}.by small{font-size:10px;letter-spacing:0}.tabs button{padding:15px 1px;font-size:13px}.tabs{margin-bottom:14px}
+main{padding:18px 16px;border-radius:16px}.kicker,.slot{font-size:11px;letter-spacing:.025em}.kicker{gap:6px}.row{gap:6px}.kicker::before{width:7px;height:7px}
+h1{font-size:clamp(30px,7.6vw,39px);margin:20px 0}h1.compact{font-size:26px}.tiles{flex-direction:column;gap:9px}.tile{min-height:58px;padding:11px 13px}.tools{padding-top:14px;margin-top:20px;gap:7px}.small{font-size:14px;padding:10px 11px}.action{font-size:15px;padding:10px 16px;min-height:42px}.marks{display:none}.stepcount{display:block}.stepper{margin:18px 0}.note{font-size:12px}.reveal{padding:12px;margin-top:14px}.cue{font-size:18px;padding-left:12px}.clock{padding:12px}.times,.links{gap:6px}.clock .action{font-size:14px;padding:10px 14px}.modes{flex-wrap:wrap;gap:9px}.flip{min-height:225px}
+}
+@media(max-width:370px){.by small{display:none}.tabs button{font-size:12px}.brand{font-size:16px}.row{flex-wrap:wrap}.action,.small{padding:9px}.slot{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+ <div class="brand">
+ <svg viewBox="0 0 50 50" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="3">
+ <path stroke="#f5a75e" d="M24 4v10m0 20v11M4 24h10m20 0h11M9.5 9.5l7.3 7.3m14.4 14.4 7.3 7.3m0-29-7.3 7.3M16.8 31.2l-7.3 7.3"/>
+ <path stroke="#a2d7c7" d="m17 7 1.5 3.8M31 7l-1.5 3.8M7 17l3.8 1.5M37.2 29.5 41 31M7 31l3.8-1.5M37.2 18.5 41 17M17 41l1.5-3.8M31 41l-1.5-3.8"/>
+ <path fill="#fffefa" d="m24 16 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+ </svg>
+ A Day Outside
+ </div>
+ <div class="by">Speaking Lab<small>CLASSROOM</small></div>
+</div>
+</header>
+<div class="wrap">
+<nav class="tabs" id="tabs" aria-label="Lesson sections"></nav>
+<main id="stage" aria-label="Speaking activity"></main>
+<nav class="stepper" id="steps" aria-label="Cards"></nav>
+<div class="note" id="help"></div>
+</div>
+<script>
+'use strict';
+const D = {
+  "warm": [
+    {
+      "q": "How would you get to the park?",
+      "zh": "你想怎样去公园？",
+      "a": "Walk",
+      "b": "Take a bus",
+      "answer": "I’d rather walk. I can stop for photos along the river.",
+      "cn": "我更愿意步行。沿着河岸可以停下来拍照。",
+      "follow": "How long would the trip take?",
+      "hint": "I’d rather … because …"
+    },
+    {
+      "q": "What would you bring to the picnic?",
+      "zh": "去野餐你想带什么？",
+      "a": "Make sandwiches",
+      "b": "Buy some fruit",
+      "answer": "I’d make sandwiches because everyone can choose a filling.",
+      "cn": "我会做三明治，因为大家可以各自挑馅料。",
+      "follow": "What else would you pack?",
+      "hint": "I’d rather … because …"
+    },
+    {
+      "q": "What would you like to do after lunch?",
+      "zh": "午饭后你想做什么？",
+      "a": "Draw trees",
+      "b": "Fly a kite",
+      "answer": "I’d rather draw. The old tree has an unusual shape.",
+      "cn": "我更愿意画画，那棵老树的形状很特别。",
+      "follow": "Would you invite a friend?",
+      "hint": "I’d rather … because …"
+    }
+  ],
+  "speak": [
+    {
+      "q": "Do you often visit a park?",
+      "zh": "你经常去公园吗？",
+      "answer": "I usually go for a short walk there after lunch.",
+      "cn": "我通常午饭后去那里走一会儿。",
+      "follow": "Do you prefer mornings or evenings?",
+      "hint": "I usually … after …",
+      "part": "Part 1",
+      "reply": "Evenings, because I can watch the sunset."
+    },
+    {
+      "q": "Describe a day outdoors.\nWhere did you go?\nWho came with you?\nWhat made it special?",
+      "zh": "描述一次户外活动，介绍地点、同伴和特别之处。",
+      "answer": "Last spring my sister and I visited a lake. We took a wrong turn and found a tiny bridge covered in yellow leaves.",
+      "cn": "去年春天我和姐姐去湖边玩。我们走错了路，意外发现一座铺满黄叶的小桥。",
+      "follow": "Would you go again?",
+      "hint": "Start with the place. Add a surprise.",
+      "part": "Part 2",
+      "reply": "Yes, next time I would take my sketchbook."
+    },
+    {
+      "q": "How can cities make parks welcoming?",
+      "zh": "城市怎样才能让公园更有吸引力？",
+      "answer": "More shaded seats would let people rest on hot days.",
+      "cn": "增加树荫下的座位，能让人们在炎热的日子里休息。",
+      "follow": "What change would help children?",
+      "hint": "If there were more …",
+      "part": "Part 3",
+      "reply": "A small play area near the seats would help."
+    }
+  ],
+  "words": [
+    {
+      "en": "shade",
+      "zh": "阴凉处",
+      "ex": "Let’s sit in the shade."
+    },
+    {
+      "en": "picnic",
+      "zh": "野餐",
+      "ex": "We had a picnic by the lake."
+    },
+    {
+      "en": "bridge",
+      "zh": "桥",
+      "ex": "The bridge is made of wood."
+    },
+    {
+      "en": "sketchbook",
+      "zh": "速写本",
+      "ex": "I packed a sketchbook."
+    },
+    {
+      "en": "neighbor",
+      "zh": "邻居",
+      "ex": "My neighbor grows flowers."
+    },
+    {
+      "en": "breeze",
+      "zh": "微风",
+      "ex": "A cool breeze moved the leaves."
+    }
+  ]
+};
+const get=id=>document.getElementById(id);
+const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sections=['Warm-up','Phrase','Speaking','Words','Wrap-up'];
+const slots=['5 min','4 min','10 min','6 min','3 min'];
+const phrase=[
+  {
+    "q": "How about a picnic?",
+    "zh": "提议一起野餐。",
+    "answer": "How about meeting at the park at noon?",
+    "cn": "中午去公园碰面怎么样？",
+    "follow": "How would you suggest another time?",
+    "hint": "How about + verb-ing",
+    "body": "Suggest an activity to a friend.",
+    "reply": "How about going a little later?"
+  },
+  {
+    "q": "Which form fits?",
+    "zh": "用 walk 的合适形式填空。",
+    "answer": "How about walking to the lake?",
+    "cn": "步行去湖边怎么样？",
+    "follow": "Can you use a different verb?",
+    "hint": "After “about”, use the -ing form.",
+    "body": "How about _____ (walk) to the lake?",
+    "reply": "How about cycling to the lake?"
+  },
+  {
+    "q": "Make a new plan.",
+    "zh": "提出一项新的计划。",
+    "answer": "How about playing cards at home?",
+    "cn": "在家打牌怎么样？",
+    "follow": "What would you need?",
+    "hint": "How about … at home?",
+    "body": "It starts to rain. Suggest a different activity.",
+    "reply": "We would need a pack of cards."
+  }
+];
+const wrap=[
+  {
+    "q": "Which idea did you like best?",
+    "zh": "你最喜欢哪个提议？",
+    "answer": "I liked the picnic because we could share food.",
+    "cn": "我喜欢野餐，因为大家可以分享食物。",
+    "follow": "What would you change?",
+    "hint": "I liked … because …",
+    "body": "Give one reason and one detail."
+  },
+  {
+    "q": "Invite someone.",
+    "zh": "向朋友发出邀请。",
+    "answer": "How about walking around the lake on Sunday?",
+    "cn": "周日去湖边散步怎么样？",
+    "follow": "What time would you meet?",
+    "hint": "How about … on Sunday?",
+    "body": "Include a place and a day."
+  }
+];
+let sec=0,indices=[0,0,0,0,0],choices={},openKey='',flipped=false,game=false,cardAt=0,round=0,quiz=[],guess=[];
+const counts=[D.warm.length,phrase.length,D.speak.length,D.words.length,wrap.length];
+const idx=()=>indices[sec];
+const current=()=>[D.warm,phrase,D.speak,D.words,wrap][sec][idx()];
+const two=n=>String(n).padStart(2,'0');
+const button=(label,action,attrs='',cls='small')=>'<button type="button" class="'+cls+'" data-act="'+action+'" '+attrs+'>'+label+'</button>';
+const title=(s,compact=false)=>'<h1 class="'+(compact?'compact':'')+'">'+safe(s)+'</h1>';
+const intro=s=>'<div class="row"><div class="kicker">'+safe(s)+'</div><div class="slot">'+slots[sec]+'</div></div>';
+const tile=(letter,label,action,attrs='',extra='')=>button('<b>'+letter+'</b><span>'+safe(label)+'</span>',action,attrs,'tile '+extra);
+function supports(x){
+ const items=[['zh','中文'],['hint','Hint'],['answer',sec===1&&idx()===1?'Answer':'Example'],['follow','Follow-up']];
+ return '<div class="tools">'+items.filter(([k])=>x[k]).map(([k,l])=>button(l,'show:'+k,'aria-controls="reveal" aria-expanded="'+(openKey===k)+'"')).join('')+'</div><div class="reveal" id="reveal" tabindex="0" aria-live="polite" hidden></div>';
+}
+function expand(key){
+ openKey=openKey===key?'':key;
+ const x=current(),r=get('reveal');
+ document.querySelectorAll('[aria-controls="reveal"]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.act==='show:'+openKey)));
+ r.hidden=!openKey;r.innerHTML=openKey?'<p>'+safe(x[openKey])+'</p>'+(openKey==='answer'&&x.cn?'<p class="translation" lang="zh-CN">'+safe(x.cn)+'</p>':''):'';
+ r.scrollTop=0;
+ if(openKey)r.scrollIntoView({block:'nearest'});
+}
+function selectOption(letter){
+ choices[idx()]=letter;
+ get('sentence').hidden=false;
+ document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.act==='pick:'+letter)));
+}
+let limit=60,remaining=60,endsAt=0,tickId=null;
+function stopClock(){if(tickId!==null)clearInterval(tickId);tickId=null}
+function resetClock(n=60){stopClock();limit=remaining=n;paintClock()}
+function paintClock(){
+ const display=get('counter');if(!display)return;
+ const s=Math.ceil(remaining);
+ display.textContent=two(Math.floor(s/60))+':'+two(s%60);
+ display.classList.toggle('done',s===0);
+ get('toggle').textContent=tickId!==null?'Pause':s===0?'Again':remaining<limit?'Resume':'Start';
+ get('notice').textContent=s===0?(limit===60?'Prep finished. Choose “Speak” when you’re ready.':'Time’s up. Thank you!'):'';
+ document.querySelectorAll('[data-act^="timer:"]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.act.split(':')[1])===limit)));
+}
+function tick(){
+ remaining=Math.max(0,(endsAt-Date.now())/1000);
+ if(!remaining)stopClock();paintClock();
+}
+function toggleClock(){
+ if(tickId!==null){stopClock();tick();return}
+ if(remaining<=0)remaining=limit;
+ endsAt=Date.now()+remaining*1000;tickId=setInterval(tick,150);paintClock();
+}
+function clock(){
+ return '<div class="clock"><div class="times">'+button('Prep · 1 min','timer:60')+button('Speak · 2 min','timer:120')+'</div><output id="counter" aria-live="off">01:00</output><div class="times">'+button('Start','toggle','id="toggle"','action')+button('Reset','reset')+'</div></div><div class="teal" id="notice" role="status"></div>';
+}
+function shuffle(arr){
+ const b=arr.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+ return b;
+}
+function newQuiz(){
+ const all=D.words.map((x,i)=>i);
+ quiz=shuffle(all).map(id=>({id,options:shuffle([id,...shuffle(all.filter(v=>v!==id)).slice(0,2)])}));
+ guess=[];round=0;if(sec===3&&game)indices[3]=0;
+}
+function words(){
+ const number=idx();
+ let s=intro(game?'Pick the meaning':'Flashcards');
+ s+='<div class="row modes"><div class="links">'+button('Flip cards','mode:0','aria-pressed="'+!game+'"')+button('Quick quiz','mode:1','aria-pressed="'+game+'"')+'</div>';
+ if(!game){
+ const w=D.words[number];
+ return s+'<span class="score">'+(number+1)+' / '+D.words.length+'</span></div>'+button(flipped?'<span class="def" lang="zh-CN">'+safe(w.zh)+'</span><span class="ex">'+safe(w.ex)+'</span><span class="foot">Show the word</span>':'<span class="term">'+safe(w.en)+'</span><span class="foot">Tap to check · 点击翻面</span>','flip','aria-pressed="'+flipped+'"','flip');
+ }
+ const item=quiz[number],correct=item.id,w=D.words[correct],picked=guess[number];
+ const tried=guess.filter(v=>v!==undefined).length;
+ const score=quiz.filter((x,i)=>guess[i]===x.id).length;
+ s+='<div class="links"><span class="score">'+score+' right · '+tried+'/'+quiz.length+' tried</span>'+button('Restart','again')+'</div></div>'+title(w.en);
+ s+='<div class="tiles choice3">'+item.options.map((id,i)=>tile('ABC'[i],D.words[id].zh,'guess:'+id,picked!==undefined?'disabled':'',picked===undefined?'':id===correct?'right':id===picked?'wrong':'')).join('')+'</div>';
+ if(picked!==undefined){
+  s+='<div class="status" role="status">'+(picked===correct?'Correct!':'Answer · '+safe(w.zh))+'</div><p class="big">'+safe(w.ex)+'</p>';
+  if(tried===quiz.length){
+  const missed=quiz.filter((x,i)=>guess[i]!==x.id).map(x=>D.words[x.id].en);
+  s+='<p class="status">'+(missed.length?'Review · '+safe(missed.join(' / ')):'All correct! Make a sentence with your favorite word.')+'</p>';
+  }
+ }
+ return s;
+}
+function draw(){
+ const i=idx(),x=current(),size=counts[sec];let s='',help='← / → 切题　·　中文、提示、示范和追问可按需展开';
+ get('tabs').innerHTML=sections.map((t,k)=>button('<span>'+two(k+1)+'</span>'+t,'tab:'+k,k===sec?'aria-current="step"':'','')).join('');
+ if(sec===0){
+  s=intro('Would you rather?')+title(x.q)+'<div class="tiles">'+['a','b'].map(k=>tile(k.toUpperCase(),x[k],'pick:'+k,'aria-pressed="'+(choices[i]===k)+'"')).join('')+'</div><p class="status" id="sentence" '+(choices[i]?'':'hidden')+'>I’d rather … because …</p>'+supports(x);
+  help='A / B 选择　·　← / → 切题　·　Tell us why you chose it.';
+ }else if(sec===1||sec===4){
+  s=intro((sec===1?['Make a suggestion','Try it','Your turn']:['Say it again','One more idea'])[i])+title(x.q)+'<p class="big">'+safe(x.body)+'</p>'+supports(x);
+ }else if(sec===2){
+  const long=x.part==='Part 2',lines=x.q.split('\n');
+  s=intro('Speaking · '+x.part+' · 原创练习')+title(lines[0],long||x.q.length>98)+(long?'<div class="cue">'+safe(lines.slice(1).join('\n'))+'</div>'+clock():'')+supports(x);
+  help=long?'先计时准备 1 分钟，再选择 Speak 并按 Start 开始讲述。切换题目会重置计时。':'按自己的节奏回答。　·　← / → 切题　·　原创练习';
+ }else{
+  s=words();help=game?'A / B / C 选择词义　·　← / → 切题　·　答完试着用这个词造句。':'点击卡片翻面　·　← / → 切词　·　Quick quiz 进入词义挑战';
+ }
+ get('stage').innerHTML=s;
+ const next=i<size-1?'Next →':sec===4?'Start over':sec===3&&!game?'Quiz →':sections[sec+1]+' →';
+ get('steps').innerHTML=button('← Back','prev',sec===0&&i===0?'disabled':'')+'<div class="marks">'+Array.from({length:size},(_,k)=>button(String(k+1),'go:'+k,'aria-label="Card '+(k+1)+'" '+(k===i?'aria-current="page"':''),'')).join('')+'</div><div class="stepcount">'+(i+1)+' / '+size+'</div>'+button(next,'next','','action');
+ get('help').textContent=help;
+ paintClock();
+}
+function go(section,number){
+ stopClock();limit=remaining=60;openKey='';flipped=false;sec=section;indices[section]=number;
+ if(section===3){if(game)round=number;else cardAt=number}
+ draw();window.scrollTo(0,0);
+}
+function move(d){
+ let n=idx()+d;
+ if(n>=0&&n<counts[sec]){go(sec,n);return}
+ if(d<0){if(sec===3&&game){game=false;go(3,cardAt)}else if(sec>0)go(sec-1,counts[sec-1]-1);return}
+ if(sec===3&&!game){game=true;go(3,round);return}
+ if(sec===4){indices.fill(0);choices={};game=false;cardAt=0;newQuiz();go(0,0);return}
+ go(sec+1,0);
+}
+function act(input){
+ const [k,v]=input.split(':'),n=Number(v);
+ switch(k){
+ case 'tab':if(sec!==n)go(n,indices[n]);break;
+ case 'go':if(idx()!==n)go(sec,n);break;
+ case 'next':move(1);break;
+ case 'prev':move(-1);break;
+ case 'show':expand(v);break;
+ case 'pick':selectOption(v);break;
+ case 'timer':if(n!==limit)resetClock(n);break;
+ case 'reset':resetClock(limit);break;
+ case 'toggle':toggleClock();break;
+ case 'flip':flipped=!flipped;draw();break;
+ case 'mode':game=Boolean(n);go(3,game?round:cardAt);break;
+ case 'again':newQuiz();go(3,0);break;
+ case 'guess':if(guess[idx()]===undefined){guess[idx()]=n;draw()}break;
+ }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b&&!b.disabled)act(b.dataset.act)});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);return}
+ const key=e.key.toLowerCase();
+ if(sec===0&&['a','b'].includes(key))selectOption(key);
+ if(sec===3&&game&&['a','b','c'].includes(key))act('guess:'+quiz[idx()].options['abc'.indexOf(key)]);
+ if(e.key==='Escape'&&openKey)expand(openKey);
+});
+newQuiz();draw();
+</script>
+</body>
+</html>

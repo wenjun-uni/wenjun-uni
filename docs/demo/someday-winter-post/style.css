@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{background:radial-gradient(circle at 25% 45%,#274355,#102337 52%,#091322);margin:0;color:#fff7e6;font-family:Georgia,"Songti SC",serif;min-height:100vh}
+#sky{position:fixed;pointer-events:none;inset:0;z-index:-1}main,header{max-width:1050px;margin:auto;width:92%}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:13px;color:#efce9d;padding:28px 0 18px;border-bottom:1px solid #d3b07d66}
+main{display:grid;grid-template-columns:.92fr 1fr;gap:6%;align-items:center;padding:45px 0 70px}
+aside{text-align:center}small{letter-spacing:3px;font-size:11px}h1,h2{font-weight:500;line-height:1.35;margin:.5em 0}h1{font-size:clamp(30px,3.5vw,46px)}h2{font-size:25px}
+.medal{width:min(89%,360px);margin:20px auto;position:relative;border-radius:50%;background:radial-gradient(#fffef8,#efe2c4);border:8px double #b89354;box-shadow:0 0 75px #c9dcf630}
+#ice{width:100%;display:block;touch-action:none;cursor:grab}#ice:active{cursor:grabbing}
+section{padding:clamp(22px,4vw,42px);background:#fff9eb;color:#163e42;box-shadow:0 20px 65px #08171f88;border-radius:7px;outline:1px solid #c2ab83;outline-offset:-9px}
+label{display:block;margin:16px 0 5px;font-weight:600;font-size:14px}
+input,textarea,button{font:inherit;color:inherit}input,textarea{border:0;background:#fffef97a;border-bottom:1px solid #bead90;resize:vertical;width:100%;line-height:1.6;padding:8px 10px;border-radius:0}
+button{border:1px solid #46696670;padding:9px 16px;font-size:14px;cursor:pointer;border-radius:24px;background:none}button:hover{background:#bcaa8033}button:disabled{opacity:.55;cursor:wait}
+button.primary{color:#fff9ea;background:#15584c;display:block;width:100%;padding:13px 16px;font-size:16px;margin:20px 0 8px}button.primary:hover{background:#174a41}
+aside button{border-color:#e9d6b890;margin:0 4px}p,.audio span{font:13px/1.65 system-ui,sans-serif;opacity:.78}p{margin:11px 0}
+.audio{margin-top:14px}audio{max-width:100%;margin-top:10px}
+.stamp{font-size:48px;line-height:90px;border:1px dashed #8c623a;border-radius:100%;width:90px;margin:0 auto 33px;text-align:center}
+#seal{text-align:center;padding:12% 0}#body,#dear,#sign{font:17px/2 Georgia,"Songti SC",serif;opacity:1;white-space:pre-wrap;overflow-wrap:anywhere}#sign{text-align:right}
+#back{margin-top:12px}h2{overflow-wrap:anywhere}#notice:not(:empty){position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#112f39;color:white;padding:12px 20px;max-width:94%;border-radius:7px}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:26px;padding-top:24px}.medal{width:180px;margin:15px auto}h1{font-size:27px}h2{font-size:21px}aside p{font-size:12px}header{font-size:12px;padding:19px 0}button{padding:8px 12px}section{padding:24px}}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具选型台 · 服务目录示例</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="wrap bar"><div class="brand">工具选型台 <span class="badge" style="background:#292d45;color:#d2d8ff">演示版</span></div>
+<nav><a href="#products">工具目录</a><a href="#compare">服务对比</a><a href="#budget">预算试算</a></nav>
+<button class="bare" data-act="theme" id="theme" aria-label="切换夜间模式"></button></div></header>
+<main><section class="hero"><div class="wrap stage"><div class="intro">
+<div class="overline"><i class="pulse"></i> TOOL CATALOG</div>
+<h1>按用途对比工具，<br><strong>按人数算清预算。</strong></h1>
+<p>选择一项服务，查看月付和年付的费用差异。所有服务和金额均为虚构示例。</p>
+<div class="cta"><a class="pill white" href="#products">浏览目录</a><a class="pill frosted" href="#compare">对比服务</a></div>
+</div></div></section>
+<div class="wrap"><section class="block" id="products"><div class="blockhead"><div class="heading"><h2>工具目录</h2><span class="badge">每席每月</span></div></div>
+<div id="cards" class="cards"></div><p class="pricing-note">选择卡片可更新下方预算和左侧对比项。</p></section>
+<div class="panels"><section class="panel" id="compare"><h2>服务对比</h2><div id="options" class="two"></div><div id="matrix"></div></section>
+<section class="panel" id="budget"><h2>预算试算</h2><p id="current"></p>
+<div class="period"><button data-cycle="month" class="outline">按月</button><button data-cycle="year" class="outline">按年</button></div>
+<label for="seats">使用人数</label><input class="entry" type="number" min="1" max="999" step="1" value="1" id="seats">
+<div class="result" aria-live="polite"><span id="bill"></span><output id="total"></output><p id="detail"></p></div>
+<button id="download" class="pill dark">下载预算说明</button></section></div></div></main>
+<footer class="wrap">静态演示 · 不提交订单，不采集联系方式。预算文件仅下载到本机。</footer>
+<script src="catalog.js"></script><script src="store.js"></script></body></html>

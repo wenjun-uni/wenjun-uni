@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; media-src data:; img-src 'self' data:">
+<title>SOMEDAY · 圣诞失物招领处</title>
+<link rel="stylesheet" href="style.css">
+<script src="snow.js" defer></script>
+<script src="record.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><span>✳　S O M E D A Y</span><span>圣诞失物招领处</span></header>
+<main>
+<aside>
+<small>WINTER POST　 /　12.25</small>
+<h1>把一句想说的话，<br>留在雪花里。</h1>
+<div class="medal"><canvas width="720" height="720" id="ice" aria-label="根据文字与声音绘制的雪花，可拖动旋转"></canvas></div>
+<p>拖动雪花旋转　·　文字或声音变化时重新结晶</p>
+<div><button id="color">换种颜色</button><button id="download">保存雪花壁纸</button></div>
+</aside>
+<section>
+<form id="compose">
+<div class="row"><h2>寄一封冬日来信</h2><button type="button" id="sample">填入示例</button></div>
+<label for="to">给谁</label><input id="to" maxlength="28" placeholder="收信人的称呼" required>
+<label for="name">想找回什么</label><input id="name" maxlength="26" placeholder="那场没赶上的初雪" required>
+<label for="text">想对 ta 说的话</label><textarea id="text" maxlength="800" rows="5" placeholder="在这里留下你的故事…" required></textarea>
+<label for="from">落款</label><input id="from" maxlength="28" placeholder="你的称呼" required>
+<div class="row audio"><button id="record" type="button">附一段语音</button><button type="button" id="remove" hidden>移除录音</button><span id="time">最长 15 秒</span></div>
+<audio controls hidden id="voice"></audio>
+<button id="preview" type="submit" class="primary">封好这封信　↗</button>
+<p>只在当前页面处理。关闭页面前请保存需要的内容。</p>
+</form>
+<div id="read" hidden>
+<div id="seal"><div class="stamp">✳</div><small>WINTER POST</small><h2 id="recipient"></h2><button id="open" class="primary">拆开信封</button></div>
+<div id="letter" hidden>
+<small>S O M E D A Y</small><h2 id="subject"></h2>
+<p id="dear"></p><p id="body"></p><p id="sign"></p>
+<audio id="playback" controls hidden></audio>
+<label for="reply">留下一句回信，生成第二层雪花</label><textarea id="reply" rows="3" maxlength="400" placeholder="这是在同一台设备上的回信"></textarea>
+<button id="export" class="primary">保存静态信件</button>
+<p>文件包含正文、回信和所附的语音。任何拿到文件的人都可以读取，请谨慎分享。</p>
+</div>
+<button id="back">返回编辑</button>
+</div>
+</section>
+</main>
+<div id="notice" role="status"></div>
+</body></html>

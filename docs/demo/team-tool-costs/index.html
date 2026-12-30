@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队工具评测 · 成本计算器</title>
+<style>
+:root{--ink:#143549;--green:#05645e;--soft:#e2f1ee;--light:#f5f9f9;--line:#d1dfdf;--sub:#475f6e;--warning:#8b5018}*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink)}
+main,header>div,footer{width:min(100% - 36px,970px);margin:auto}header{background:#113448;color:white;border-bottom:5px solid #48bfaa;padding:32px 0 28px}header .brand{font-weight:600;letter-spacing:2px;color:#94e3ce;font-size:14px}header h1{font-size:clamp(26px,4.3vw,39px);letter-spacing:-.03em;line-height:1.35;margin:12px 0}header p{margin:6px 0;color:#d4e4ea}nav{display:flex;gap:24px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+a{color:var(--green);text-underline-offset:4px}nav a{font-weight:bold;text-decoration:none}section{margin:28px 0;padding-bottom:22px;border-bottom:1px solid var(--line)}h2{font-size:23px;line-height:1.4;margin:0 0 14px;font-weight:700}h2 b{font-size:14px;color:var(--green);margin-right:12px;vertical-align:middle;letter-spacing:1px}p{margin:6px 0 13px}h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{font:inherit;border:1px solid #acc1c4;border-radius:8px;min-height:44px;padding:9px 10px;color:var(--ink);background:white;width:100%;display:block;margin-top:5px}input,select{font-size:16px;font-weight:400}button{background:var(--green);color:white;font-weight:600;font-size:14px;width:auto;border:0;padding:9px 17px;cursor:pointer}button:hover{background:#08463e}small,.muted,footer{color:var(--sub);font-size:14px}.warn{background:#fff4dd;color:#704515;padding:13px 18px;border-left:4px solid #d6a256;margin:17px 0}.sheet{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 10px}.result{background:var(--soft);color:var(--green);padding:16px;border-radius:8px;margin:15px 0}.row{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:0 12px}.row:last-child{border:0}.row strong{color:var(--green)}.msg{border-left:3px solid #49b4a0;padding:10px 17px;font-size:17px;background:#f4faf8;white-space:pre-wrap;user-select:text;margin:0 0 13px}.controls{display:flex;gap:12px;align-items:center;margin-top:12px}.controls small{font-size:13px}summary{cursor:pointer;color:var(--green);font-weight:600;padding:10px 0}details{border-bottom:1px solid var(--line);padding:4px 0}details:last-child{border:none}.money{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.5}.green{color:var(--green)}footer{padding:0 0 38px}footer a{margin-right:12px;display:inline-block}ol{padding-left:22px}li{margin:5px 0}
+@media(max-width:620px){.grid,.row{grid-template-columns:1fr}.grid{gap:10px}.sheet{padding:15px}nav{gap:8px 18px}.msg{font-size:16px}h2{font-size:21px}.row{gap:4px}section{margin:22px 0}header{padding:22px 0}}@media print{body{background:white;font-size:11pt}header{background:white;color:var(--ink);padding:8px 0}header p,header .brand{color:#173449}nav,button,.controls{display:none}.sheet,.row,.result,details{break-inside:avoid}section{margin:15px auto}a{color:inherit}details>*{display:block}}
+</style></head>
+<body><header><div><div class="brand">TEAM LAB　/　演示项目</div><h1>更换工具，能省多少时间？</h1><p>先确认需求和使用许可，再用同一项工作对比效果。</p></div></header><main><nav><a href="#fit">判断需求</a><a href="#talk">沟通示例</a><a href="#test">任务评测</a><a href="#cost">成本测算</a><a href="#week">试用计划</a></nav>
+<section id="fit"><h2><b>01</b>确认需求与边界</h2>
+<div class="grid"><label>对方主要想解决什么<select id="need"><option value="dev">开发人员自己写代码、补测试</option><option value="biz">产品、运营、文档或内容处理</option><option value="api">自己产品接 API 或买算力</option><option value="team">多人统一采购、权限和离职回收</option></select></label>
+<label>当前能确认的交付条件<select id="gate"><option value="unknown">使用范围待核实</option><option value="local">只能用客户已有且获准的工具</option><option value="approved">已确认主体、地区、授权和 IT 准入</option><option value="stop">服务不适用或明确拒绝</option></select></label></div>
+<div class="result" aria-live="polite"><h3 id="verdict"></h3><span id="action"></span></div>
+<p class="warn">评估前请确认使用范围、数据处理方式和预算。涉及未获批准的数据或服务时，暂停测试。</p></section>
+<section id="talk"><h2><b>02</b>经许可后模拟讨论</h2>
+<p>先通过企业允许的合作入口、活动报名或共同朋友转介获得联系许可。只使用你查证过的产品细节。没有公开证据时选“业务待核”。</p>
+<div class="sheet"><div class="grid">
+<label>已确认的业务<select id="sector"><option value="unknown">业务待核</option><option value="rag">知识库、智能体项目交付</option><option value="software">SaaS 或开发者工具</option><option value="media">数字人、语音或视频处理</option><option value="industry">工业视觉与设备接入</option><option value="education">教育软件或 AI 课件</option><option value="secure">金融、医疗或法律软件</option></select></label>
+<label>对话对象<select id="person"><option value="dev">研发负责人</option><option value="boss">创始人或老板</option><option value="buyer">采购或 IT</option><option value="friend">帮忙引荐的人</option></select></label>
+<label>对方的上一句<select id="reply"><option value="start">首次讨论</option><option value="have">已经有固定工具了</option><option value="quote">先报个价</option><option value="secure">源码和数据怎么保护？</option><option value="risk">你能保证一直用吗？</option><option value="teams">能不能开十个人用？</option><option value="review">试完了，想看结果</option><option value="stop">暂时不需要</option></select></label>
+<label>是否已获沟通许可<select id="permission"><option value="yes">已经同意，或对方主动咨询</option><option value="no" selected>还没有，只找到公开资料</option></select></label></div>
+<div class="controls"><h3 id="msgtitle">建议回复</h3></div><div class="msg" id="text" aria-live="polite"></div><div class="controls"><button id="copy" type="button">复制这句话</button><small id="hint" role="status">只复制文字，不会自动发送。</small></div></div>
+<p class="muted" id="follow"></p>
+</section>
+<section id="test"><h2><b>03</b>一次只验证一个任务</h2>
+<p>先让客户指定一名高频使用者。用对方已获准使用的工具做基准，拿同一个公开样例、同一套验收条件比较。记录失败情况和人工返工，避免只挑顺利的一次。</p>
+<div class="row"><strong>知识库团队</strong><span>给一份公开手册，做 5 条检索测试。记录误答、漏答和人工补改时间。</span></div>
+<div class="row"><strong>跨境或 SaaS 开发</strong><span>用三份虚构的报价表做字段映射，测试缺值、重复行、币种变化。比较通过率和总耗时。</span></div>
+<div class="row"><strong>工业与多媒体</strong><span>模拟设备断连或素材格式错误，验证脚本能否正确报错、记录、恢复。禁止接入生产系统。</span></div>
+<div class="row"><strong>内容与办公</strong><span>用一份公开说明书写两种长度的产品介绍。记录事实错误、漏项、编辑分钟数和是否达到发布要求。</span></div>
+<div class="warn">只用公开、虚构或获授权样例。不要向第三方提交客户源码、密钥、个人资料或业务文件。先确认安装来源、权限、数据流向和退出办法，再决定是否测试。</div></section>
+<section id="cost"><h2><b>04</b>让客户用自己的数字算一遍</h2>
+<p>下方是可修改的示例。工时价值不等于已节省的现金，质量和准入条件需分别验证。</p>
+<div class="sheet"><div class="grid">
+<label>实际使用人数<input type="number" min="1" step="1" value="3" id="users"></label>
+<label>每人每月重复次数<input type="number" min="0" step="1" value="20" id="freq"></label>
+<label>现有做法每次耗时（分钟）<input type="number" min="0" value="35" id="before"></label>
+<label>新做法含返工（分钟）<input type="number" min="0" value="25" id="after"></label>
+<label>内部每人每小时成本（元）<input type="number" min="0" value="120" id="rate"></label>
+<label>每人每月新增成本（元）<input type="number" min="0" value="80" id="price"></label>
+<label>当月培训、实施等额外成本（元）<input type="number" min="0" value="160" id="extra"></label>
+<label>质量是否达标<select id="quality"><option value="unknown">还没测完</option><option value="ok">达到约定标准</option><option value="bad">未达到约定标准</option></select></label>
+</div><div class="result" aria-live="polite"><small>预计每月净工时价值</small><div id="cash" class="money"></div><div id="hours"></div><div id="advice"></div></div>
+<p class="muted">节约工时按人数 × 月次数 × 单次节省分钟 ÷ 60 计算。净工时价值按节约工时 × 小时成本，减去全部新增成本计算。如果替换旧工具，新增成本只填净增加的金额。</p></div>
+</section>
+<section id="week"><h2><b>05</b>一周试用计划</h2>
+<div class="row"><strong>第 1 天</strong><span>与自愿参与的小组确定演示任务、质量标准和退出条件。</span></div>
+<div class="row"><strong>第 2 至 5 天</strong><span>用相同的合成资料，记录每次操作的计时、失败次数和人工修订时间。</span></div>
+<div class="row"><strong>第 6 至 7 天</strong><span>比较中位用时与合格率，再结合新增支出评估是否值得继续。</span></div></section></main>
+<footer>虚构案例 · 页面只在本地计算，不会发送消息或保存输入。</footer>
+<script>
+const $=id=>document.getElementById(id),val=id=>$(id).value,put=(id,t)=>$(id).textContent=t;
+function conversation(){
+ const stopped=val('gate')==='stop'||val('reply')==='stop', permitted=val('permission')==='yes'&&!stopped;
+ const ready=val('gate')==='approved';
+ const focus={dev:'测试用例',biz:'文档校对',api:'接口验证',team:'团队管理'}[val('need')];
+ const topic={unknown:'重复操作',rag:'资料检索',software:'回归测试',media:'素材处理',industry:'设备联调',education:'课程准备',secure:'权限检查'}[val('sector')];
+ const goal={dev:'希望减少哪些返工？',boss:'期望看到什么结果？',buyer:'需要满足哪些采购要求？',friend:'能否请有意愿参与的同事主动报名？'}[val('person')];
+ put('verdict',stopped?'停止推进':ready?'确定试用范围':'先核对准入条件');
+ put('action',stopped?'尊重参与者选择。':ready?'为'+focus+'设计一项可重复、可衡量的任务。':'只用获准的工具及示例数据。');
+ const messages={start:'针对'+topic+'，'+goal,have:'能否用当前流程作为对照，记录一次实际用时？',quote:'可以先核对使用人数、服务周期和实施范围吗？',secure:'只使用虚构材料，开始前将核对数据处理权限。',risk:'先把试用边界和中止条件写下来，再决定是否继续。',teams:'有多少成员日常使用，又有多少只需要查看结果？',review:'请看用时和返工次数的对比。下一轮最想验证哪一项？'};
+ put('msgtitle',permitted?'演练示例':'当前状态');
+ put('text',permitted?messages[val('reply')]:stopped?'已停止，不再联系。':'尚未获得许可，不联系对方。');
+ $('copy').hidden=!permitted; $('copy').style.display=permitted?'block':'none';
+ put('hint',permitted?'仅复制草稿。':'');
+ put('follow',permitted?'仅供讨论，请按实际情况改写。':'');
+}
+function costing(){
+let ids=['users','freq','before','after','rate','price','extra'],nums=ids.map(id=>Number(val(id))),[u,f,b,a,h,p,e]=nums;
+if(ids.some((id,i)=>val(id)===''||!Number.isFinite(nums[i])||nums[i]<0)||u<1||!Number.isInteger(u)||!Number.isInteger(f)){put('cash','请检查输入');put('hours','人数必须为正整数，次数为非负整数，其余请输入非负数。');put('advice','');return}
+let hours=u*f*(b-a)/60,cost=u*p+e,net=h*hours-cost,m=x=>x.toLocaleString('zh-CN',{style:'currency',currency:'CNY',maximumFractionDigits:2});
+put('cash',m(net));put('hours','每月节约 '+hours.toFixed(1)+' 小时，新增成本 '+m(cost)+(u*f*h>0?'。每次至少要省 '+(Math.ceil(cost*600/(u*f*h))/10).toFixed(1)+' 分钟才够覆盖成本。':'。'));
+let advice=val('quality')==='bad'?'质量未达标，不扩大。':val('quality')==='unknown'?'先补齐质量结果，再判断。':net<=0?'暂时不增加订阅，缩小范围或改换任务。':'测算为正，可与决策人核实节省的时间能否真正转化为产出。';
+if(val('gate')==='stop'||val('reply')==='stop'||val('need')==='api')advice='当前不推进订阅。';else if(val('gate')!=='approved')advice+=' 这项测算不能替代服务准入核验。';put('advice',advice)}
+function update(){conversation();costing()}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('text').textContent);put('hint','已复制。请核实内容后自行发送。')}catch(e){let r=document.createRange();r.selectNodeContents($('text'));getSelection().removeAllRanges();getSelection().addRange(r);put('hint','已选中文字，请用系统复制。')}});update()
+</script></body></html>
