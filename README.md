@@ -4,7 +4,7 @@ I build local tools for people who sell products across borders, and 3D models t
 
 我做过从商品目录到英文报价的外贸工具，也喜欢把任务调度、电池制造和全球数据做成可以动手探索的界面。
 
-[**项目索引 · Project index**](https://wenjun-uni.github.io/wenjun-uni/)　 /　 [**在线演示 · Live demos**](https://wenjun-uni.github.io/wenjun-uni/?show=demo)　 /　 [**本地版 · Offline**](https://github.com/wenjun-uni/wenjun-uni/releases/tag/v2026.12.31)
+[**项目索引 · Project index**](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/)　 /　 [**在线演示 · Live demos**](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/?show=demo)　 /　 [**本地版 · Offline**](https://github.com/wenjun-uni/wenjun-uni/releases/tag/v2026.12.31)
 
 | Selected work | Try it · 可以体验什么 |
 |:--|:--|
@@ -13,7 +13,7 @@ I build local tools for people who sell products across borders, and 3D models t
 | **[BuildLens](https://github.com/wenjun-uni/buildlens-research)** | Test a product idea against 650 examples with sources. [Demo ↗](https://github.com/wenjun-uni/buildlens-research/blob/main/showcase/demo.gif) |
 | **[Xunmao](https://github.com/wenjun-uni/xunmao)** | Turn export leads into English PDF quotes on macOS. [Demo ↗](https://github.com/wenjun-uni/xunmao/blob/main/showcase/demo.gif) |
 | **[CatalogLink](https://github.com/wenjun-uni/cataloglink)** | Take a CSV product list through publishing, inquiry and follow-up. [Demo ↗](https://github.com/wenjun-uni/cataloglink/blob/main/showcase/demo.gif) |
-| **[Nexus Energy](https://github.com/wenjun-uni/nexus-energy)** | Move from a factory floor to the layers inside a battery cell. [Live ↗](https://wenjun-uni.github.io/wenjun-uni/demo/nexus-energy/) |
+| **[Nexus Energy](https://github.com/wenjun-uni/nexus-energy)** | Move from a factory floor to the layers inside a battery cell. [Live ↗](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/demo/nexus-energy/) |
 
 <details>
 <summary><b>全部 34 个项目 · Browse by subject</b></summary>
