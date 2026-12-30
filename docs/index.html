@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="zh-Hans">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="referrer" content="no-referrer">
-<meta name="description" content="Wenjun’s collection of local tools for exporters, workflow experiments and interactive 3D models. 外贸工具、任务调度与三维工业演示。">
-<title>Wenjun · Projects / 作品集</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="projects.js"></script><script defer src="app.js"></script>
-</head>
-<body>
-<header><a class="brand" href="./" aria-label="Home"><svg viewBox="0 0 35 30" aria-hidden="true"><path d="M1 5l8 20L17 6l8 19 8-20" fill="none" stroke="currentColor" stroke-width="4"/></svg>Wenjun</a><div class="actions"><button id="lang">English</button><a href="https://github.com/wenjun-uni">GitHub ↗</a></div></header>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>Wenjun · AI 产品运营与海外商业运营</title>
+<meta name="description" content="Five operations case studies by Wenjun. Model evaluation, user feedback, market discovery, customer support and growth. AI 产品运营与海外商业运营。">
+<script>if(new URLSearchParams(location.search).has('show'))location.replace('projects.html'+location.search+location.hash)</script>
+<link rel="stylesheet" href="portfolio.css"><script defer src="portfolio.js"></script></head>
+<body><header><a class="brand" href="./"><svg viewBox="0 0 35 30" width="31" aria-hidden="true"><path d="M1 5l8 20L17 6l8 19 8-20" fill="none" stroke="currentColor" stroke-width="4"/></svg>Wenjun</a>
+<nav><a class="archive" href="projects.html" data-en="Project archive">项目档案</a><a href="https://github.com/wenjun-uni">GitHub</a><button id="lang" type="button">English</button></nav></header>
 <main>
-<section class="intro">
- <div><div class="kicker" id="kicker">独立开发者 · WENJUN</div><h1 id="title">项目手记</h1></div>
- <div><p id="lead">从一张询价单到一条电池产线，我把想弄懂的流程做成可以动手试的工具。</p><a id="jump" href="#index">浏览全部项目 ↓</a></div>
+<div class="intro">
+<section class="title"><p class="eyebrow" data-en="Selected work · Wenjun">WENJUN　 /　运营作品集</p>
+<h1 id="headline">AI 产品运营<br>与海外商业运营</h1>
+<p class="deck" data-en="I study where people lose trust in AI answers and how operations teams can use limited resources. Each case links to the evidence behind a decision.">AI 给出的回答，用户能放心用吗？客服每天多出几个名额，应该投在哪个市场？我用模型评测、交互原型和历史订单找答案。</p>
+<div class="downloads"><a class="primary" href="pdf/ai-product-ops.pdf" data-en="AI Product Ops · PDF">AI 产品运营 · PDF</a><a href="pdf/overseas-ops.pdf" data-en="International Ops · PDF">海外商业运营 · PDF</a></div></section>
+<aside aria-labelledby="chart-title"><div class="row topline"><span data-en="OLIST　/　BRAZIL">OLIST　 /　巴西电商</span><span data-en="May–Jun 2018">2018 年 5–6 月</span></div>
+<h2 id="chart-title" data-en="Where would you staff support?">客服名额有限，先选哪个州？</h2>
+<div class="row controls"><span data-en="Daily capacity">每日处理量</span><div id="caps" role="group" aria-labelledby="chart-title"><button data-cap="3" aria-pressed="true" data-en="3 orders">3 单</button><button data-cap="10" aria-pressed="false" data-en="10 orders">10 单</button><button data-cap="all" aria-pressed="false" data-en="No cap">不限</button></div></div>
+<div class="barrow"><span data-en="Rio de Janeiro">里约热内卢州</span><b id="rj">57 / 78</b></div><div class="track"><div id="rio" style="width:57%"></div></div>
+<div class="barrow"><span data-en="São Paulo">圣保罗州</span><b id="sp">48 / 95</b></div><div class="track"><div id="sao" style="width:48%"></div></div>
+<p class="metric" data-en="Bars count selected orders rated 1–2 stars within 30 days. Figures show low-rated orders / selected orders.">条形表示随后 30 天获 1–2 星的订单数，右侧为低分单数 / 入选单数。</p>
+<div class="bottom"><p id="result" aria-live="polite">每天 3 单时，里约州的队列多覆盖 9 笔后续低分订单。</p><a href="cases/olist/index.html" data-en="Explore the historical replay">查看历史回放</a></div></aside>
+</div>
+<section id="work"><div class="row sectionhead"><h2 data-en="Five decisions">五个运营案例</h2>
+<div id="filters" role="group" aria-label="Cases"><button data-mode="all" aria-pressed="true" data-en="All">全部</button><button data-mode="ai" aria-pressed="false" data-en="AI Product">AI 产品</button><button data-mode="ops" aria-pressed="false" data-en="International">海外商业</button></div></div>
+<div id="cases"></div>
+<noscript><a href="https://github.com/wenjun-uni/ops-portfolio">查看五个项目 · GitHub</a></noscript>
 </section>
-<section id="index" aria-labelledby="label">
-<h2 class="sr" id="label">Projects</h2>
-<div class="bar"><div id="nav" role="group" aria-label="Filter"></div><div class="search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g></svg><input id="query" type="search" aria-label="Search"></div></div>
-<div id="hint" aria-live="polite"></div>
-<div id="items"></div>
-<noscript><a href="https://github.com/wenjun-uni?tab=repositories">浏览 GitHub 仓库 / Browse GitHub repositories</a></noscript>
-</section>
-</main>
-<footer><span id="foot"></span><a id="back" href="#">回顶部 ↑</a></footer>
-</body></html>
+</main><footer><div><strong>Wenjun</strong><p data-en="Independent projects with AI assistance. Each case separates measured results from proposed work.">个人项目，使用 AI 辅助开发与分析。实测范围和待验证假设见各案例。</p></div><div class="row"><a class="demo" href="projects.html?show=demo" data-en="18 demos">18 个在线演示</a><a href="https://github.com/wenjun-uni/ops-portfolio" data-en="Portfolio source">作品集源码</a></div></footer></body></html>

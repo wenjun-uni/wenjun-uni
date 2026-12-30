@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>One Thing I Miss · SOMEDAY 增长记录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#18384d;background:#eff3f5;--edge:#d2e0e6;--blue:#205579;--gray:#4d687a;--forest:#086754}
+main,.wrap{width:min(1100px,93%);margin:auto}header{background:#132f48;color:#fdf7e9;padding:23px 0 26px}.mast,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:650;letter-spacing:.22em;color:#edc98f;font-size:12px}.badge{letter-spacing:.12em;font-size:12px;font-weight:650;color:#c6dde9}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,4.8vw,40px)/1.15 Georgia,serif;letter-spacing:-.7px;margin-top:7px}header p{color:#d3e3eb;font-size:14px;margin-top:6px}
+h2{font-size:19px;color:#15394c;font-weight:650}main{padding-bottom:50px}section,details{background:#fff;padding:19px 22px;border:1px solid var(--edge);border-radius:15px;margin-top:16px}
+.hint,small{display:block;font-size:13px;line-height:1.55;color:var(--gray);margin-top:6px}.small{font-size:14px;color:var(--gray)}
+.kpis{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:16px}
+.kpis>div{border-right:1px solid var(--edge);padding-right:15px;min-width:0}.kpis>div:last-child{border:none;padding-right:0}
+.kpis strong{display:block;font-size:31px;line-height:1.45;letter-spacing:-.8px;font-weight:650;font-variant-numeric:tabular-nums}.kpis b{font-weight:600;color:var(--blue);font-size:14px}
+progress{appearance:none;width:100%;height:7px;display:block;margin:7px auto;border:0;border-radius:20px;overflow:hidden;accent-color:var(--forest)}progress::-webkit-progress-bar{background:#dfebeb}progress::-webkit-progress-value{background:#11826b}
+.status{background:#e9f4ee;padding:12px 15px;border-radius:10px;color:#1d5b4b;font-size:14px;margin-top:17px}.amber{background:#fcf1dc;color:#824914}
+form{margin-top:12px}label{display:block;font-size:13px;font-weight:600;color:var(--blue);min-width:0}
+button,select,input{font:inherit;border-radius:8px}input:not([type=checkbox]),select{font-size:15px;font-weight:400;width:100%;color:#14354e;background:#fff;border:1px solid #adc4cf;display:block;padding:9px 8px;min-height:42px;margin-top:5px}
+input[type=checkbox]{accent-color:var(--forest);width:16px;height:16px;vertical-align:middle;margin-right:6px}
+button{cursor:pointer;font-weight:550;padding:9px 15px;border:1px solid #afd0dd;color:var(--blue);background:#fff;line-height:1.4;white-space:nowrap}button:hover{background:#f0f7fa}
+button.primary{color:#fff;background:var(--blue);border-color:var(--blue)}button.primary:hover{background:#173c59}
+button:focus-visible,summary:focus-visible{outline:3px solid #d99025;outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1.4fr 1.2fr 1.35fr 2.25fr;gap:13px}
+.row.end{margin-top:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.scroll{overflow:auto;margin-top:13px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid #e0eaee}th{background:#eef4f7;font-size:13px;color:#34546a}td:first-child,th:first-child{text-align:left}
+td button{padding:4px 9px;font-size:13px;margin:0 2px}
+button.red{color:#a9421c;border-color:#e4c7ba}
+.fee{display:flex;flex-wrap:wrap;align-items:end;gap:12px;border-top:1px solid var(--edge);margin-top:13px;padding-top:12px}.fee label{flex:auto}
+summary{cursor:pointer;font-size:16px;font-weight:600}.muted{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.muted select{width:auto;margin:0;font-size:14px}
+footer{margin:20px 0 0;color:var(--gray);font-size:13px}.empty{font-size:14px;text-align:center;color:var(--gray);padding:16px 0}
+#toast{z-index:2;background:#143750;color:white;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:11px 19px;max-width:96%;width:max-content;border-radius:9px}#toast:empty{display:none}
+[hidden]{display:none!important}@media(max-width:850px){.kpis,.fields{grid-template-columns:1fr 1fr}.fields label:last-child{grid-column:1/-1}.kpis>div:nth-child(2){border:none}}
+@media(max-width:600px){section,details{padding:16px 13px;border-radius:12px}header{padding:17px 0 20px}.kpis>div{padding-right:7px}.kpis strong{font-size:25px}.badge,.brand{font-size:11px}.kpis,.fields{gap:12px}.fee label{width:100%}button{font-size:14px}th,td{padding:9px 7px}.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;background:#f4f8f9}.muted select{max-width:45%}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="mast"><div class="brand">✳　S O M E D A Y</div><div class="badge">增长实验　 /　 匿名统计</div></div><h1>One Thing I Miss</h1><p>海外留学生雪花壁纸 · 一人只记一次，保存并打开 PNG 才算激活。</p></div></header>
+<main><p id="preview" class="status amber" hidden>在线预览仅用虚构记录。关闭或刷新后清空。<a href="tracker.html" download="tracker.html">下载空白记录页</a>，在自己的设备上离线使用。</p>
+<section aria-label="目标进度"><div class="kpis">
+<div><b id="target">首批目标</b><strong id="done"></strong><progress id="progress" value="0" max="10" aria-label="激活进度"></progress><small id="evidence"></small></div>
+<div><b>回应 → 启动</b><strong id="start"></strong><small id="started"></small></div>
+<div><b>启动 → 激活</b><strong id="rate"></strong><small id="unclear"></small></div>
+<div><b>人均激活用时</b><strong id="cost"></strong><small id="hours"></small></div>
+</div><div id="insight" class="status"></div></section>
+<section id="entry"><div class="row"><h2 id="formTitle">记录一位参与者</h2><span id="mode" class="small">先征得匿名统计许可</span></div>
+<p class="hint">只记有效回应。首次分配编号，复访请点下方“更新”。不记姓名、账号、短语、私信、图片或录音。</p>
+<form id="add" autocomplete="off"><div class="fields">
+<label>匿名编号<input id="code" required maxlength="5" pattern="[Gg][0-9]{3,4}" title="请输入 G 和三至四位数字，例如 G005"></label>
+<label>首次来源<select id="source" required></select></label>
+<label>首版文案<select id="copy" required></select></label>
+<label>首版语言<select id="lang" required></select></label>
+<label>截至当前的进度<select id="stage" required></select></label></div>
+<div class="row end"><label><input id="consent" type="checkbox" required>已获本人同意作匿名统计</label><div class="actions"><button id="cancel" type="button" hidden>取消</button><button class="primary" id="submit">新增记录</button></div></div></form>
+<p class="hint">在第二栏输入短语才算启动。仅点击保存、未确认文件可打开时选“启动 · 保存未知”。新人主动说明由朋友介绍，才归入“朋友转介绍”。</p>
+</section>
+<section><div class="row"><h2>来源与时间投入</h2><span id="referral" class="small"></span></div><p class="hint">小屏幕可横向滑动查看全部统计。</p><div class="scroll" id="channels"></div>
+<form class="fee" id="time"><label>投入渠道<select id="where" required></select></label><label>累计投入分钟<input id="minutes" type="number" required min="0" max="1000000" step="1" placeholder="留空表示未记录"></label><button class="primary">保存累计值</button><button type="button" id="cleartime">清除工时</button></form>
+<p class="hint">逐渠道填写从开始至今的累计分钟，包括写稿、沟通和跟进。重复保存直接替换，明知未投入才填 0。没带来回应的渠道也要记时间。横线表示数据不全或分母为零。</p>
+</section>
+<section><div class="row"><h2>参与者记录</h2><div class="small" id="count"></div></div>
+<div class="muted"><select id="filter" aria-label="按来源筛选"></select><select id="angle" aria-label="按文案筛选"></select><select id="language" aria-label="按语言筛选"></select></div>
+<div id="people" class="scroll"></div><p class="hint">筛选只影响这张名单。跨渠道同一人沿用首次来源。若重复分配过编号，先在较早记录里更新结果，再删除重复记录。</p></section>
+<details><summary>备份、恢复与汇总</summary><p class="hint">备份含个人编号，仅在自己的设备使用。导入会替换本页数据，先备份。匿名汇总仅含统计结果，未获得公开许可前不要上传或发布。</p>
+<div class="actions" style="margin-top:13px"><button id="report" class="primary">导出匿名汇总</button><button id="backup">备份 JSON</button><button id="restore">载入备份</button><input type="file" id="input" hidden accept=".json,application/json"><button id="clear" class="red">清空本机记录</button></div>
+</details>
+<footer><p id="saved"></p><p>仅计本项目自愿回应的参与者，无法推算网站流量。撤回许可时删除对应记录并清理旧备份。</p></footer>
+</main><div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),key='someday.publicTracker.v1';
+const src=['个人邀请','校园社群','社交平台','朋友转介绍','其他或不明'],angles=['A 情绪','B 成品','其他或未知'],langs=['中文','English','其他或未知'],stages=['仅回应 · 未确认启动','启动 · 保存未知','启动 · 明确未保存','激活 · 观察到成功','激活 · 本人自述'];
+function options(id,list,title){if(title)$(id).add(new Option(title,''));list.forEach((s,i)=>$(id).add(new Option(s,String(i))))}
+options('source',src,'请选择');options('copy',angles,'请选择');options('lang',langs,'请选择');options('stage',stages);options('where',src);options('filter',src,'全部来源');options('angle',angles,'全部文案');options('language',langs,'全部语言');
+const blank=()=>({version:'growth1',rows:[],time:src.map(()=>null),seq:0});
+let state=blank(),edit='',persistent=true,lock=false,notice;
+function msg(v){$('toast').textContent=v;clearTimeout(notice);notice=setTimeout(()=>$('toast').textContent='',3000)}
+function canonical(s){const n=Number(s.slice(1));return n?'G'+String(n).padStart(3,'0'):''}
+const integer=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
+function parse(text){
+ const r=JSON.parse(text);let codes=new Set();const ok=(test)=>{if(!test)throw Error('无效备份')};
+ ok(r.version==='growth1'&&Array.isArray(r.rows)&&r.rows.length<=9999&&Array.isArray(r.time)&&r.time.length===src.length&&integer(r.seq,10000));ok(r.time.every(v=>v===null||integer(v,1000001)));
+ let rows=r.rows.map(({id,source,copy,lang,stage})=>{ok(/^G\d{3,4}$/.test(id)&&canonical(id)===id&&Number(id.slice(1))<=r.seq&&!codes.has(id));codes.add(id);ok(integer(source,src.length)&&integer(copy,angles.length)&&integer(lang,langs.length)&&integer(stage,stages.length));return {id,source,copy,lang,stage}});
+ return {version:r.version,rows,time:r.time,seq:r.seq}
+}
+const hosted=location.protocol!=='file:';
+try{if(hosted)throw Error();const prev=localStorage.getItem(key);if(prev)state=parse(prev);else localStorage.setItem(key,JSON.stringify(state))}
+catch{persistent=false;lock=true}
+function info(){$('saved').textContent=hosted?'在线预览为临时模式，不读写浏览器存储。':persistent?'记录保存在当前浏览器本地，不会上传。更换浏览器或移动本文件前请先备份。':'此环境无法安全保存数据。离开前请先备份 JSON。'}
+function persist(v){if(!lock)try{localStorage.setItem(key,JSON.stringify(state));persistent=true}catch{persistent=false}
+ info();msg(hosted?v+' · 此页为临时演示':persistent?v:v+' · 请备份后再关闭');draw()}
+function stats(rows){
+ let each=i=>rows.filter(r=>r.stage===i).length,n=rows.length,started=n-each(0),observed=each(3),reported=each(4);
+ return {n,started,observed,reported,ok:observed+reported,unknown:each(1),fail:each(2)}
+}
+function ratio(a,b){return b?(100*a/b).toFixed(1)+'%':'—'}
+function cost(min,ok){return min!==null&&ok?(min/ok).toFixed(1)+' 分':'—'}
+const head=['首次来源','回应','启动','观察','自述','激活','保存未知','未保存','激活 / 启动','分钟','分 / 激活'];
+function counts(){
+ let t=stats(state.rows),complete=state.time.some(v=>v!==null),time=state.time.reduce((a,b)=>a+(b??0),0);
+ let channels=src.map((label,i)=>{
+ let s=stats(state.rows.filter(r=>r.source===i)),m=state.time[i];if(s.n&&m===null)complete=false;
+ return [label,s.n,s.started,s.observed,s.reported,s.ok,s.unknown,s.fail,ratio(s.ok,s.started),m??'—',cost(m,s.ok)]
+ });
+ return {t,time,complete,channels}
+}
+function table(node,cols,lines){node.replaceChildren();const f=document.createElement('table');node.append(f);
+ [cols,...lines].forEach((line,idx)=>{const tr=f.insertRow();line.forEach(v=>{const cell=document.createElement(idx?'td':'th');cell.append(v);tr.append(cell)})})}
+function draw(){
+ const {t,time,complete,channels}=counts();let target=t.ok>=10?100:10;
+ $('target').textContent=target===10?'首批激活目标':'累计激活目标';$('done').textContent=t.ok+' / '+target;$('progress').max=target;$('progress').value=Math.min(t.ok,target);
+ $('evidence').textContent='观察 '+t.observed+' 人 · 自述 '+t.reported+' 人';$('start').textContent=ratio(t.started,t.n);$('started').textContent=t.n+' 人回应 · '+t.started+' 人启动';$('rate').textContent=ratio(t.ok,t.started);$('unclear').textContent='保存未知 '+t.unknown+' · 未保存 '+t.fail;
+ $('cost').textContent=cost(complete?time:null,t.ok);$('hours').textContent=complete?'合计 '+time+' 分钟':state.time.some(v=>v!==null)?'已记 '+time+' 分钟 · 尚未记全':'尚未记录工时';
+ const ref=channels[3];$('referral').textContent='朋友转介绍 '+ref[1]+' 人 · 激活 '+ref[5]+' 人';
+ $('insight').textContent=t.n===0?'还没有用户记录。先邀请 5 位符合条件的同学，技术彩排不计入。':t.fail>=2?'已有至少 2 人明确未保存，先核对是否卡在同一步。':t.ok>=100?'累计目标已达。复查编号和保存证据，分别报告观察与自述。':t.ok>=10?'首批目标已达。先核对来源和证据，再决定是否扩大。':t.unknown?'有保存结果未确认的参与者。经同意后可询问一次文件是否打开，不要求截图。':'先检查首批学生能否独立完成。每批只换一个变量。';
+ $('insight').classList.toggle('amber',t.fail>=2);
+ table($('channels'),head,channels);
+ let items=state.rows.filter(r=>[['filter','source'],['angle','copy'],['language','lang']].every(([a,b])=>$(a).value===''||r[b]===Number($(a).value))).reverse(),s=stats(items);
+ $('count').textContent='已选 '+s.n+' / '+t.n+' 人 · 启动 '+s.started+' · 激活 '+s.ok+'（'+ratio(s.ok,s.started)+'）';
+ if(!items.length){$('people').classList.add('empty');$('people').textContent=t.n?'筛选范围暂无记录':'尚未录入参与者';return}
+ $('people').classList.remove('empty');table($('people'),['编号','首次来源','文案','语言','进度','操作'],items.map(r=>{
+ const d=document.createElement('div');for(const [label,action] of [['更新',()=>modify(r)],['删除',()=>remove(r)]]){const b=document.createElement('button');b.textContent=label;b.onclick=action;if(label==='删除')b.className='red';d.append(b)}
+ return [r.id,src[r.source],angles[r.copy],langs[r.lang],stages[r.stage],d]}))
+}
+function reset(){edit='';$('add').reset();$('code').value=state.seq<9999?'G'+String(state.seq+1).padStart(3,'0'):'';for(const k of ['code','source','lang','copy'])$(k).disabled=false;$('cancel').hidden=true;$('submit').textContent='新增记录';$('formTitle').textContent='记录一位参与者';$('mode').textContent='先征得匿名统计许可'}
+function modify(r){reset();edit=r.id;$('code').value=edit;$('code').disabled=true;for(const k of ['source','copy','lang','stage']){$(k).value=String(r[k]);$(k).disabled=k!=='stage'}$('consent').checked=true;$('mode').textContent='保留首次来源、文案和语言';$('cancel').hidden=false;$('formTitle').textContent='更新 '+edit;$('submit').textContent='更新进度';$('entry').scrollIntoView({block:'start'})}
+$('cancel').onclick=reset;
+function remove(r){if(confirm('删除 '+r.id+' 的本机记录？如有旧备份请另行清理。')){state.rows=state.rows.filter(x=>x.id!==r.id);if(edit===r.id)reset();persist('已删除')}}
+$('add').onsubmit=e=>{
+ e.preventDefault();let id=canonical($('code').value),existing=state.rows.find(r=>r.id===id);
+ if(!id||!/^G\d{3,4}$/.test(id))return msg('请使用 G001 至 G9999 这样的编号');
+ if(!edit&&existing)return msg('编号已存在。请在下方找到 '+id+' 并点更新。');
+ if(edit&&(!existing||existing.id!==edit))return msg('请重新选择记录');
+ const r={id};for(const k of ['source','copy','lang','stage'])r[k]=Number($(k).value);
+ if(edit)existing.stage=r.stage;
+ else{state.rows.push(r);state.seq=Math.max(state.seq,Number(id.slice(1)))}
+ const answer=edit?'已更新 '+id:'已新增 '+id;reset();persist(answer)
+};
+function timeForm(){$('minutes').value=state.time[Number($('where').value)]??''}
+$('where').onchange=timeForm;
+$('time').onsubmit=e=>{e.preventDefault();state.time[Number($('where').value)]=Number($('minutes').value);persist('已更新累计分钟')};
+$('cleartime').onclick=()=>{if(confirm('清除此渠道工时？')){state.time[Number($('where').value)]=null;timeForm();persist('已清除此渠道工时')}};
+for(const k of ['filter','angle','language'])$(k).onchange=draw;
+function download(text,name,mime){const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'})),a=document.createElement('a');a.download='SOMEDAY-'+name;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+$('backup').onclick=()=>download(JSON.stringify(state,null,2),'本机备份.json','application/json');
+$('report').onclick=()=>{
+ const {t,time,complete,channels}=counts();let lines=['# One Thing I Miss · 匿名汇总','','生成日期 '+new Date().toLocaleDateString()+'。包含全部自愿反馈，仅统计已同意的回应者。不能直接公开或推算全站表现。','',
+ '回应 '+t.n+' 人，启动 '+t.started+' 人，启动率 '+ratio(t.started,t.n)+'。确认保存 '+t.ok+' 人，观察 '+t.observed+' 人，自述 '+t.reported+' 人。激活 / 启动为 '+ratio(t.ok,t.started)+'。启动后保存未知 '+t.unknown+' 人，明确未保存 '+t.fail+' 人。','',
+ (complete?'累计 '+time+' 分钟，每位激活用户用时 '+cost(time,t.ok):'工时不全，暂不报时间成本')+'。目标为首批 10 人、累计 100 人。','',
+ '| '+head.join(' | ')+' |','|'+head.map(()=>'---').join('|')+'|',...channels.map(v=>'| '+v.join(' | ')+' |'),'','## 按首次文案和语言拆分','',
+ '| 首次来源 | 文案 | 语言 | 回应 | 启动 | 观察 | 自述 | 激活 |','|---|---|---|---|---|---|---|---|'];
+ src.forEach((n,i)=>angles.forEach((a,j)=>langs.forEach((l,k)=>{const q=stats(state.rows.filter(x=>x.source===i&&x.copy===j&&x.lang===k));if(q.n)lines.push('| '+[n,a,l,q.n,q.started,q.observed,q.reported,q.ok].join(' | ')+' |')})));
+ lines.push('','同一编号仅计一次，来源按首次接触。启动指填入短语。激活指保存并能打开 PNG。观察和自述分列。横线表示数据不全或分母为零。');
+ download(lines.join('\n'),'匿名汇总.md','text/markdown')
+};
+$('restore').onclick=()=>$('input').click();
+$('input').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>4000000)throw Error();let data=parse(await f.text());if(confirm('载入 '+data.rows.length+' 条记录并覆盖当前全部数据？')){state=data;reset();timeForm();persist('已载入')}}catch{msg('备份无效或编号重复，原数据未改动。')}};
+$('clear').onclick=()=>{if(confirm('清空此设备上的全部参与者记录和工时？无法撤销。')){state=blank();reset();timeForm();persist('已清空本机记录')}};
+$('preview').hidden=!hosted;info();reset();timeForm();draw();
+</script>
+</body></html>

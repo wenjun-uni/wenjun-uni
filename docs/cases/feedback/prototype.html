@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Council · Wenjun</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e37;background:#f6f6f1;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}main{max-width:1050px;margin:auto;padding:24px 28px 50px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.5vw,45px);max-width:900px;letter-spacing:-.036em;line-height:1.25;margin:12px 0}h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}h3{font-size:17px}header,.flex,.sectionTitle,.actions,.segments,.progress,.sources{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.sectionTitle{justify-content:space-between}header{border-bottom:1px solid #d2d9d7;padding-bottom:18px}header strong{font-size:14px;letter-spacing:.08em}.mark{display:inline-flex;background:#113e40;color:#cff5d8;width:34px;height:34px;align-items:center;justify-content:center;border-radius:9px}button,a,summary{cursor:pointer}button{border:1px solid #c6d2cf;border-radius:8px;background:white;color:inherit;padding:8px 15px;font:600 14px/1.45 inherit;font-family:inherit;font-weight:600;font-size:14px;line-height:1.45}button:hover{border-color:#287267}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3879bb;outline-offset:3px}.intro{padding:36px 0 26px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.115em;font-weight:700;color:#1b645b}.intro p{max-width:850px;color:#485e65}.lab{border-radius:20px;box-shadow:0 5px 25px #0b35350a;background:white;border:1px solid #d6dedb;overflow:hidden}.controls{padding:20px 24px;background:#15393c;display:flex;gap:22px 40px;flex-wrap:wrap}.controls .label{display:block;color:#d3ebe8;font-weight:500;font-size:13px;margin-bottom:6px}.segments{display:inline-flex;background:#0b282c;border-radius:10px;padding:4px;gap:2px}.segments button{color:#d5e7e4;border:1px solid transparent;background:none}.segments button:hover{border-color:#79a599}.segments button[aria-pressed=true]{color:#103731;background:#c2f0d7}.segments button:focus-visible{outline-color:#d6edfa}.content{padding:24px}.note{color:#52676f;font-size:14px}.tag,small{font-size:12px;font-weight:650}.tag{background:#edf1f2;color:#45616c;border-radius:7px;padding:4px 9px}.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 18px}.step{border-top:4px solid #aebdc2;padding:9px 0 0}.step.good{border-color:#33826a}.step.warn{border-color:#bc5527}.step b{display:block;font-size:15px}.step small{color:#53646a}.good small{color:#1a6e53}.warn small{color:#9a401a}.callout{padding:19px 20px;background:#fff3e8;color:#673114;border-radius:12px;border:1px solid #f3d9bf}.callout p{font-size:15px;margin-top:5px}.primary{margin-top:14px;color:white;background:#125b52;border-color:#125b52}.primary:hover{background:#0b423b}details{padding:14px 0 0}summary{color:#145f53;font-weight:600;font-size:15px}details p,li{margin:8px 0;font-size:15px}details div{border-left:3px solid #b9d8cd;padding-left:15px;margin:14px 0 4px}ol{padding-left:22px;margin-bottom:0}.below{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:28px 0 20px}.below section{border-top:1px solid #bfcfca;padding-top:18px}.below h2{margin:5px 0 10px}.below p,footer{font-size:14px;color:#41595f}.sources{gap:7px;margin:14px 0 11px}a{color:#125f55;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere}.sources a{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #c9d7d2;background:white;border-radius:8px;text-decoration:none;font-size:13px}.sources small{color:#4a636b;font-weight:500}.sources .open{color:#22644a}.sources a:hover{text-decoration:underline}.test{margin-top:10px}footer{border-top:1px solid #d4dcda;padding-top:16px}footer p+p{margin-top:6px}strong{font-weight:680}
+@media(max-width:680px){main{padding:15px 16px 32px}.intro{padding:25px 0 20px}.controls,.content{padding:16px}.controls{gap:14px}.controls>div,.segments{width:100%}.segments button{flex:1;padding:8px 5px;font-size:13px}.below{grid-template-columns:1fr;gap:20px}.progress{gap:8px}.step b{font-size:13px}.step small{font-size:12px}.step{line-height:1.45}.callout{padding:15px}.flex{gap:7px}.sectionTitle{gap:6px}header strong{font-size:12px}.mark{width:28px;height:28px}header button{padding:6px 10px}}
+.quiet .intro,.quiet .controls,.quiet .below,.quiet footer,.quiet .starttest{display:none}.quiet .lab{margin-top:32px}.starttest{margin:16px 0 28px;color:#284f52;font-size:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.starttest button{color:#113e40;font-weight:700}.quiet header{margin-bottom:18px}.quiet .exit{font-size:13px;color:#536c6c}.exit{margin-top:24px} .controls{align-items:center}
+.back{font-size:14px;text-decoration:none}.quiet .back{display:none}</style></head>
+<body><main id="page"></main>
+<script>
+let quiet=false;
+let en=/[?&]lang=en\b/i.test(location.search),proposal=true,partial=true,opened=false;
+const t=(zh,english)=>en?english:zh;
+const github='https://github.com/karpathy/llm-council';
+const link=(path,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+github+path+'">'+label+' ↗</a>';
+function control(name,label,value,a,b){
+ return '<div><span class="label" id="'+name+'">'+label+'</span><div class="segments" role="group" aria-labelledby="'+name+'">'+[a,b].map((v,i)=>'<button id="'+name+i+'" data-key="'+name+'" data-value="'+i+'" aria-pressed="'+(Boolean(i)===value)+'">'+v+'</button>').join('')+'</div></div>'
+}
+function stage(n,label,status,cls){return '<div class="step '+cls+'"><b>0'+n+' · '+label+'</b><small>'+status+'</small></div>'}
+function render(focus){
+ document.documentElement.lang=en?'en':'zh-CN';
+ const title=t('LLM Council 用户为何在最后一步卡住？','Why do users get stuck at the last step of LLM Council?');
+ document.body.classList.toggle('quiet',quiet);
+ document.title=(quiet?t('试用情境','Usability scenario'):title)+' · Wenjun';
+ const current=t('当前提示的简化模拟','Simplified current flow'), proposed=t('建议方案','Proposed design');
+ const result=t('查看已有回答与互评','View answers and rankings'),check=t('查看检查清单','View checklist');
+ const issues=[27,54,62,64,83,95,113,156].map(n=>{
+ const closed=n===27||n===95;
+ return '<a href="'+github+'/issues/'+n+'" target="_blank" rel="noopener noreferrer">#'+n+' <small class="'+(closed?'':'open')+'">'+(closed?t('已关闭','Closed'):t('开放','Open'))+'</small></a>'}).join('');
+ const headline=partial?t('最终汇总失败','Final synthesis failed'):t('没有可用的回答','No answers available');
+ const desc=partial?t('前两步已完成。你仍可查看两份独立回答和互评。它们可能存在分歧，尚未形成统一结论。','Two answers and their rankings are still available. They may disagree. No combined answer was produced.'):t('没有可供汇总的内容。先检查模型和服务状态，确认可用后再自行决定是否重新提问。','There is nothing to combine. Check model availability and service status before deciding whether to ask again.');
+ const answers='<div><p><strong>'+t('回答 A','Answer A')+'</strong>　'+t('优先处理尚未首次回复的有效询盘，避免买家等待。','Prioritize qualified inquiries that have yet to receive a first response.')+'</p><p><strong>'+t('回答 B','Answer B')+'</strong>　'+t('先处理已报价且今天到期的跟进任务，降低错过约定的风险。','Start with quoted leads due for follow-up today to avoid missing commitments.')+'</p><p><strong>'+t('互评摘要','Ranking summary')+'</strong>　'+t('评审 1 选 A，评审 2 选 B。排序有分歧。','Reviewer 1 chose A. Reviewer 2 chose B. Their rankings differ.')+'</p></div>';
+ const checks='<ol><li>'+t('查看服务状态页，确认是否有中断或限流提示。','Check the service status page for incidents or rate limits.')+'</li><li>'+t('在原应用中确认所选模型仍可用，查看是否有请求失败提示。','Check model availability and request errors in the original app.')+'</li><li>'+t('若需要反馈，记录失败步骤和时间，隐去提问内容与账户信息。','If reporting a problem, note the failed step and time. Omit prompts and account details.')+'</li></ol>';
+ const detail=partial||proposal?'<details id="panel" '+(opened?'open':'')+'><summary id="summary">'+(partial?t('阶段记录 · 两份回答和互评','Stage history · two answers and rankings'):t('排查步骤','Troubleshooting steps'))+'</summary>'+(partial?answers:checks)+'</details>':'';
+ const action=proposal?'<button class="primary" id="action" aria-controls="panel" aria-expanded="'+opened+'">'+(opened?t('收起内容','Collapse'):(partial?result:check))+'</button>':'';
+ document.getElementById('page').innerHTML=`
+ <header><div class="flex"><span class="mark">W</span><strong>WENJUN　/　${t('独立研究','Independent study')}</strong></div><div class="flex"><a class="back" href="index.html">${t('← 研究与证据','← Case study')}</a><button id="language"  lang="${en?'zh-CN':'en'}">${en?'中文':'English'}</button></div></header>
+ <section class="intro"><span class="eyebrow">${t('产品体验研究　/　失败提示','Product study　/　Error recovery')}</span>
+ <h1>${title}</h1><p>${t('已有界面能展示分阶段结果。我的假设是，当最终汇总失败时，说明哪些内容还在、接下来能做什么，可以减少用户的困惑。','The existing interface already displays results by stage. My hypothesis is that showing what remains available and what to do next could reduce confusion when synthesis fails.')}</p></section>
+ <section class="lab"><div class="controls">
+ ${control('version',t('界面对照','Interface'),proposal,t('改版前模拟','Before · simulation'),proposed)}
+ ${control('data',t('前两步的模拟情境','Simulated earlier stages'),partial,t('无结果','No results'),t('有结果','Results available'))}</div>
+ <div class="content"><div class="sectionTitle"><h2>${quiet?t('回答进度','Response progress'):(proposal?proposed:current)}</h2><span class="tag">${t('虚构数据 · 离线交互','Fictional data · offline')}</span></div>
+ <p class="note">${t('示例提问　今天应该优先跟进哪些买家？','Sample question　Which buyers should we follow up with first today?')}</p>
+ <div class="progress">${stage(1,t('独立回答','Answers'),partial?t('2 份回答','2 responses'):t('无回答','None'),partial?'good':'')}${stage(2,t('互相评审','Rankings'),partial?t('已完成','Complete'):t('无记录','None'),partial?'good':'')}${stage(3,t('汇总结论','Synthesis'),partial?t('失败','Failed'):t('无输入','No input'),'warn')}</div>
+ <div class="callout" role="status"><h3>${headline}</h3>${proposal?'<p>'+desc+'</p>':''}${action}</div>${detail}
+ </div></section>
+ <div class="starttest"><button id="hideprompt">${t('进入试用模式','Start user test')}</button><span>${t('先选好界面和情境。试用时隐藏假设、版本名称和验收标准。','Select a version and scenario first. The study view hides labels and evaluation criteria.')}</span></div>
+ ${quiet?'<button class="exit" id="endtest">'+t('结束试用','End test')+'</button>':''}
+ <div class="below"><section><span class="eyebrow">${t('证据范围','Scope')}</span><h2>${t('8 条包含汇总报错的反馈','8 matching GitHub issues')}</h2><p>${t('用于发现可能的障碍。问题成因可能不同，样本不能说明故障发生率。状态为调研时记录。','These reports help identify possible friction. Causes may differ. The sample cannot establish failure rates. Status reflects the time of review.')}</p><div class="sources">${issues}</div>
+ <p>${t('对照原项目的','See the original ')}${link('/blob/main/backend/council.py#L164-L168',t('汇总处理','synthesis handler'))}${t(' 和 ',' and ')}${link('/blob/main/frontend/src/components/ChatInterface.jsx',t('分阶段展示','stage display'))}${t('。','.')}
+ </p></section>
+ <section><span class="eyebrow">${t('待验证','Untested')}</span><h2>${t('用户能否独立找到下一步？','Can users find a next step unaided?')}</h2><p>${t('每人只看一个界面版本和一种情境，先说清楚手头有哪些结果，再选择下一步。','Each participant would see one version and one scenario, identify which results are available, then choose a next step without hints.')}</p>
+ <p class="test">${t('分别记录 30 秒内找到已有回答或说出合理检查步骤的人数。同步记录把局部回答误认成最终结论的次数。小样本只用于发现可用性问题。','For each scenario, count who finds earlier answers or names an appropriate check within 30 seconds. Also track mistaken assumptions that partial answers are final. This small study is exploratory.')}</p></section></div>
+ <footer><p>${link('#readme','LLM Council README')}${t(' 将原项目定位为不持续维护的周末实验。本页是 Wenjun 的独立概念样例，使用 AI 辅助制作，与原作者无合作关系。',' describes an unmaintained weekend experiment. Wenjun’s independent, AI-assisted concept has no affiliation with the original author.')}</p>
+ <p>${t('改版前只概括关键信息，未逐字复刻原界面。无结果是为测试设计的边界情境。此页不调用模型、不收集凭据、不发起重试。','The before view summarizes key information. The empty state is a constructed edge case. No model calls, credential collection or retries occur here.')}</p></footer>`;
+ function setStudy(on){quiet=on;opened=false;render();window.scrollTo(0,0)}
+ document.getElementById('hideprompt').onclick=()=>setStudy(true);
+ if(quiet)document.getElementById('endtest').onclick=()=>setStudy(false);
+ document.getElementById('language').onclick=()=>{en=!en;render('language')};
+ document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{const v=b.dataset.value==='1';if(b.dataset.key==='version')proposal=v;else partial=v;opened=false;render(b.id)});
+ const panel=document.getElementById('panel'),actionBtn=document.getElementById('action');
+ if(panel)panel.ontoggle=()=>{opened=panel.open;if(actionBtn){actionBtn.setAttribute('aria-expanded',String(opened));actionBtn.textContent=opened?t('收起内容','Collapse'):(partial?result:check)}};
+ if(actionBtn)actionBtn.onclick=()=>{panel.open=!panel.open};
+ if(focus)document.getElementById(focus)?.focus({preventScroll:true});
+}
+render();
+</script></body></html>

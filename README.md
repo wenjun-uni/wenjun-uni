@@ -1,22 +1,29 @@
 # Wenjun
 
-I build local tools for people who sell products across borders, and 3D models that make industrial processes easier to explore.
+**AI 产品运营 · 海外商业运营**　 /　 AI Product Operations & International Business Operations
 
-我做过从商品目录到英文报价的外贸工具，也喜欢把任务调度、电池制造和全球数据做成可以动手探索的界面。
+我研究 AI 回答在什么情况下会误导用户，也用历史订单评估人手有限时，客服应该优先跟进哪些市场。
 
-[**项目索引 · Project index**](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/)　 /　 [**在线演示 · Live demos**](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/?show=demo)　 /　 [**本地版 · Offline**](https://github.com/wenjun-uni/wenjun-uni/releases/tag/v2026.12.31)
+I turn feedback and operating data into product experiments. The work below covers model quality, recovery design, market discovery, support capacity and growth.
 
-| Selected work | Try it · 可以体验什么 |
-|:--|:--|
-| **[GENESIS](https://github.com/wenjun-uni/genesis-globe)** | Compare historical indicators and simulated futures on a 3D globe. [Demo ↗](https://github.com/wenjun-uni/genesis-globe/blob/main/showcase/demo.gif) |
-| **[AXIOM](https://github.com/wenjun-uni/axiom-local)** | Fail a branch twice, then recover from a SQLite checkpoint. [Demo ↗](https://github.com/wenjun-uni/axiom-local/blob/main/showcase/demo.gif) |
-| **[BuildLens](https://github.com/wenjun-uni/buildlens-research)** | Test a product idea against 650 examples with sources. [Demo ↗](https://github.com/wenjun-uni/buildlens-research/blob/main/showcase/demo.gif) |
-| **[Xunmao](https://github.com/wenjun-uni/xunmao)** | Turn export leads into English PDF quotes on macOS. [Demo ↗](https://github.com/wenjun-uni/xunmao/blob/main/showcase/demo.gif) |
-| **[CatalogLink](https://github.com/wenjun-uni/cataloglink)** | Take a CSV product list through publishing, inquiry and follow-up. [Demo ↗](https://github.com/wenjun-uni/cataloglink/blob/main/showcase/demo.gif) |
-| **[Nexus Energy](https://github.com/wenjun-uni/nexus-energy)** | Move from a factory floor to the layers inside a battery cell. [Live ↗](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/demo/nexus-energy/) |
+[**在线作品集**](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/) · [**English**](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/?lang=en) · [AI 产品运营 PDF](https://github.com/wenjun-uni/ops-portfolio/blob/main/pdf/ai-product-ops.pdf) · [海外商业运营 PDF](https://github.com/wenjun-uni/ops-portfolio/blob/main/pdf/overseas-ops.pdf)
+
+## 五个案例 · Selected work
+
+| 项目 | 想解决的问题与已有证据 | 体验 |
+|:---|:---|:---|
+| [**SWT Fieldbook**](https://github.com/wenjun-uni/swt-fieldbook/tree/main/operations) | 16 段虚构材料，56 份模型回答。发现格式达标后仍可能漏读冲突，暂缓上线两个候选提示。 | [AI 质量评测](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/cases/swt/) |
+| [**AI Feedback Lab**](https://github.com/wenjun-uni/ai-feedback-lab) | 从 70 条公开问题帖里识别 8 条相同报错，设计两种失败后的恢复流程。 | [交互原型](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/cases/feedback/prototype.html) |
+| [**One Stop**](https://github.com/wenjun-uni/mandarin-audio-pilot) | 根据纽约 5 家文化机构的公开资料，设计普通话导览更新试验和工时模型。 | [试听评审工具](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/cases/mandarin/) |
+| [**Olist Support Ops**](https://github.com/wenjun-uni/olist-support-ops) | 回放 2018 年历史订单。把每日名额从 3 个调到 10 个，看看优先州如何变化。 | [客服队列](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/cases/olist/) |
+| [**One Thing I Miss**](https://github.com/wenjun-uni/someday-winter-post/tree/main/operations) | 用雪花壁纸验证海外学生社群增长。保存并打开图片才计入激活，100 人是目标。 | [增长实验](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/cases/someday/) |
+
+[作品集源码与方法](https://github.com/wenjun-uni/ops-portfolio) · [项目档案](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/projects.html) · [18 个在线演示](https://wenjun-uni-projects.wenjunzeng.chatgpt.site/?show=demo)
+
+Independent, AI-assisted case studies. Historical replays and prototypes do not establish customer outcomes.
 
 <details>
-<summary><b>全部 34 个项目 · Browse by subject</b></summary>
+<summary><b>过往 34 个项目 · Browse by subject</b></summary>
 
 **本地 AI 与开发工具 · Local AI & development**
 

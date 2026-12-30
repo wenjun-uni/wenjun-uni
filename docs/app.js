@@ -9,7 +9,7 @@ function paint(){
  $('lang').textContent=tr('English','中文');$('kicker').textContent=tr('独立开发者  /  WENJUN','INDEPENDENT DEVELOPER  /  WENJUN');
  $('title').textContent=tr('项目手记','Project notes');
  $('lead').textContent=tr('从一张询价单到一条电池产线，我把想弄懂的流程做成可以动手试的工具。','I build tools to understand how things work, from quoting an export order to assembling a battery cell.');
- $('jump').textContent=tr('浏览全部 34 个项目 ↓','Browse all 34 projects ↓');$('back').textContent=tr('回顶部 ↑','Back to top ↑');
+ $('jump').textContent=tr('浏览全部 34 个项目','Browse all 34 projects');$('back').textContent=tr('回顶部','Back to top');
  $('query').placeholder=tr('搜索项目或技术','Search name or stack');
  $('foot').textContent=tr('请用示例数据体验。第三方组件和数据的许可见各项目说明。','Use sample data. See each repository for third-party credits and data terms.');
  const opts={featured:tr('精选','Selected'),demo:tr('在线演示','Live demos'),all:tr('全部','All'),...Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v[+en]]))};
@@ -23,10 +23,10 @@ function paint(){
  const grid=$('items');grid.className=gallery?'gallery':'list';grid.replaceChildren();
  for(const [i,p] of list.entries()){
   const a=el('article'),repo='https://github.com/wenjun-uni/'+p.slug,local='demo/'+p.slug+'/',num=String(i+1).padStart(2,'0'),intro=el('div'),title=el('h3');title.append(link(p.title,repo));intro.append(title);
-  if(gallery){const pic=link('',p.live?local:repo,'shot');const img=el('img');img.alt=p.title+tr(' 实际界面',' interface');img.src='images/'+p.slug+'.png';if(i>1)img.loading='lazy';pic.append(img);a.append(pic);const m=el('div','','meta');m.append(el('span',num+'  /  '+groups[p.cat][+en]),el('span',p.tags.slice(0,2).join(' · ')));a.append(m)}
+  if(gallery){const pic=link('',p.live?local:repo,'shot');const img=el('img');img.alt=p.title+tr(' 实际界面',' interface');img.src='images/'+p.slug+'.png';if(i>1)img.loading='lazy';pic.append(img);a.append(pic);const m=el('div','','meta');m.append(el('span',groups[p.cat][+en]),el('span',p.tags.slice(0,2).join(' · ')));a.append(m)}
   else{a.append(el('span',num,'num'));intro.append(el('span',p.tags.slice(0,3).join(' · '),'tags'))}
   a.append(intro,el('p',en?p.en:p.cn));
-  const links=el('div','','links');if(p.live)links.append(link(tr('在线体验 ↗','Try demo ↗'),local));else if(p.rank)links.append(link(tr('操作演示 ↗','Walkthrough ↗'),repo+'/blob/main/showcase/demo.gif'));
+  const links=el('div','','links');if(p.live)links.append(link(tr('在线体验','Try demo'),local));else if(p.rank)links.append(link(tr('操作演示','Walkthrough'),repo+'/blob/main/showcase/demo.gif'));
   links.append(link(tr('代码与说明','Code & docs'),repo+(en?'/blob/main/README.en.md':'')));a.append(links);grid.append(a)
  }
  const u=new URL(location.href);u.search='';if(show!=='featured')u.searchParams.set('show',show);if(en)u.searchParams.set('lang','en');history.replaceState(null,'',u);

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One Stop · Mandarin audio for changing exhibitions</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f35;--tone:#00544f;--soft:#526669;--muted:#d3d9d1;--paper:#fbfaf6;--sepia:#f1e4cf;--rust:#a33b23}
+body{color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;margin:0}
+header,main,footer{max-width:1180px;width:91%;margin:auto}
+header,footer,.row,.nav,.bar-title,.price,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--muted)}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:-1.2px;display:flex;align-items:center;gap:9px}.icon{display:flex;gap:3px;height:24px;align-items:center}.icon i{height:10px;width:4px;background:var(--tone)}.icon i:nth-child(2){height:23px}.icon i:nth-child(3){height:17px}.icon i:nth-child(4){height:7px}
+.small,.tag{font-size:13px;color:var(--soft)}.tag{font:600 11px/1.45 "SFMono-Regular",Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:54px 0 47px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:clamp(44px,5vw,70px);letter-spacing:-.053em;line-height:1.03;margin:18px 0}h2{font-size:clamp(29px,3.1vw,39px);line-height:1.13;letter-spacing:-.035em;margin:8px 0 12px}h3{font-size:17px;margin-bottom:7px}.intro{max-width:480px;color:#42585b;font-size:18px;line-height:1.6}.hero .tag{color:var(--rust)}
+.visual{background:#dce9e2;padding:32px 30px 21px;display:flex;justify-content:center;flex-direction:column;align-items:center}
+svg{display:block;max-width:100%;height:auto}figcaption{margin-top:20px;color:var(--tone);font-size:12px;text-align:center;font-family:ui-monospace,monospace}
+button,a.btn,input[type=file]::file-selector-button{font:inherit;font-weight:560;font-size:15px;border:1px solid var(--tone);border-radius:4px;text-decoration:none;display:inline-block;color:white;background:var(--tone);padding:11px 18px;cursor:pointer;transition:background .15s}button:hover,a.btn:hover{background:#063b38}button:disabled{opacity:.46;cursor:not-allowed}.cta{display:flex;gap:12px;margin:24px 0 11px;flex-wrap:wrap}.sec{background:transparent;color:var(--tone)}button.sec:hover{background:#e5efe8}.nav{justify-content:flex-start;gap:28px;border-bottom:1px solid #acbdb5;flex-wrap:nowrap;scroll-margin:10px}.nav button{border:none;background:none;padding:13px 0;border-radius:0;border-bottom:3px solid transparent;color:var(--soft);font-size:15px}.nav button:hover,.nav button[aria-pressed=true]{background:none;border-color:var(--tone);color:var(--tone)}
+.panel{padding:33px 0 43px}#brief,#effort,.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%}
+[hidden]{display:none!important}.copy p{margin-bottom:13px;color:var(--soft)}.copy .tag{margin:0}
+.script{border-left:3px solid var(--tone);padding:7px 0 7px 18px;margin:16px 0;font-size:20px;line-height:1.77}
+.panel p.small{margin-top:10px}.words{background:#f0eee5;padding:22px}.words .row{padding:13px 0;border-bottom:1px solid #d8d8cb;gap:5px}.words .row span[lang]{font-weight:600;font-size:17px}.words .row strong{font-size:17px;font-weight:500;color:var(--rust)}.words .row span:not([lang]){margin-left:auto;color:var(--soft);font-size:14px}.words p{margin-top:14px}
+details{margin:16px 0}summary{color:var(--tone);cursor:pointer;font-weight:600}details p{line-height:1.7;margin-top:10px}
+.controls{display:grid;gap:16px;margin-top:20px}.controls label{display:grid;grid-template-columns:1fr 76px;align-items:center;gap:2px 12px;font-size:15px}.controls input{accent-color:var(--tone);width:100%;grid-column:span 2;margin:8px 0 3px}.controls output{text-align:right;font-variant-numeric:tabular-nums;color:var(--tone);font-weight:650}
+.results{background:#e6eee7;padding:28px;align-self:center}.big{font:normal 48px/1.12 Georgia,serif;letter-spacing:-1.8px;margin:12px 0}.bars{margin:18px 0 13px}.bar-title{font-size:14px}.bar{height:12px;background:#d8e1da;margin:6px 0 14px}.bar span{display:block;height:100%;background:#69817c}.bar #newbar{background:var(--tone)}
+#interview{padding:27px 0 38px;border-top:1px solid #b7c3bd;display:flex;gap:5%;justify-content:space-between;align-items:center}.wrap{max-width:680px}
+footer{padding:18px 0 27px;border-top:1px solid var(--muted);font-size:13px;color:var(--soft)}
+input[type=file]{width:100%;font-size:14px;margin:8px 0 12px}input[type=file]::file-selector-button{padding:6px 10px;margin-right:8px;background:var(--paper);color:var(--tone)}
+label.file{display:block;border-top:1px solid var(--muted);padding:12px 0;font-weight:550}
+#review p{max-width:765px;margin-bottom:14px}.listen{background:#eef3ed;padding:20px}.listen audio{width:100%;margin-bottom:8px}select{padding:9px;border-radius:4px;border:1px solid #9baca2;background:white;color:var(--ink);font-size:15px;max-width:100%}.listen label{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:15px;padding:10px 0;border-top:1px solid #d3dfd5}.listen label span{flex:1;min-width:145px}#result{border-left:3px solid var(--tone);white-space:pre-wrap;padding:8px 15px;margin:22px 0;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #ab4c2e;outline-offset:4px}#status,#msg{color:var(--rust);margin:12px 0;font-size:14px}
+@media(max-width:790px){.hero,#brief,#effort,.grid{display:flex;flex-direction:column;gap:24px;align-items:stretch}.hero{padding:30px 0 24px}.intro{font-size:16px}.visual{padding:20px 16px 12px}figcaption{margin-top:10px}.nav{gap:12px;justify-content:space-between}.nav button{font-size:14px}.panel{padding:25px 0 30px}#interview{align-items:flex-start;flex-direction:column;gap:20px}.results{padding:20px;align-self:stretch}.listen{padding:15px}.controls{gap:10px}}
+@media(max-width:430px){.small{font-size:12px}.tag{font-size:10px;letter-spacing:.8px}.brand{font-size:21px}h1{font-size:41px}.nav button{font-size:13px}.nav{gap:5px}.words{padding:15px}.big{font-size:39px}.cta button,.cta a.btn{padding:10px 12px;font-size:14px}}
+header nav{display:flex;gap:16px}header a,footer a{color:var(--tone);text-decoration:none;font-size:14px;font-weight:600}header a:hover,footer a:hover{text-decoration:underline}@media(max-width:525px){header nav{gap:10px}header a{font-size:12px}header{gap:7px}}@media(max-width:390px){header nav{width:100%;justify-content:space-between}}</style></head>
+<body>
+<header><div class="brand"><span class="icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>One Stop</div><nav><a href="brief.html">中文简报</a><a href="brief.html#english">English brief</a><a href="https://github.com/wenjun-uni/mandarin-audio-pilot">GitHub ↗</a></nav></header>
+<main>
+<div class="hero" id="hero">
+<div><div class="tag">NYC museums &nbsp; / &nbsp; Mandarin audio</div><h1>One label changed.<br>What happens to<br>the audio?</h1>
+<p class="intro">Try a single Mandarin exhibit update. Check a place name, a number and a tricky character. Then see what the review would cost your team in minutes.</p>
+<div class="cta"><button data-go="brief">Review the script ↓</button><button class="sec" data-go="effort">Compare time</button></div><p class="small">Fictional exhibit. No account, upload or live synthesis.</p></div>
+<figure class="visual">
+<svg viewBox="0 0 500 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A fictional cream cargo ticket with a red reprint stamp, the name Chongqing and a blue ten-kilogram weight mark.">
+<defs><pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#965036" stroke-opacity=".16" stroke-width=".6"/></pattern></defs>
+<g transform="rotate(-3 250 150)"><rect x="18" y="24" width="474" height="270" fill="#aec4b8"/><rect x="12" y="16" width="474" height="270" fill="#fff1d5"/><g fill="none" stroke="#905733" stroke-width="1.1"><rect x="22" y="27" width="454" height="248"/><rect x="26" y="31" width="446" height="240"/><path d="M374 31v240M26 111h446M26 203h446M26 208h446"/></g>
+<g font-family="serif" fill="#69472d" text-anchor="middle"><text x="200" y="75" font-size="34" letter-spacing="9" lang="zh">重庆货运票</text><text x="198" y="96" font-size="11" letter-spacing="2.3">CHONGQING  •  FREIGHT</text></g>
+<path fill="url(#lines)" d="M28 113H372V202H28Z"/><path d="M71 171H338L319 189H99Z" fill="#306566"/><path d="M122 170V146H265V158H294V170M153 146V131H245V146" fill="#fff1d5" stroke="#306566" stroke-width="3"/><path d="M176 130V119H194V130M211 130V119H229V130" fill="#306566"/><path d="M142 158h121M162 138h77M54 194h241m10 0h35" stroke="#306566" stroke-width="3" stroke-dasharray="9 5"/><g text-anchor="middle" fill="#205588"><text x="423" y="80" font-size="51" font-weight="600">10</text><text x="423" y="100" font-size="14" letter-spacing="3">KG</text></g>
+<g fill="#774f2f" text-anchor="middle"><text x="421" y="147" font-size="18" lang="zh">重量</text><text x="421" y="171" font-size="11" letter-spacing="1.8">WEIGHT</text><text x="256" y="245" font-size="17" letter-spacing="2" font-family="monospace">№ 03018</text><text x="423" y="244" font-size="11" letter-spacing="1">SAMPLE</text></g>
+<g transform="rotate(-8 97 239)" stroke="#aa452e" fill="none"><rect x="46" y="217" width="107" height="43" rx="2" stroke-width="3"/><rect x="50" y="221" width="99" height="35"/><text x="102" y="247" fill="#aa452e" stroke="none" font-family="serif" font-size="23" letter-spacing="8" text-anchor="middle" lang="zh">重印</text></g></g></svg>
+<figcaption>EXHIBIT 01 &nbsp; / &nbsp; A fictional freight ticket</figcaption>
+</figure>
+</div>
+<nav class="nav" id="nav" aria-label="Study sections"><button data-go="brief" aria-pressed="true">01 &nbsp; Script</button><button data-go="review" aria-pressed="false">02 &nbsp; Blind review</button><button data-go="effort" aria-pressed="false">03 &nbsp; Staff time</button></nav>
+<section class="panel" id="brief">
+<div class="copy"><p class="tag">Label 01 &nbsp; / &nbsp; Draft</p><h2>One character, two readings.</h2><p>The same character appears three times. A reviewer should check all three in context.</p>
+<div class="script" lang="zh-CN" id="script">这批货物从重庆出发。右上角的蓝色数字是十，指的是货物的重量，单位是公斤。左下角的红色印记写着“重印”。它告诉我们，这张票后来又印过一次。</div>
+<details><summary>Read the English translation</summary><p>This shipment left Chongqing. The blue number in the upper right is ten. It gives the weight of the cargo in kilograms. The red mark at the lower left reads “reprint.” It tells us the ticket was printed a second time.</p></details>
+<button class="sec" id="copy">Copy Mandarin script</button><p class="small" role="status" id="msg"></p>
+</div>
+<div class="words"><h3>Review key</h3>
+<div class="row"><span lang="zh">重庆</span><strong>chóng</strong><span>Chongqing</span></div>
+<div class="row"><span lang="zh">重量</span><strong>zhòng</strong><span>weight</span></div>
+<div class="row"><span lang="zh">重印</span><strong>chóng</strong><span>reprint</span></div>
+<div class="row"><span lang="zh">十公斤</span><strong>10 kg</strong><span>number &amp; unit</span></div>
+<p class="small">For a blind review, prepare two recordings of the same approved text. Keep the source labels on the facilitator’s screen until the files have been assigned.</p>
+<p><button data-go="review">Set up a listening session →</button></p></div>
+</section>
+<section class="panel" id="review" hidden>
+<div id="host"><p class="tag">Facilitator setup &nbsp; / &nbsp; Private</p><h2>Bring two recordings.</h2>
+<p>Choose two authorized MP3 or WAV files on your device. This page randomizes A and B and hides provider names during review. No samples are bundled. Files stay in your browser until you reset or close this page.</p>
+<div class="grid"><label class="file">MiniMax Speech<input id="mm" type="file" accept=".wav,.mp3,audio/mpeg,audio/wav"></label><label class="file">ElevenLabs<input type="file" id="el" accept=".wav,.mp3,audio/mpeg,audio/wav"></label></div>
+<button id="assign" disabled>Randomize &amp; hide sources</button><p role="status" id="status"></p>
+<p class="small">Use preset voices, the same wording and comparable volume. Give each reviewer a fresh randomized run. Share the screen only after setup. Use the review for quality checks, not for a claim of vendor superiority.</p></div>
+<div id="session" hidden>
+<p class="tag">Reviewer &nbsp; / &nbsp; Mandarin</p><h2>Listen to both clips before scoring.</h2><p>Check the pronunciation and meaning of each item. Choose “Unsure” when you need another listener. The provider names appear after scoring.</p>
+<div class="grid" id="players"></div>
+<details id="readback"><summary>Check the Mandarin script after listening</summary><div class="script" lang="zh" id="answer"></div></details>
+<div id="sessionmsg" role="status"></div>
+<div class="cta"><button id="reveal" disabled>Finish &amp; reveal sources</button><button class="sec" id="reset">Reset this session</button></div>
+<div id="result" hidden></div><button id="save" class="sec" hidden>Download anonymous notes</button>
+</div></section>
+<section class="panel" id="effort" hidden>
+<div class="copy"><p class="tag">Editable assumptions &nbsp; / &nbsp; Staff minutes</p><h2>Would the switch save time?</h2>
+<p>Count all hands-on work from approved copy through delivery, including retakes and human review. Keep approval delays and cash expenses separate.</p>
+<div class="controls">
+<label>Stops per batch<output id="vn"></output><input id="n" type="range" min="1" max="30" step="1" value="6"></label>
+<label>Current minutes per stop<output id="vc"></output><input id="c" type="range" min="1" max="60" value="24"></label>
+<label>Trial minutes per stop<output id="vt"></output><input id="t" type="range" min="1" max="60" value="12"></label>
+<label>Trial setup, minutes per batch<output id="vf"></output><input id="f" type="range" min="0" max="120" value="40"></label>
+</div><button class="sec" id="restore" style="margin-top:18px">Restore example</button></div>
+<div class="results" aria-live="polite"><div class="tag">Scenario only &nbsp; / &nbsp; No measured savings</div><div id="saving" class="big"></div>
+<p id="pct"></p><div class="bars">
+<div class="bar-title">Current workflow<b id="baseT"></b></div><div class="bar"><span id="oldbar"></span></div>
+<div class="bar-title">Trial including setup<b id="trialT"></b></div><div class="bar"><span id="newbar"></span></div></div>
+<p id="break"></p><hr style="border:0;border-top:1px solid #c6d3c9;margin:18px 0"><p id="formula" class="small"></p><p class="small">A time advantage alone cannot justify publishing a recording with an incorrect name, number or unit.</p></div></section>
+<section id="interview"><div class="wrap"><p class="tag">Independent analysis</p><h2>When does a new voice help?</h2><p>Compare the existing workflow with MiniMax and ElevenLabs. Check why translation, reviews or sign-off could still set the pace. The scenario uses illustrative inputs only.</p></div><div><a class="btn" href="brief.html">Read the case study →</a></div></section>
+</main>
+<footer><a href="https://github.com/wenjun-uni/ops-portfolio">Wenjun · Operations portfolio ↗</a><span>No museum or vendor affiliation. Nothing is sent.</span></footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const set=(id,txt)=>$('#'+id).textContent=txt;
+all('[data-go]').forEach(b=>b.onclick=()=>{const key=b.dataset.go;all('.panel').forEach(sec=>sec.hidden=sec.id!==key);all('.nav button').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.go===key)));$('#nav').scrollIntoView({block:'start'})});
+async function copyText(text,id){
+ try{await navigator.clipboard.writeText(text);set(id,'Copied. Paste it when ready.')}
+ catch{set(id,text);const r=document.createRange();r.selectNodeContents($('#'+id));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r)}
+}
+$('#copy').onclick=()=>copyText($('#script').textContent,'msg');
+function calc(){
+ const [n,c,t,f]=['n','c','t','f'].map(k=>{let v=Number($('#'+k).value);set('v'+k,v);return v});
+ let a=n*c,b=n*t+f,d=a-b,pc=100*d/a,max=Math.max(a,b);
+ set('saving',d===0?'Same total time':Math.abs(d)+' min '+(d>0?'saved':'extra'));
+ set('pct',d===0?'No change in staff time.':Math.abs(pc).toFixed(1)+'% '+(d>0?'less':'more')+' staff time.');
+ set('baseT',a+' min');set('trialT',b+' min');
+ $('#oldbar').style.width=(100*a/max)+'%';$('#newbar').style.width=(100*b/max)+'%';
+ $('#newbar').style.background=d<0?'var(--rust)':'var(--tone)';
+ set('break',c>t?'The trial starts saving time at '+(Math.floor(f/(c-t))+1)+' '+(f<c-t?'stop.':'stops.'):'With these assumptions, a bigger batch cannot create a time saving.');
+ set('formula','Current '+n+' × '+c+' = '+a+' min. Trial '+n+' × '+t+' + '+f+' = '+b+' min.');
+}
+all('input[type=range]').forEach(i=>i.oninput=calc);$('#restore').onclick=()=>{all('input[type=range]').forEach(i=>i.value=i.defaultValue);calc()};calc();
+const inputs=[$('#mm'),$('#el')], names=['MiniMax Speech','ElevenLabs'], cues=['重庆 · chóng','重量 · zhòng','重印 · chóng','10 kilograms'];
+let urls=[],order=[],locked=false;
+function ready(){const files=inputs.map(i=>i.files[0]);const same=files.every(Boolean)&&files[0].name===files[1].name&&files[0].size===files[1].size&&files[0].lastModified===files[1].lastModified;
+ $('#assign').disabled=same||!files.every(Boolean);set('status',same?'Choose two different files.':'')}
+inputs.forEach(i=>i.onchange=ready);
+function progress(){const players=all('#players audio'),rates=all('#players select');$('#reveal').disabled=locked||players.length!==2||!players.every(a=>a.dataset.done==='1')||!rates.every(s=>s.value)}
+function cleanup(){
+ all('#players audio').forEach(a=>{a.pause();a.onerror=null;a.removeAttribute('src');a.load()});$('#players').replaceChildren();
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];inputs.forEach(i=>i.value='');ready();
+ $('#host').hidden=false;$('#session').hidden=true;$('#result').hidden=true;$('#save').hidden=true;$('#readback').open=false;set('result','');set('sessionmsg','');locked=false;order=[];
+}
+$('#assign').onclick=()=>{
+ const first=crypto.getRandomValues(new Uint8Array(1))[0]%2;
+ order=[first,1-first];$('#host').hidden=true;$('#session').hidden=false;
+ set('answer',$('#script').textContent);set('sessionmsg','Play both clips through to the end and mark every item.');
+ for(let j=0;j<2;j++){
+ const card=document.createElement('div');card.className='listen';const h=document.createElement('h3');h.textContent='Clip '+(j?'B':'A');
+ const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',h.textContent);audio.setAttribute('controlsList','nodownload');
+ audio.addEventListener('play',()=>all('#players audio').forEach(a=>{if(a!==audio)a.pause()}));
+ audio.onended=()=>{audio.dataset.done='1';h.textContent='Clip '+(j?'B':'A')+' · Played';progress()};
+ audio.onerror=()=>{set('sessionmsg','A recording could not play. Reset and choose a supported MP3 or WAV file.')};
+ const u=URL.createObjectURL(inputs[order[j]].files[0]);urls.push(u);audio.src=u;card.append(h,audio);
+ for(let cue of cues){
+ const label=document.createElement('label'),span=document.createElement('span'),s=document.createElement('select');
+ span.textContent=cue;s.add(new Option('Choose',''));for(const t of ['Correct','Incorrect','Unsure'])s.add(new Option(t,t));s.onchange=progress;
+ label.append(span,s);card.append(label)
+ }
+ $('#players').append(card)
+ }
+ progress()
+};
+$('#reset').onclick=()=>{if(confirm('Clear the clips and scores? Downloaded notes are kept separately.'))cleanup()};
+$('#reveal').onclick=()=>{
+ locked=true;let lines=['One Stop · Single-listener review','Fictional freight ticket · No personal data requested',''];
+ all('.listen').forEach((cl,j)=>{const ratings=Array.from(cl.querySelectorAll('select'));const ok=ratings.every(s=>s.value==='Correct');
+ lines.push('Clip '+(j?'B':'A')+' — '+names[order[j]]+' · '+(ok?'Clear for this listener':'Hold for review'));
+ ratings.forEach((s,k)=>{s.disabled=true;lines.push(cues[k]+' — '+s.value)});lines.push('')});
+ lines.push('Require a second independent review and a fresh script before considering a pilot.');
+ set('result',lines.join('\n'));set('sessionmsg','Scores locked for this listener.');$('#result').hidden=false;$('#save').hidden=false;progress()
+};
+$('#save').onclick=()=>{
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([$('#result').textContent],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='One-Stop-review.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),2500)
+};
+</script></body></html>
